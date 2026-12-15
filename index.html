@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Zaib Un Nisa, PhD | Applied Mathematics, Research &amp; Teaching</title>
+  <title>Zaib Un Nisa, PhD | Applied Mathematics, Research and Teaching</title>
   <meta name="description" content="Zaib Un Nisa is an applied mathematician in Edmonton with experience in Canadian computational research, university mathematics teaching, CFD and thermal modelling. Explore research, publications, courses and reproducible calculations.">
+  <link rel="canonical" href="https://zaibunnisa3058-web.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
@@ -14,7 +15,7 @@
 
   <script src="model.js" defer></script>
   <script src="main.js" defer></script>
-  <script src="github.js" defer></script>
+  <script src="publications.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,16 +60,17 @@
       <div class="intro">
         <p class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Edmonton, Alberta, Canada</p>
         <p class="tag professional">Research · Teaching · Industry</p><h1 id="name">Zaib Un Nisa<span class="degree">PhD</span></h1>
-        <p class="role">Understanding flow.<br>Solving thermal problems.</p>
-        <p class="bio">I’m an applied mathematician working in computational fluid dynamics and heat transfer. I use mathematical models and simulation to understand how fluids move, how heat travels and how design choices change the behaviour of a system.</p>
-        <p class="hero-detail">My research in Canada has included water treatment reactors, the interaction between flowing fluids and flexible structures, and analysis of large simulation datasets. My teaching covers foundational university mathematics, including calculus, linear algebra and multivariable calculus, as well as applied subjects.</p><div class="actions">
+        <p class="role">Applied mathematics and<br>computational fluid dynamics</p>
+        <p class="bio">I study how fluids move and how heat travels through a system. In Canada, I’ve worked on a water treatment reactor with Lakehead University and BioLargo Canada and on the interaction between fluids and flexible structures at the University of Alberta.</p>
+        <p class="hero-detail">I’ve also taught university mathematics in Pakistan. In my classes, I like to start with a question that students can picture. How much water reaches each channel in a cooling plate? What happens if one passage is just a little shallower than the others?</p><div class="actions">
           <a class="btn primary" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>View projects</a>
           <a class="btn outline" href="Zaib_Un_Nisa_CV.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download CV</a>
         </div>
       </div>
       <aside class="profile-panel" aria-label="Research background">
-        <p class="tag">From equations to engineering questions</p>
-        <h2>A model should explain<br>what changes and why.</h2><figure class="hero-figure"><img src="assets/plate.svg" alt="Calculated change in coolant distribution when one channel becomes shallower"><figcaption>One channel becomes shallower. The total flow stays the same, but its distribution changes.</figcaption></figure>
+        <p class="tag">Interactive study</p>
+        <h2>What changes when one channel loses 0.10 mm of height?</h2>
+        <figure class="hero-figure"><img width="1395" height="775" src="assets/duct.png" alt="Calculated speed across channel 4 drops as its height changes from 1.00 to 0.90 mm."><figcaption>The total flow stays at 0.50 L/min. The shallower channel carries 20.7% less water. The other five take up the difference.</figcaption></figure>
         <div class="profile-item"><span>2025 to 2026</span><strong>Lakehead University &amp; BioLargo Canada</strong><p>Reactor flow and design analysis</p></div>
         <div class="profile-item"><span>2023 to 2025</span><strong>University of Alberta</strong><p>Fluid dynamics, flexible structures and flow data</p></div>
         <a href="#study/plate" class="action-link">Explore this calculation</a>
@@ -78,12 +80,12 @@
 
   <section class="band practice" id="practice">
     <div class="wrap">
-      <p class="tag">Research with practical purpose</p>
-      <h2>Connecting mathematics<br>with engineering decisions</h2>
+      <p class="tag">Applied mathematics</p>
+      <h2>Research, industry and teaching</h2>
       <div class="practice-grid">
-        <article><h3>For research teams</h3><p>I work with mathematical and numerical models of fluid flow, heat transfer and coupled systems. My background includes non‐Newtonian fluids, flexible structures and analysis of simulation data.</p><p>I compare numerical solutions with analytical results where possible, check conservation and study how the answer changes when model inputs or the mesh change.</p></article>
-        <article><h3>For industry teams</h3><p>During my fellowship with Lakehead University and BioLargo Canada, I used ANSYS Fluent to investigate water flow through a treatment reactor. The questions concerned pressure loss, flow distribution and the time water spent inside the reactor.</p><p>My independent cooling and structural studies show the same approach on smaller problems. They make the assumptions visible and connect calculated results with the design questions that still need to be answered.</p></article>
-        <article><h3>For students</h3><p>I have taught calculus, linear algebra, multivariable calculus, analytical geometry, basic algebra and complex analysis, alongside mathematical methods and fluid mechanics. I help students understand the ideas behind a method and learn how to use it.</p><p>A worked example can connect a new idea with something students already know. Derivatives explain rates of change, matrices organize systems of equations, and partial derivatives describe how a quantity depends on several variables.</p></article>
+        <article><h3>Research</h3><p>Some fluids change viscosity as they move. In my work on these fluids, I use differential equations to describe how velocity and temperature vary with time and position. Where an analytical solution exists, it gives me a way to check the numerical result.</p></article>
+        <article><h3>Industry</h3><p>In a water treatment reactor, two designs can handle the same flow rate while moving water through very different paths. I compared the pressure loss and the time water spent inside each design to help the team decide which changes to explore.</p></article>
+        <article><h3>Teaching</h3><p>I often ask students, “How do you know your answer makes sense?” A sketch can reveal a sign error. Substituting a solution back into the equation can reveal a missing term. I ask students to explain the check they chose.</p></article>
       </div>
     </div>
   </section>
@@ -93,16 +95,17 @@
         <div><p class="tag">Selected work</p><h2 id="project-title">Research &amp; engineering studies</h2></div>
         <button class="action-link" type="button" id="show-all" aria-expanded="false" aria-controls="other-projects"><span>View all 9 projects</span><svg aria-hidden="true"><use href="#more"/></svg></button>
       </div>
-      <p class="section-intro">These studies bring together university research, published mathematical work and independent engineering calculations. Open a study to see the question, the approach and what can be learned from the result.</p><div class="grid" id="main-projects"></div>
+      <p class="section-intro">The research projects describe work with university and industry collaborators. The numerical examples use stated dimensions and loads so you can reproduce the results.</p>
+      <div class="grid" id="main-projects"></div>
       <div class="grid" id="other-projects" hidden></div>
-      <p class="note">Research projects describe work completed through university appointments or published studies. Independent studies include reproducible calculations and their assumptions.</p>
+      <p class="note">Select a figure inside a study to see it at full size. The engineering calculations use assumed loads and idealized geometry.</p>
     </div>
   </section>
   <section class="experience band" id="experience" aria-labelledby="exp-title">
     <div class="wrap split">
       <div class="summary">
         <p class="tag">Background</p><h2 id="exp-title">Research experience</h2>
-        <p>My background combines doctoral research in applied mathematics with computational research at the University of Alberta, Lakehead University and BioLargo Canada. I use analytical solutions and numerical checks to assess whether a model answers the engineering question.</p>
+        <p>My doctoral work concerned the motion of fluids with and without nanoparticles. Later, I worked with simulation data and built models of flow through equipment, including an advanced oxidation reactor.</p>
         <div class="methods"><p class="tag">Methods in practice</p><p><strong>ANSYS Fluent</strong><br>Reactor flow, pressure loss and residence time</p><p><strong>OpenFOAM · preCICE · CalculiX</strong><br>Coupled fluid and structural models</p><p><strong>Python · NumPy · SciPy</strong><br>Flow data analysis and independent numerical studies</p></div>
         <div class="education">
           <p class="tag">Education</p>
@@ -119,13 +122,13 @@
           <p>I modelled flow through an advanced oxidation reactor in ANSYS Fluent. I studied how nozzle geometry and porous materials changed pressure loss and how long water stayed in the reactor.</p>
         </li>
         <li>
-          <div class="dates">May 2024 to Mar 2025</div>
+          <div class="dates">2024 to 2025</div>
           <h3>Research Assistant</h3>
           <p class="org">University of Alberta, Mechanical Engineering</p>
           <p>I used Python to identify dominant flow patterns in large CFD datasets and represent the flow with fewer variables.</p>
         </li>
         <li>
-          <div class="dates">Jun 2023 to Apr 2024</div>
+          <div class="dates">2023 to 2024</div>
           <h3>Visiting Postdoctoral Research Fellow</h3>
           <p class="org">University of Alberta</p>
           <p>I studied how pressure drives the flow of non&#8208;Newtonian fluids and how flexible structures respond. I used OpenFOAM, preCICE and CalculiX, then checked the numerical results against analytical solutions.</p>
@@ -136,7 +139,7 @@
           <div class="appointment-list"><p><strong>Assistant Professor of Mathematics</strong><br>Lahore Garrison University<br><span>December 2022 to March 2023</span></p>
           <p><strong>Assistant Professor of Mathematics and Statistics</strong><br>Institute of Southern Punjab<br><span>March 2022 to November 2022</span></p>
           <p><strong>Assistant Professor, IPFP Fellow</strong><br>University of Education, Multan<br><span>November 2020 to November 2021</span></p></div>
-          <p>I taught foundational and applied mathematics in Pakistan, including calculus, linear algebra, multivariable calculus, analytical geometry, basic algebra, complex analysis and mathematical methods. I also supervised graduate research in fluid transport and differential equations.</p>
+          <p>Alongside undergraduate and graduate courses, I supervised projects on fluid transport and differential equations.</p>
         </li>
       </ol>
     </div>
@@ -144,7 +147,7 @@
 
   <section class="band teaching" id="teaching">
     <div class="wrap split">
-      <div class="summary"><p class="tag">Academic work</p><h2>Teaching the reasoning<br>behind the method</h2><p>My teaching experience spans foundational and advanced university mathematics. In my university appointments in Pakistan, I taught calculus, linear algebra, multivariable calculus and other core mathematics courses, alongside applied subjects such as fluid mechanics and mathematical methods. I also supervised graduate research in fluid transport and differential equations.</p></div>
+      <div class="summary"><p class="tag">University mathematics</p><h2>Teaching and supervision</h2><p>I’ve taught students who were meeting a derivative for the first time and graduate students using differential equations in their research. In both settings, a student’s explanation often tells me more than the final answer.</p></div>
       <div class="teaching-detail">
         <h3>Courses I have taught</h3>
         <ul class="course-list">
@@ -157,52 +160,172 @@
           <li>Mathematical methods</li>
           <li>Fluid mechanics and viscous fluid flow</li>
         </ul>
-        <h3>Building understanding step by step</h3>
-        <p>Students need a clear foundation before moving to more advanced ideas. I explain the meaning of a concept, work through examples and help students understand why each step is valid. In calculus, that means connecting a derivative with a rate of change. In linear algebra, it means connecting matrix calculations with systems of equations and geometric ideas.</p>
-        <h3>Moving from one variable to several</h3>
-        <p>Multivariable calculus builds on ideas students have already met. Partial derivatives, multiple integrals and functions of several variables become easier to follow when the notation is explained carefully and supported by examples and visual interpretation.</p>
-        <h3>Developing independent problem solving</h3>
-        <p>I want students to explain their reasoning, choose a suitable method and check their answers. Useful checks include substituting a solution back into the original equation, comparing with a simpler case and deciding whether the result makes sense.</p>
-        <h3>Research supervision</h3>
-        <p>My academic work has also included guiding graduate research in mathematical models of fluid transport and differential equations. That work connects reading the literature, formulating equations, selecting solution methods and explaining the findings clearly.</p>
+        <h3>Does a zero gradient mean a maximum or a minimum?</h3>
+        <p>In single variable calculus, students learn to read a slope from a curve. In multivariable calculus, I use the surface z = x² − y². Through the origin, the slice along the x axis curves upward. The slice along the y axis curves downward. The two sketches explain why a zero gradient alone cannot identify a maximum or minimum.</p>
+        <h3>A second check in linear algebra</h3>
+        <p>The equations x + 2y = 3 and 2x + 4y = 6 describe the same line. Subtract twice the first equation from the second and the result is 0 = 0. The second equation adds no new constraint. Every point on the line solves both equations.</p>
+        <h3>Graduate research</h3>
+        <p>My students’ projects have included heat transfer in a fluid with changing viscosity and the flow of a fluid through a channel. We worked on how to set boundary conditions, choose a solution method and explain the results.</p>
       </div>
     </div>
   </section>
   <section class="papers band" id="publications" aria-labelledby="pub-title">
     <div class="wrap">
-      <div class="section-title">
-        <h2 id="pub-title">Selected publications</h2>
-        <a class="action-link" href="https://orcid.org/0000-0002-3564-7221" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#book"/></svg>ORCID profile</a>
+      <div class="section-title"><h2 id="pub-title">Publications</h2>
+        <div class="profiles"><a href="https://scholar.google.com/citations?user=zR9hX70AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a href="https://orcid.org/0000-0002-3564-7221" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="publications.csv" download>Download CSV ↓</a></div>
       </div>
-      <ul class="paper-list">
-        <li><a href="https://doi.org/10.1063/5.0356185" target="_blank" rel="noopener noreferrer">
-          <span class="year">2026</span>
-          <div><h3>Computational investigations of three&#8208;dimensional non&#8208;Newtonian fluid–flexible body interactions</h3>
-          <p>Physics of Fluids, 38, 123103</p></div>
-          <span class="read"><svg aria-hidden="true"><use href="#link"/></svg>Article</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1007/s13369-023-08351-1" target="_blank" rel="noopener noreferrer">
-          <span class="year">2024</span>
-          <div><h3>Application of Heat and Mass Transfer to Convective Flow of Casson Fluids in a Microchannel with Caputo–Fabrizio Derivative Approach</h3>
-          <p>Arabian Journal for Science and Engineering, 49, 1275–1286</p></div>
-          <span class="read"><svg aria-hidden="true"><use href="#link"/></svg>Article</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1016/j.cjph.2019.02.029" target="_blank" rel="noopener noreferrer">
-          <span class="year">2019</span>
-          <div><h3>Free convection flow of nanofluid over infinite vertical plate with damped thermal flux</h3>
-          <p>Chinese Journal of Physics, 59, 175–188</p></div>
-          <span class="read"><svg aria-hidden="true"><use href="#link"/></svg>Article</span>
-        </a></li>
+      <p class="section-intro">My 30 journal articles are listed by issue year. Select a title to open the article. Some papers appeared online before the issue date.</p>
+      <div class="pub-tools" hidden>
+         <input type="search" id="find-paper" aria-label="Search papers by title, author, journal or DOI" placeholder="Title, author, journal or DOI">
+         <select id="pub-year" aria-label="Publication year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2019</option><option>2018</option></select>
+         <button type="button" id="clear-pub">Clear filters</button>
+      </div>
+      <p role="status" id="pub-count">30 journal articles</p>
+      <ul class="paper-list" id="journal-list">
+        <li data-year="2026"><a href="https://doi.org/10.1063/5.0356185" target="_blank" rel="noopener noreferrer">
+          <span class="year">2026</span><div><h3>Computational investigations of three-dimensional non-Newtonian fluid–flexible body interactions</h3>
+          <p>S. Verma, C. Aitken, <strong>Zaib Un Nisa</strong>, M. Ghommem, M. S. U. Khalid, A. Hemmati</p><p><em>Physics of Fluids</em>, 38(12), 123103</p>
+          <span class="doi">DOI 10.1063/5.0356185 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2026"><a href="https://doi.org/10.1080/17455030.2022.2154408" target="_blank" rel="noopener noreferrer">
+          <span class="year">2026</span><div><h3>Advance thermal and mass transports for the fractional flows through a cylindrical domain: a Prabhakar-like generalization</h3>
+          <p><strong>Zaib Un Nisa</strong>, M. A. Meraj, A. Shafique, M. Ahmad, M. Nazar, N. A. Shah</p><p><em>Waves in Random and Complex Media</em>, 36(1), 296–310</p>
+          <span class="doi">DOI 10.1080/17455030.2022.2154408 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2026"><a href="https://doi.org/10.1080/10407782.2024.2375322" target="_blank" rel="noopener noreferrer">
+          <span class="year">2026</span><div><h3>A comparative study of heat absorption and chemical reaction on MHD flow with fractional derivatives</h3>
+          <p>S. Abbas, M. Ramzan, <strong>Zaib Un Nisa</strong>, M. Amjad, A. S. M. Metwally, M. Nazar</p><p><em>Numerical Heat Transfer, Part A: Applications</em>, 87(1), 2375322</p>
+          <span class="doi">DOI 10.1080/10407782.2024.2375322 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2026"><a href="https://doi.org/10.1002/mma.7033" target="_blank" rel="noopener noreferrer">
+          <span class="year">2026</span><div><h3>MHD-free convection flow of CNTs differential type nanofluid over an infinite vertical plate with first-order chemical reaction, porous medium, and suction/injection</h3>
+          <p>I. Ahmad, M. Nazar, M. Ahmad, <strong>Zaib Un Nisa</strong>, N. A. Shah</p><p><em>Mathematical Methods in the Applied Sciences</em>, 49(8), 7337–7349</p>
+          <span class="doi">DOI 10.1002/mma.7033 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2025"><a href="https://doi.org/10.1016/j.ijthermalsci.2024.109355" target="_blank" rel="noopener noreferrer">
+          <span class="year">2025</span><div><h3>Effect of chemical reaction on MHD Casson natural convection flow over an oscillating plate in porous media using Caputo fractional derivative</h3>
+          <p>S. Abbas, <strong>Zaib Un Nisa</strong>, M. Nazar, A. S. M. Metwally, K. Kędzia, A. Z. Jan, N. Kamolova</p><p><em>International Journal of Thermal Sciences</em>, 207, 109355</p>
+          <span class="doi">DOI 10.1016/j.ijthermalsci.2024.109355 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2025"><a href="https://doi.org/10.1007/s10773-025-06100-8" target="_blank" rel="noopener noreferrer">
+          <span class="year">2025</span><div><h3>Fractional Analysis of Unsteady Casson Flow in the Presence of Riga Plate</h3>
+          <p>S. Abbas, <strong>Zaib Un Nisa</strong>, M. Nazar, A. M. Alharthi, E. A. Az-Zo’bi, M. A. S. Al-Khasawneh, M. Bayram</p><p><em>International Journal of Theoretical Physics</em>, 64(10), 271</p>
+          <span class="doi">DOI 10.1007/s10773-025-06100-8 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2025"><a href="https://doi.org/10.1002/ep.14520" target="_blank" rel="noopener noreferrer">
+          <span class="year">2025</span><div><h3>Fractional modeling of bioconvection in Jeffrey nanofluids with gyrotactic organisms</h3>
+          <p>S. Abbas, S. F. F. Gilani, M. Nazar, A. S. M. Metwally, <strong>Zaib Un Nisa</strong>, N. Juraev</p><p><em>Environmental Progress &amp; Sustainable Energy</em>, 44(1), e14520</p>
+          <span class="doi">DOI 10.1002/ep.14520 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2024"><a href="https://doi.org/10.1007/s13369-023-08351-1" target="_blank" rel="noopener noreferrer">
+          <span class="year">2024</span><div><h3>Application of Heat and Mass Transfer to Convective Flow of Casson Fluids in a Microchannel with Caputo–Fabrizio Derivative Approach</h3>
+          <p>S. Abbas, <strong>Zaib Un Nisa</strong>, M. Nazar, M. Amjad, H. Ali, A. Z. Jan</p><p><em>Arabian Journal for Science and Engineering</em>, 49(1), 1275–1286</p>
+          <span class="doi">DOI 10.1007/s13369-023-08351-1 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2024"><a href="https://doi.org/10.1142/S0217984924501008" target="_blank" rel="noopener noreferrer">
+          <span class="year">2024</span><div><h3>A CPC fractional model of the heat and mass transport mechanism in Carbon nanotubes with slip effects on velocity</h3>
+          <p>S. Abbas, M. Nazar, S. F. F. Gillani, M. Naveed, M. Ahmad, <strong>Zaib Un Nisa</strong></p><p><em>Modern Physics Letters B</em>, 38(13), 2450100</p>
+          <span class="doi">DOI 10.1142/S0217984924501008 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2024"><a href="https://doi.org/10.1007/s10773-024-05654-3" target="_blank" rel="noopener noreferrer">
+          <span class="year">2024</span><div><h3>Fractional Analysis of Magnetohydrodynamics Maxwell Flow Over an Inclined Plate with the Effect of Thermal Radiation</h3>
+          <p>S. Abbas, <strong>Zaib Un Nisa</strong>, S. F. F. Gilani, M. Nazar, A. S. M. Metwally, A. Z. Jan</p><p><em>International Journal of Theoretical Physics</em>, 63(5), 120</p>
+          <span class="doi">DOI 10.1007/s10773-024-05654-3 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2024"><a href="https://doi.org/10.1007/s10773-024-05718-4" target="_blank" rel="noopener noreferrer">
+          <span class="year">2024</span><div><h3>Effect of Thermal Radiation on Fractional MHD Casson Flow with the Help of Fractional Operator</h3>
+          <p>S. Abbas, I. Parveen, <strong>Zaib Un Nisa</strong>, M. Amjad, A. S. M. Metwally, M. Nazar, A. Z. Jan</p><p><em>International Journal of Theoretical Physics</em>, 63(8), 186</p>
+          <span class="doi">DOI 10.1007/s10773-024-05718-4 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2024"><a href="https://doi.org/10.1177/16878132241290946" target="_blank" rel="noopener noreferrer">
+          <span class="year">2024</span><div><h3>Heat transfer analysis of Walter’s-B flow over a vertical plate by using fractional operator</h3>
+          <p>M. Nazar, S. Abbas, M. Ahmad, A. S. M. Metwally, <strong>Zaib Un Nisa</strong></p><p><em>Advances in Mechanical Engineering</em>, 16(10), 16878132241290946</p>
+          <span class="doi">DOI 10.1177/16878132241290946 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2024"><a href="https://doi.org/10.1007/s40096-021-00378-5" target="_blank" rel="noopener noreferrer">
+          <span class="year">2024</span><div><h3>Slippage flow of MHD radiative Maxwell nanofluid with CNTs over a moving flat surface with heat and mass diffusion</h3>
+          <p>A. Ahmad, M. Ahmad, M. Nazar, <strong>Zaib Un Nisa</strong>, N. A. Shah</p><p><em>Mathematical Sciences</em>, 18(4), 503–515</p>
+          <span class="doi">DOI 10.1007/s40096-021-00378-5 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2024"><a href="https://doi.org/10.1155/2024/9306915" target="_blank" rel="noopener noreferrer">
+          <span class="year">2024</span><div><h3>Application of Constant Proportional Caputo Fractional Derivative to Thermodiffusion Flow of MHD Radiative Maxwell Fluid under Slip Effect over a Moving Flat Surface with Heat and Mass Diffusion</h3>
+          <p>A. Ahmad, M. Nazar, M. Ahmad, S. M. Eldin, <strong>Zaib Un Nisa</strong>, H. Waqas, M. Imran</p><p><em>Advances in Mathematical Physics</em>, 2024, 9306915</p>
+          <span class="doi">DOI 10.1155/2024/9306915 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2023"><a href="https://doi.org/10.1002/mma.7293" target="_blank" rel="noopener noreferrer">
+          <span class="year">2023</span><div><h3>Unsteady free convective magnetohydrodynamics flow of a Casson fluid through a channel with double diffusion and ramp temperature and concentration</h3>
+          <p>M. Ramzan, M. Nazar, <strong>Zaib Un Nisa</strong>, M. Ahmad, N. A. Shah</p><p><em>Mathematical Methods in the Applied Sciences</em>, 46(10), 11322–11341</p>
+          <span class="doi">DOI 10.1002/mma.7293 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2023"><a href="https://doi.org/10.1142/S0217984923500690" target="_blank" rel="noopener noreferrer">
+          <span class="year">2023</span><div><h3>Bio-convection flow of fractionalized second grade fluid through a vertical channel with Fourier’s and Fick’s laws</h3>
+          <p>S. Abbas, S. F. F. Gilani, M. Nazar, M. Fatima, M. Ahmad, <strong>Zaib Un Nisa</strong></p><p><em>Modern Physics Letters B</em>, 37(23), 2350069</p>
+          <span class="doi">DOI 10.1142/S0217984923500690 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.2298/TSCI22S1229N" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>A Novel Fractional Study on Free Convection Flow of Brinkmann Hybrid Nanofluid over an Inclined Plate</h3>
+          <p><strong>Zaib Un Nisa</strong>, A. Shafique, M. Nazar, M. I. Asjad, K. H. Mahmoud, A. S. A. Alsubaie, M. Inc</p><p><em>Thermal Science</em>, 26, Special Issue 1, S229–S237</p>
+          <span class="doi">DOI 10.2298/TSCI22S1229N <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.3390/sym14122491" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Heat and Mass Transfer Analysis of MHD Jeffrey Fluid over a Vertical Plate with CPC Fractional Derivative</h3>
+          <p>S. Abbas, M. Nazar, <strong>Zaib Un Nisa</strong>, M. Amjad, S. M. El Din, A. M. Alanzi</p><p><em>Symmetry</em>, 14(12), 2491</p>
+          <span class="doi">DOI 10.3390/sym14122491 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.37934/arfmts.99.2.155167" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Slippage Flow of Maxwell Fluid Over an Inclined Vertical Plate With Generalized Heat and Mass Transfer</h3>
+          <p>M. Ramzan, A. Shafique, M. Rasid, M. Nazar, <strong>Zaib Un Nisa</strong></p><p><em>Journal of Advanced Research in Fluid Mechanics and Thermal Sciences</em>, 99(2), 155–167</p>
+          <span class="doi">DOI 10.37934/arfmts.99.2.155167 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.37934/arfmts.97.2.103114" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Unsteady Magnetohydrodynamic Flow of Second Grade Nanofluid (Ag-Cu) With CPC Fractional Derivative</h3>
+          <p>A. Shafique, M. Ramzan, <strong>Zaib Un Nisa</strong>, M. Nazar, H. Ahmad</p><p><em>Journal of Advanced Research in Fluid Mechanics and Thermal Sciences</em>, 97(2), 103–114</p>
+          <span class="doi">DOI 10.37934/arfmts.97.2.103114 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.37934/arfmts.94.2.1328" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Slip and Thermo Diffusion Effects on the Flow Over an Inclined Plate</h3>
+          <p>M. Ramzan, <strong>Zaib Un Nisa</strong>, A. Shafique, M. Nazar</p><p><em>Journal of Advanced Research in Fluid Mechanics and Thermal Sciences</em>, 94(2), 13–28</p>
+          <span class="doi">DOI 10.37934/arfmts.94.2.1328 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.5098/hmt.19.12" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Effect of Diffusion-Thermo on MHD Flow of Maxwell Fluid with Heat and Mass Transfer</h3>
+          <p>M. Ramzan, <strong>Zaib Un Nisa</strong>, M. Nazar</p><p><em>Frontiers in Heat and Mass Transfer</em>, 19, 1–9</p>
+          <span class="doi">DOI 10.5098/hmt.19.12 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.1155/2022/6279498" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Effect of Diffusion-Thermo on MHD Flow of a Jeffrey Fluid Past an Exponentially Accelerated Vertical Plate with Chemical Reaction and Heat Generation</h3>
+          <p>A. Shafique, <strong>Zaib Un Nisa</strong>, M. I. Asjad, M. Nazar, F. Jarad</p><p><em>Mathematical Problems in Engineering</em>, 2022, 6279498</p>
+          <span class="doi">DOI 10.1155/2022/6279498 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.2298/TSCI22S1029W" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Unsteady flow of Casson nanofluid through generalized Fourier&#x27;s and Fick&#x27;s law for heat and mass transfer</h3>
+          <p>Y. Q. Wang, A. Shafique, <strong>Zaib Un Nisa</strong>, M. I. Asjad, M. Nazar, M. Inc, S. W. Yao</p><p><em>Thermal Science</em>, 26, Special Issue 1, S29–S38</p>
+          <span class="doi">DOI 10.2298/TSCI22S1029W <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://www.gssrr.org/JournalOfBasicAndApplied/article/view/13399" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>MHD Flow of Fractionalized Jeffrey Fluid with Newtonian Heating and Thermal Radiation Over a Vertical Plate</h3>
+          <p>M. Ramzan, A. Shafique, M. Amir, M. Nazar, <strong>Zaib Un Nisa</strong></p><p><em>International Journal of Sciences: Basic and Applied Research</em>, 61(1), 170–195</p>
+          <span class="doi">Journal article <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2022"><a href="https://doi.org/10.4236/jamp.2022.101012" target="_blank" rel="noopener noreferrer">
+          <span class="year">2022</span><div><h3>Influence of Hartmann Number on Convective Flow of Maxwell Fluid between Two Hot Parallel Plates through Porous Medium Subject to Arbitrary Shear Stress at the Boundary</h3>
+          <p>A. Ahmad, <strong>Zaib Un Nisa</strong>, M. Nazar, M. I. Asjad, M. Ahmad</p><p><em>Journal of Applied Mathematics and Physics</em>, 10(1), 160–171</p>
+          <span class="doi">DOI 10.4236/jamp.2022.101012 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2021"><a href="https://doi.org/10.1155/2021/5757991" target="_blank" rel="noopener noreferrer">
+          <span class="year">2021</span><div><h3>Flow of Brinkman Fluid with Heat Generation and Chemical Reaction</h3>
+          <p>M. Ramzan, <strong>Zaib Un Nisa</strong>, M. Ahmad, M. Nazar</p><p><em>Complexity</em>, 2021, 5757991</p>
+          <span class="doi">DOI 10.1155/2021/5757991 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2019"><a href="https://doi.org/10.1016/j.aej.2019.09.014" target="_blank" rel="noopener noreferrer">
+          <span class="year">2019</span><div><h3>Natural convection flow of second grade fluid with thermal radiation and damped thermal flux between vertical channels</h3>
+          <p><strong>Zaib Un Nisa</strong>, N. A. Shah, I. Tlili, S. Ullah, M. Nazar</p><p><em>Alexandria Engineering Journal</em>, 58(4), 1119–1125</p>
+          <span class="doi">DOI 10.1016/j.aej.2019.09.014 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2019"><a href="https://doi.org/10.1016/j.cjph.2019.02.029" target="_blank" rel="noopener noreferrer">
+          <span class="year">2019</span><div><h3>Free convection flow of nanofluid over infinite vertical plate with damped thermal flux</h3>
+          <p><strong>Zaib Un Nisa</strong>, A. Hajizadeh, M. Nazar</p><p><em>Chinese Journal of Physics</em>, 59, 175–188</p>
+          <span class="doi">DOI 10.1016/j.cjph.2019.02.029 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
+        <li data-year="2018"><a href="https://doi.org/10.4236/jamp.2018.66106" target="_blank" rel="noopener noreferrer">
+          <span class="year">2018</span><div><h3>Flow of Generalized Burgers’ Fluid Induced by Sawtooth Pulses Stress with Quadratic Edges</h3>
+          <p>Q. Sultan, <strong>Zaib Un Nisa</strong>, M. Nazar</p><p><em>Journal of Applied Mathematics and Physics</em>, 6(6), 1258–1277</p>
+          <span class="doi">DOI 10.4236/jamp.2018.66106 <svg aria-hidden="true"><use href="#link"/></svg></span></div></a></li>
       </ul>
+      <button type="button" hidden class="btn outline" id="more-pubs" aria-controls="journal-list">Show all articles</button>
     </div>
   </section>
-  <section class="band code" id="code"><div class="wrap split"><div class="summary"><p class="tag">Reproducible work</p><h2>Code &amp; calculations</h2><p>The independent flow studies include Python source, input assumptions and calculated results. Download the files to inspect or reproduce the calculations.</p>
-    <a class="action-link" id="github-code" hidden target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#link"/></svg>View code on GitHub</a></div><div class="code-files"><a href="code/cooling_network.py" download>cooling_network.py <span>Python source</span></a><a href="code/cooling_results.csv" download>cooling_results.csv <span>Calculated results</span></a><a href="code/README.txt" download>README.txt <span>Inputs and scope</span></a><a href="code/Cooling_Studies_Source.zip" download>Cooling_Studies_Source.zip <span>Complete code package</span></a></div></div></section>
+  <section class="band code" id="code"><div class="wrap split"><div class="summary"><p class="tag">Source files</p><h2>Code and calculations</h2>
+        <p>The 80 mm channels show how a change in height affects flow. The 180 mm plate has wider passages and a 120 W heat load. For the bracket arm and pump skid rail, you can compare the computed deflections with beam formulas.</p>
+        <p class="method-note">The independent examples were prepared with AI assistance. The files include the assumptions, checks and results for each model.</p>
+        <a class="action-link" id="github-code" href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#link"/></svg>View code on GitHub</a>
+      </div>
+      <div class="code-files">
+        <a href="code/structural.py" download>Bracket and rail models <span>Python</span></a>
+        <a href="code/duct_section.py" download>Velocity profiles <span>Python</span></a>
+        <a href="code/figures.py" download>Drawings and plots <span>Python</span></a>
+        <a href="code/cooling_network.py" download>Cooling model <span>Python</span></a>
+        <a href="code/cooling_results.csv" download>101 channel heights <span>CSV</span></a>
+        <a href="code/README.txt" download>Methods and checks <span>Text</span></a>
+      </div>
+    </div>
+  </section>
   <section class="contact band" id="contact" aria-labelledby="contact-title">
     <div class="wrap split">
       <div class="summary">
         <h2 id="contact-title">Get in touch</h2>
-        <p>Based in Edmonton and open to opportunities across Canada. Please contact me about CFD, thermal modelling, scientific computing, university teaching or applied research roles. I’m interested in work where I can contribute to both the analysis and the explanation of the results.</p>
+        <p>I’m based in Edmonton, Alberta, and open to work across Canada. You can reach me about research collaborations, university teaching, scientific computing or simulation projects.</p>
       </div>
       <div class="connect">
         <div class="email-row">

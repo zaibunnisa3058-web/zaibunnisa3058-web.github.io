@@ -1,78 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
-  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="604.8pt" height="334.8pt" viewBox="0 0 604.8 334.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-15T08:59:53.152224</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 334.8 
-L 604.8 334.8 
-L 604.8 0 
-L 0 0 
-z
-" style="fill: #f5f8fa"/>
-  </g>
-  <g id="axes_1">
-   <g id="line2d_1">
-    <path d="M 84.672 128.99844 
-L 574.56 128.99844 
-" clip-path="url(#pc04561b0c6)" style="fill: none; stroke: #ccd8df; stroke-width: 0.7; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_2">
-    <path d="M 84.672 190.1664 
-L 574.56 190.1664 
-" clip-path="url(#pc04561b0c6)" style="fill: none; stroke: #ccd8df; stroke-width: 0.7; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_3">
-    <path d="M 84.672 251.33436 
-L 574.56 251.33436 
-" clip-path="url(#pc04561b0c6)" style="fill: none; stroke: #ccd8df; stroke-width: 0.7; stroke-linecap: square"/>
-   </g>
-   <g id="text_1">
-    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #137d82" x="99.36864" y="91.03212" transform="rotate(-0 99.36864 91.03212)">Problem</text>
-   </g>
-   <g id="text_2">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526879" x="99.36864" y="115.28838" transform="rotate(-0 99.36864 115.28838)">Nanofluid near an infinite vertical plate</text>
-   </g>
-   <g id="text_3">
-    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #137d82" x="99.36864" y="152.20008" transform="rotate(-0 99.36864 152.20008)">Thermal boundary</text>
-   </g>
-   <g id="text_4">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526879" x="99.36864" y="176.45634" transform="rotate(-0 99.36864 176.45634)">Damped heat flux at the plate</text>
-   </g>
-   <g id="text_5">
-    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #137d82" x="99.36864" y="213.36804" transform="rotate(-0 99.36864 213.36804)">Analysis</text>
-   </g>
-   <g id="text_6">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526879" x="99.36864" y="237.6243" transform="rotate(-0 99.36864 237.6243)">Fluid and thermal response</text>
-   </g>
-  </g>
-  <g id="text_7">
-   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193348" x="84.672" y="26.784" transform="rotate(-0 84.672 26.784)">Convection beside a heated plate</text>
-  </g>
-  <g id="text_8">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526879" x="84.672" y="48.546" transform="rotate(-0 84.672 48.546)">Published mathematical study · Chinese Journal of Physics</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="pc04561b0c6">
-   <rect x="84.672" y="63.612" width="489.888" height="210.924"/>
-  </clipPath>
- </defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img">
+    <title>Buoyancy along a heated wall</title><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path fill="#11777c" d="M0 0L6 3 0 6Z"/></marker>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3" fill="#749aa3"/></pattern></defs>
+    <style>text{font-family:Arial,sans-serif;fill:#18364a;font-size:23px}.title{font-size:34px;font-weight:700}.sub{font-size:21px;fill:#4c6474}.flow{fill:none;stroke:#11777c;stroke-width:5;marker-end:url(#arr)}.c{fill:#ab5027;font-weight:700}.note{font-size:20px;fill:#486270}</style>
+    <rect width="900" height="500" fill="#f5f8fa"/><text class="title" x="50" y="65">Buoyancy along a heated wall</text><text class="sub" x="50" y="107">Vertical plate   /   conceptual section</text>
+<rect x="257" y="155" width="36" height="271" fill="#b7643d"/>
+<rect x="293" y="155" width="485" height="271" fill="#deedef"/>
+<path class="flow" d="M385 380V193 M469 380V210 M553 380V243 M637 380V278"/>
+<text x="67" y="244">Heated plate</text><path d="M100 262H277" stroke="#b7643d" stroke-width="3"/>
+<text x="78" y="338">Heat flux</text>
+<path d="M228 302H351 M228 341H351 M228 380H351" fill="none" stroke="#ab5027" stroke-width="4"/>
+<text x="590" y="200">Nanofluid</text>
+<text x="258" y="467" class="note">Arrows indicate motion only. No velocity scale.</text></svg>

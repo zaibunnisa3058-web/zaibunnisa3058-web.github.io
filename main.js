@@ -2,105 +2,128 @@ const $=sel=>document.querySelector(sel);
 const menu=$('#menu'),nav=$('#nav'),showAll=$('#show-all'),dialog=$('#detail');
 const projects=[
   {
-    id:'plate',caption:'Calculated channel flows at a 100 µm reduction. Use the controls below to explore other heights.',name:'Cold plate flow distribution',category:'Fluid mechanics',action:'Try the model',
-    type:'Independent study · Python',alt:'Calculated coolant flow in nominal and reduced channels',
-    brief:'Making one channel just 0.10 mm shallower reduced its calculated flow by 20.7%.',
-    intro:'What happens if one of six cooling channels is slightly too shallow? I kept the total water flow at 0.5 L/min and changed the height of channel 4. The other five channels stayed at 1.00 mm.',
-    body:`
-      <section class="lab" aria-label="Interactive flow calculation">
-        <div class="lab-head"><label for="reduction">Height reduction</label><output for="reduction" id="cut"></output></div>
-        <input type="range" id="reduction" min="0" max="100" step="1" value="100" aria-describedby="height-note">
-        <div class="ends"><span>0 µm</span><span>100 µm</span></div>
-        <div class="lab-title" id="height-note"></div>
-        <div id="bars-plot" aria-label="Flow rates by channel in litres per minute"></div>
-        <div class="lab-results" aria-live="polite" aria-atomic="true">
-          <div><span>Channel 4 flow loss</span><strong id="lost"></strong></div>
-          <div><span>Pressure drop</span><strong id="pressure"></strong></div>
-        </div>
-        <div class="lab-actions"><button id="reset">Reset to 0 µm</button><button id="data-export">Download CSV</button></div>
-      </section>
-      <h3>Where does the water go?</h3>
-      <p>A shallower channel has higher resistance. The other five channels take more water, so a flow meter at the inlet would miss the change in distribution. At a reduction of 100 µm, channel 4 carries <strong>0.06611 L/min</strong>, down from 0.08333 L/min.</p>
-      <details><summary>Model assumptions and checks</summary>
-        <p>Each rectangular channel is 80 mm long and 2 mm wide. The model assumes steady, fully developed laminar flow of water at 25 °C with dynamic viscosity 0.00089 Pa·s. Entrance and manifold losses are excluded.</p>
-        <p>For each height, the model evaluates 200 odd terms of the rectangular duct series. All six branches share one pressure drop. Dividing total flow by the sum of their conductances gives that pressure drop.</p>
-        <p>I checked conservation of flow and compared the conductance with an independent double sine series at both endpoint heights. The model predicts flow and pressure. Wall temperature would require a separate heat transfer calculation.</p>
-      </details>`
+    "id": "plate",
+    "name": "Flow through six cooling channels",
+    "category": "Fluid mechanics",
+    "type": "Independent study · Python",
+    "art": "duct.png",
+    "alt": "Velocity across channel 4 at heights of 1.00 mm and 0.90 mm",
+    "brief": "A small change in one passage shifts flow through the entire plate. Adjust the height of channel 4 and see how all six flow rates respond.",
+    "intro": "A flow meter at the inlet reads 0.50 L/min in both cases. Inside the plate, the distribution changes. Lowering the height of a single channel by 0.10 mm cuts its flow by 20.7%.",
+    "caption": "Numerical velocity profiles for the two end cases. Both use the same colour scale. Peak speed falls from 1.383 to 1.200 m/s.",
+    "body": "<h3>Geometry and assumptions</h3><p>Six parallel channels are each 80 mm long, 2 mm wide and initially 1 mm high. Only channel 4 changes. The model assumes steady, fully developed laminar flow of water at 25 °C with a dynamic viscosity of 0.00089 Pa·s. All channels share a pressure drop. The calculation excludes entrance and manifold losses.</p><figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/section.svg\" aria-label=\"Open larger figure. Plan and cross section of the six parallel channels\"><img src=\"assets/section.svg\" alt=\"Plan and cross section of the six parallel channels\" loading=\"lazy\"></a><figcaption>Dimensions in millimetres. The slider changes only the height of channel 4.</figcaption></figure><section class=\"lab\" aria-label=\"Interactive flow calculation\">\n        <div class=\"lab-head\"><label for=\"reduction\">Height reduction</label><output for=\"reduction\" id=\"cut\"></output></div>\n        <input type=\"range\" id=\"reduction\" min=\"0\" max=\"100\" step=\"1\" value=\"100\" aria-describedby=\"height-note\">\n        <div class=\"ends\"><span>0 µm</span><span>100 µm</span></div>\n        <div class=\"lab-title\" id=\"height-note\"></div>\n        <div id=\"bars-plot\" aria-label=\"Flow rates by channel in litres per minute\"></div>\n        <div class=\"lab-results\" aria-live=\"polite\" aria-atomic=\"true\">\n          <div><span>Channel 4 flow loss</span><strong id=\"lost\"></strong></div>\n          <div><span>Pressure drop</span><strong id=\"pressure\"></strong></div>\n        </div>\n        <div class=\"lab-actions\"><button id=\"reset\">Reset to 0 µm</button><button id=\"data-export\">Download CSV</button></div>\n      </section><h3>Where does the missing flow go?</h3><p>At equal heights, each channel carries 0.08333 L/min. At 0.90 mm, channel 4 carries 0.06611 L/min. Each of the other five carries 0.08678 L/min. Maintaining the same total flow raises the pressure drop from 864.86 to 900.62 Pa.</p><figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/plate.svg\" aria-label=\"Open larger figure. Flow in each branch for nominal and reduced channel height\"><img src=\"assets/plate.svg\" alt=\"Flow in each branch for nominal and reduced channel height\" loading=\"lazy\"></a><figcaption>The two cases have the same total flow. The bars show individual channel flows.</figcaption></figure><h3>Two ways to calculate the flow</h3><p>The slider uses the rectangular duct solution with 200 odd terms. Each flow is the channel conductance times the common pressure drop. Dividing the inlet flow by the sum of all six conductances gives that pressure drop.</p><h3>Numerical check</h3><p>For each end case, a separate calculation solves the velocity equation on a grid with zero velocity at every wall. The finest grids use 5 µm spacing, with 400 × 200 intervals for the original section and 400 × 180 for the smaller one. Integrating velocity across the section gives a flow within 0.006% of the series result in both cases. This checks the calculation under the stated assumptions. A physical plate would also need an assessment of the inlet and outlet geometry.</p><div class=\"project-files\"><a href=\"code/section.csv\" download>Grid checks (CSV)</a><a href=\"code/cooling_results.csv\" download>All 101 cases (CSV)</a><a href=\"https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code\" target=\"_blank\" rel=\"noopener noreferrer\">Code and results ↗</a></div>",
+    "action": "Try the model"
   },
   {
-    id:'cells',name:'Battery module cooling',category:'Thermal modelling',action:'Read study',
-    type:'Research · Heat conduction',alt:'Comparison of simulated battery module temperature spreads',
-    brief:'Using a diamond shape for the heat spreader cut the predicted temperature spread from 19.0 to 6.1 °C.',
-    intro:'Could a change in the shape of a heat spreader make temperatures more uniform across a battery module? I compared aluminum designs with equal cross sectional areas in a 3D conduction model.',
-    caption:'Reported temperature spread from the conduction study. These are simulated values.',
-    body:`
-      <h3>Temperature spread across the module</h3>
-      <div class="lab temperature">
-        <div class="bar-row"><b>Reference</b><div class="bar"><i style="width:100%;background:#ffaa59"></i></div><span>19.0 °C</span></div>
-        <div class="bar-row"><b>Diamond</b><div class="bar"><i style="width:32.1053%"></i></div><span>6.1 °C</span></div>
-        <div class="mini">Predicted difference between the hottest and coolest points.</div>
-      </div>
-      <p>The diamond configuration reduced the spread by <strong>12.9 °C, or about 68%</strong>. This comparison describes temperature uniformity. It does not tell us how much the maximum temperature changed.</p>
-      <h3>Checking the mesh</h3>
-      <p>The fine mesh Grid Convergence Index was below 0.5%. This estimates the effect of mesh spacing on the numerical result. A physical module test would be needed to check the prediction against measured temperatures.</p>`
+    "id": "reactor",
+    "name": "Flow in a water treatment reactor",
+    "category": "Water treatment",
+    "type": "Lakehead University · BioLargo Canada",
+    "art": "reactor.svg",
+    "alt": "Conceptual path of water through a porous region in a reactor",
+    "brief": "I used ANSYS Fluent to study how nozzle geometry and porous materials affect pressure loss and the time water spends in an advanced oxidation reactor.",
+    "intro": "A pump can deliver the required flow while some parts of a reactor receive very little water. My work with BioLargo Canada looked at how the internal design affects the path water takes.",
+    "caption": "Conceptual flow path. The drawing omits the industrial dimensions and internal design details.",
+    "body": "<h3>What I varied</h3><p>During my Mitacs Accelerate fellowship at Lakehead University, I modelled the inlet nozzles and flow through porous regions. I varied the nozzle geometry, porosity and permeability to study their effect on the flow field.</p><h3>How I compared designs</h3><p>I examined velocity, pressure loss and residence time together. A lower pressure loss can ease pumping requirements, but the velocity field can also show whether water takes a short path through the reactor. I discussed these comparisons and the model assumptions with the project team.</p><h3>What the model can tell us</h3><p>Flow calculations help compare designs. Measuring treatment performance would also require information about water chemistry and contaminant removal. The industrial case files and numerical results are outside the scope of this public summary.</p>",
+    "action": "Read study"
   },
   {
-    id:'reactor',name:'Water treatment reactor',category:'CFD simulation',action:'Read study',
-    type:'Lakehead University · BioLargo Canada',alt:'Reactor modelling workflow',
-    brief:'I used ANSYS Fluent to study how reactor geometry affected pressure loss and the time water spent inside.',
-    intro:'At Lakehead University and BioLargo Canada, I used computational fluid dynamics (CFD) to study how water moved through an advanced oxidation reactor at flow rates from 5 to 20 L/min.',
-    caption:'Study workflow. No partner geometry or proprietary simulation fields are shown.',
-    body:`
-      <h3>Why the flow pattern matters</h3>
-      <p>Two designs can pass the same amount of water while giving it different paths through the reactor. I varied the nozzle geometry, porosity and permeability, then compared flow distribution, pressure loss and residence time.</p>
-      <h3>Checking conservation of mass</h3>
-      <p>I checked convergence and compared the simulated mass entering and leaving the reactor. The imbalance was <strong>below 0.1%</strong>. This is a numerical check. Treatment efficiency would need a separate assessment.</p>
-      <h3>Design review</h3>
-      <p>I discussed the assumptions behind the model, its limits and the design recommendations with the university and industry teams.</p>`
+    "id": "bracket",
+    "name": "Deflection of a steel bracket arm",
+    "category": "Structural mechanics",
+    "type": "Independent study · Finite elements",
+    "art": "bracket.png",
+    "alt": "Cantilever arm displacement and tip displacement with mesh refinement",
+    "brief": "Under a 400 N load, the predicted tip displacement more than doubles as the mesh becomes finer. A beam calculation gives a reference value.",
+    "intro": "The coarsest mesh predicts 0.4233 mm of deflection. The finest predicts 0.8553 mm. The difference matters whenever a design decision depends on a fraction of a millimetre.",
+    "caption": "The graph tracks mean displacement at the free end. The horizontal reference is the beam solution.",
+    "body": "<figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/br_geometry.png\" aria-label=\"Open larger figure. Bracket with a mounting flange and a projecting arm\"><img src=\"assets/br_geometry.png\" alt=\"Bracket with a mounting flange and a projecting arm\" loading=\"lazy\"></a><figcaption>BR03. The arm projects 140 mm from the mounting face. The 60 × 50 × 8 mm flange has two holes, each 11 mm in diameter, spaced 24 mm apart centre to centre.</figcaption></figure><figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/mount.svg\" aria-label=\"Open larger figure. Side and front views of the bracket\"><img src=\"assets/mount.svg\" alt=\"Side and front views of the bracket\" loading=\"lazy\"></a><figcaption>Dimensions of the arm and mounting face, in millimetres.</figcaption></figure><h3>What the model includes</h3><p>The calculation isolates an arm 140 mm long, 8 mm deep and 50 mm wide. The left edge is fixed. A uniformly distributed downward load on the free end totals 400 N. The material has a Young’s modulus of 200 GPa and a Poisson ratio of 0.30. The plane stress model uses linear triangular elements with a thickness of 50 mm.</p><h3>Beam check</h3><p>The second moment of area is 50 × 8³ / 12 = 2,133.33 mm⁴. The beam formula PL³ / (3EI) gives 0.85750 mm. With 40,960 triangles, the calculated mean tip displacement is 0.85529 mm, about 0.26% below the beam result. The support reaction is 400 N and the reaction moment is 56 N·m.</p><figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/stress.png\" aria-label=\"Open larger figure. Von Mises stress along the deformed cantilever arm\"><img src=\"assets/stress.png\" alt=\"Von Mises stress along the deformed cantilever arm\" loading=\"lazy\"></a><figcaption>Computed stress on the finest mesh. Deformation is magnified ten times and the colour scale stops at 110 MPa.</figcaption></figure><h3>How much confidence does the comparison give?</h3><p>The last two meshes differ by about 1.2% in displacement. The beam result is a useful check on stiffness. Local stress near an ideal fixed edge depends strongly on the boundary conditions. The flange, fasteners and contact are absent from the calculation, so it cannot establish the strength of the assembly.</p><div class=\"project-files\"><a href=\"code/arm.csv\" download>Mesh results (CSV)</a><a href=\"https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code\" target=\"_blank\" rel=\"noopener noreferrer\">Code and results ↗</a></div>",
+    "action": "Read study"
   },
   {
-    id:'bracket',name:'Support bracket deflection',category:'Finite element analysis',action:'Read study',
-    type:'Independent study · Python and SciPy',alt:'Tip displacement approaching a beam theory reference with mesh refinement',
-    brief:'Refining the mesh brought the predicted tip deflection to within 1.46% of the beam calculation.',
-    intro:'The question was how far a steel support arm would bend under a 400 N downward load. This study isolates the 140 mm arm and uses beam theory as an independent check on a plane stress finite element model.',
-    caption:'Calculated tip displacement across four meshes, compared with the beam theory reference.',
-    body:`
-      <h3>Does a finer mesh change the answer?</h3>
-      <table><thead><tr><th>Triangles</th><th>Tip deflection</th></tr></thead><tbody>
-        <tr><td>160</td><td>0.42330 mm</td></tr><tr><td>640</td><td>0.68226 mm</td></tr>
-        <tr><td>2,560</td><td>0.80629 mm</td></tr><tr><td>10,240</td><td>0.84495 mm</td></tr>
-        <tr><td>Beam theory</td><td>0.85750 mm</td></tr>
-      </tbody></table>
-      <h3>What the comparison shows</h3>
-      <p>The finest result differs from beam theory by 1.46%, but the final refinement still changed displacement by 4.79%. I would refine the mesh again or use higher order elements before calling the solution independent of the mesh.</p>
-      <p class="mini">This conceptual benchmark was prepared with AI assistance. It excludes joint, fastener and weld strength.</p>`
+    "id": "cells",
+    "name": "Temperature variation in a battery module",
+    "category": "Heat transfer",
+    "type": "Research manuscript · Thermal simulation",
+    "art": "cells.svg",
+    "alt": "Simulated temperature range along Line 7, with and without a diamond shaped aluminum distributor",
+    "brief": "On one line across the top of a simulated battery module, the temperature range fell from about 19 °C to 6.1 °C with an aluminum heat distributor.",
+    "intro": "When comparing heat distributors, the first question is where to measure the temperature difference. In this study, we compared temperatures along a specific line on the top plane of a 2 × 2 array of cylindrical cells.",
+    "caption": "The two bars show the highest temperature minus the lowest along Line 7. The values come from a simulation.",
+    "body": "<h3>What changed</h3><p>The simulation without a distributor gave a range of about 19 °C along that line. With a diamond shaped aluminum distributor, the range was about 6.1 °C. The difference is approximately 12.9 °C, or 68% of the original range.</p><h3>How to interpret the result</h3><p>A smaller range means that temperatures along the sampled line were more uniform. To determine the maximum temperature in the full module, we would need to examine the entire temperature field. This comparison comes from a research manuscript and does not establish a measured change in battery performance.</p>",
+    "action": "Read study"
   },
   {
-    id:'skid',name:'Pump skid rail stiffness',category:'Structural mechanics',action:'Read study',
-    type:'Independent study · Beam mechanics',alt:'Calculated bending moment along the skid rail',
-    brief:'A beam calculation and a finite element model both predicted 0.174 mm of deflection at midspan.',
-    intro:'A preliminary pump layout raised a practical question. How much would each supporting rail bend if two rails shared a 2,000 N equipment load equally?',
-    caption:'Calculated bending moment along a single idealized rail under the assumed point loads.',
-    body:`
-      <h3>Loading the rail</h3>
-      <p>The model uses a simply supported steel rail 1.2 m long. Each of the two 500 N point loads acts 300 mm from the nearest end. The rectangular hollow section measures 80 × 40 mm with 4 mm walls.</p>
-      <h3>Comparing two methods</h3>
-      <p>Beam theory gave a peak bending moment of <strong>150 N·m</strong> and a midspan deflection of <strong>0.174 mm</strong>. A beam finite element model reproduced the deflection with 4 to 64 elements. The point loads coincided with element nodes. Between loads, the idealized beam displacement is cubic, which the beam element interpolation can reproduce.</p>
-      <h3>Scope</h3>
-      <p>The result checks one idealized rail. A complete frame assessment would also need to address load transfer through the cross members, mounting plates, welds, anchors and vibration.</p>
-      <p class="mini">This conceptual benchmark was prepared with AI assistance. It does not establish a rated capacity.</p>`
+    "id": "fsi",
+    "name": "A flexible plate in a flowing fluid",
+    "category": "Fluid and structure interaction",
+    "type": "Research article · Physics of Fluids",
+    "art": "fsi.svg",
+    "alt": "Conceptual sketch of a flexible plate interacting with a moving fluid",
+    "brief": "How does the movement of a flexible plate change when the surrounding fluid becomes more or less viscous as it shears?",
+    "intro": "A moving fluid exerts forces on a flexible plate. As the plate bends, its motion changes the surrounding flow. Both effects need to be considered when studying the resulting oscillations.",
+    "caption": "Sketch of the interaction. The curves illustrate possible positions of the plate.",
+    "body": "<h3>The research question</h3><p>Our study examined the three dimensional response of a flexible body in fluids described by a power law. The power law relates the fluid’s apparent viscosity to its rate of deformation. This lets us compare fluids that thin under shear with fluids that thicken.</p><h3>Related work at the University of Alberta</h3><p>My work in coupled simulation involved OpenFOAM for fluid flow, CalculiX for structural response and preCICE to exchange information between solvers. The paper describes the study setup and results in detail.</p><div class=\"project-files\"><a href=\"https://doi.org/10.1063/5.0356185\" target=\"_blank\" rel=\"noopener noreferrer\">Read the Physics of Fluids article ↗</a></div>",
+    "action": "Read study"
+  },
+  {
+    "id": "energy",
+    "name": "Heat balance in a cold plate",
+    "category": "Thermal design",
+    "type": "Independent study · Energy balance",
+    "art": "cp_geometry.png",
+    "alt": "Cold plate with a raised cover showing six straight channels",
+    "brief": "At 0.60 L/min, a 120 W load raises the average water temperature by 2.88 °C. The calculation also estimates the pressure needed to overcome channel friction.",
+    "intro": "Increasing the water flow lowers the outlet temperature rise, but it takes more pressure to drive water through the passages. This example calculates both changes for a plate 180 mm long.",
+    "caption": "CP01. The cover is raised to show the six passages. This plate has different dimensions from the interactive height study.",
+    "body": "<figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/coldplate.svg\" aria-label=\"Open larger figure. Dimensioned plate with six straight channels and eight holes\"><img src=\"assets/coldplate.svg\" alt=\"Dimensioned plate with six straight channels and eight holes\" loading=\"lazy\"></a><figcaption>The assembled plate measures 180 × 100 × 12 mm. A 3 mm cover sits on a 9 mm base. Eight holes have a diameter of 5 mm.</figcaption></figure><h3>How the water moves</h3><p>Each passage is 180 mm long, 4 mm wide and 3 mm deep, with 14 mm between centres. At equal flow, each carries 0.10 L/min. The hydraulic diameter is 3.429 mm and the Reynolds number is about 533. The fully developed laminar solution gives 54.80 Pa of friction loss along each parallel path.</p><h3>How much the water warms</h3><p>Assume all 120 W enters the water. At 0.60 L/min, a density of 997 kg/m³ gives a mass flow of 0.00997 kg/s. Dividing 120 W by that flow and the heat capacity of 4,180 J/(kg·K) gives a bulk temperature rise of 2.88 K.</p><figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/energy.svg\" aria-label=\"Open larger figure. Pressure loss rises and bulk temperature rise falls with increasing flow\"><img src=\"assets/energy.svg\" alt=\"Pressure loss rises and bulk temperature rise falls with increasing flow\" loading=\"lazy\"></a><figcaption>Calculated changes in the flow range from 0.30 to 1.20 L/min at fixed heat input.</figcaption></figure><h3>Limits of the calculation</h3><p>The pressure estimate excludes manifolds, entrances and fittings. The heat balance gives the change in average water temperature. Estimating the hottest wall temperature would also require a model of heat conduction, convection and contact resistance.</p><div class=\"project-files\"><a href=\"code/energy.csv\" download>Flow sweep (CSV)</a><a href=\"https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code\" target=\"_blank\" rel=\"noopener noreferrer\">Code and results ↗</a></div>",
+    "action": "Read study"
+  },
+  {
+    "id": "skid",
+    "name": "Bending of a pump skid rail",
+    "category": "Structural mechanics",
+    "type": "Independent study · Beam elements",
+    "art": "sk_geometry.png",
+    "alt": "Concept model of a pump and motor supported by a steel frame",
+    "brief": "A simple beam model shows how a pair of loads bends one rail of a 1,200 mm long pump skid. The predicted midspan deflection is 0.174 mm.",
+    "intro": "The question here is how much one long rail deflects when equipment weight is shared equally between two rails. The calculation uses an assumed total load of 2,000 N.",
+    "caption": "SK02. The frame measures 1,200 × 600 mm in plan. The equipment shapes represent the space needed for a pump and motor.",
+    "body": "<figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/frame.svg\" aria-label=\"Open larger figure. Frame and rail section with dimensions\"><img src=\"assets/frame.svg\" alt=\"Frame and rail section with dimensions\" loading=\"lazy\"></a><figcaption>The beam calculation uses the long side rail. The cross members are shown for context.</figcaption></figure><h3>From frame to beam</h3><p>Each steel rail has a hollow rectangular section 80 mm deep and 40 mm wide with a 4 mm wall. The model treats a single rail as a simply supported beam with a 1,200 mm span. Two 500 N forces act at 300 and 900 mm from the left support.</p><figure><a target=\"_blank\" rel=\"noopener\" href=\"assets/skid.svg\" aria-label=\"Open larger figure. Supports, applied forces and calculated deflection along the rail\"><img src=\"assets/skid.svg\" alt=\"Supports, applied forces and calculated deflection along the rail\" loading=\"lazy\"></a><figcaption>The bending moment reaches 150 N·m between the loads. The largest deflection occurs halfway along the span.</figcaption></figure><h3>Independent check</h3><p>For the ideal rectangular section, I = (40 × 80³ − 32 × 72³) / 12 = 711,338.67 mm⁴. With E = 200 GPa, the analytical midspan deflection is 0.17397 mm. Cubic beam elements reproduce that value on all five meshes because the loads fall exactly on nodes and the beam solution is piecewise cubic.</p><h3>Scope</h3><p>This example leaves out the weight of the frame, joint flexibility, vibration and load redistribution through the cross members. Evaluating an operating skid would require the actual equipment loads, supports and mounting details.</p><div class=\"project-files\"><a href=\"code/rail.csv\" download>Beam check (CSV)</a><a href=\"https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code\" target=\"_blank\" rel=\"noopener noreferrer\">Code and results ↗</a></div>",
+    "action": "Read study"
+  },
+  {
+    "id": "decomposition",
+    "name": "Finding patterns in flow data",
+    "category": "Scientific computing",
+    "type": "University of Alberta · Research",
+    "art": "decomposition.svg",
+    "alt": "Illustration of a series of flow snapshots and a spatial pattern with its time history",
+    "brief": "I used Python to study which patterns in a large set of simulated flow fields accounted for the main changes over time.",
+    "intro": "A flow simulation can produce thousands of values at each time step. Looking at each frame separately makes it difficult to see which changes keep recurring.",
+    "caption": "Illustration of the analysis. The shapes and time trace are schematic.",
+    "body": "<h3>From snapshots to patterns</h3><p>As a research assistant at the University of Alberta, I worked with three dimensional simulation data. A useful starting point is to arrange values at the same locations in consecutive columns. Subtracting the time average separates fluctuations from the mean flow.</p><h3>Checking a simpler representation</h3><p>A spatial pattern describes where a change occurs. Its time coefficient describes how strongly that pattern appears in each snapshot. Reconstructing the snapshots with a few patterns and examining the residual can show which features the simpler model misses.</p>",
+    "action": "Read study"
+  },
+  {
+    "id": "nanofluid",
+    "name": "Natural convection beside a vertical plate",
+    "category": "Applied mathematics",
+    "type": "Research article · Chinese Journal of Physics",
+    "art": "nanofluid.svg",
+    "alt": "Heated vertical plate and a nearby fluid with an imposed heat flux",
+    "brief": "What happens to the flow beside a heated plate when the heat supplied at its surface gradually weakens?",
+    "intro": "Heating a fluid beside a vertical plate changes its density. The resulting buoyancy sets the fluid in motion. In this paper, we studied how that motion evolves when the heat flux at the wall decays over time.",
+    "caption": "Idealized vertical boundary and surrounding fluid. The plate extends indefinitely in the mathematical model.",
+    "body": "<h3>Why use an infinite plate?</h3><p>Removing the ends of the plate lets us study how velocity and temperature change with time and distance from the surface without also modelling flow around the edges.</p><h3>Connection to teaching</h3><p>The problem offers a concrete example of a boundary condition. Prescribing a temperature fixes the value at the wall. Prescribing heat flux instead sets a condition on the temperature gradient there.</p><div class=\"project-files\"><a href=\"https://doi.org/10.1016/j.cjph.2019.02.029\" target=\"_blank\" rel=\"noopener noreferrer\">Read the Chinese Journal of Physics article ↗</a></div>",
+    "action": "Read study"
   }
 ];
-projects.push(...[{"id": "fsi", "name": "Fluid and flexible body interaction", "category": "Published research", "action": "Read study", "type": "University of Alberta · Physics of Fluids", "alt": "Diagram of a flexible body in a flowing fluid", "brief": "Coupled modelling of non‐Newtonian flow and a flexible body, published in Physics of Fluids in 2026.", "intro": "This collaborative research examines how a non‐Newtonian fluid and a flexible structure affect one another in three dimensions.", "body": "<h3>Research contribution</h3><p>My University of Alberta research involved mathematical and computational models of pressure driven non‐Newtonian flows and flexible structures. The modelling tools included OpenFOAM, preCICE and CalculiX, supported by analytical comparisons and parameter studies.</p><h3>Published work</h3><p>Verma, Aitken, Un Nisa, Ghommem, Khalid and Hemmati, Physics of Fluids, 38, 123103 (2026).</p><p><a class=\"action-link\" href=\"https://doi.org/10.1063/5.0356185\" target=\"_blank\" rel=\"noopener noreferrer\">Read the journal article</a></p><p class=\"mini\">The diagram explains the coupling concept. The diagram represents the method rather than a numerical result.</p>"}, {"id": "decomposition", "name": "Analysis of CFD datasets", "category": "University research", "action": "Read study", "type": "University of Alberta · 2024 to 2025", "alt": "Workflow from simulation data to reduced representations", "brief": "Python analysis of three dimensional CFD datasets to identify dominant flow structures and reduced representations.", "intro": "During my research assistant appointment at the University of Alberta, I analysed high fidelity simulation datasets to understand their dominant spatial and temporal behaviour.", "body": "<h3>Analysis approach</h3><p>I used Python and data driven decomposition to identify dominant flow structures and build reduced order representations. The work connected the original simulation fields with a smaller set of variables that described important flow behaviour.</p><h3>Research context</h3><p>The appointment also involved geometry preparation and numerical verification for coupled fluid dynamics, structural response and acoustics. Working with the simulation fields helped connect a large amount of numerical data with the behaviour of the underlying system.</p><h3>Available evidence</h3><p>This entry describes the methods and scope of the appointment. Quantitative accuracy and runtime comparisons are not included in this public summary.</p>"}, {"id": "energy", "name": "Cold plate hydraulic and energy balance", "category": "Independent numerical study", "action": "Read study", "type": "Independent study · Python", "alt": "Calculated temperature rise against water flow rate", "brief": "An energy balance predicts a 2.88 K bulk coolant rise at 120 W and 0.6 L/min total flow.", "intro": "This preliminary cold plate study considers six parallel channels, each 180 mm long with a 4 × 3 mm cross section. It connects channel resistance with coolant heating.", "body": "<h3>Calculated operating point</h3><p>At a total flow of 0.6 L/min, the rectangular duct model predicts a channel friction loss of 54.80 Pa and a Reynolds number of 533.4. A bulk energy balance gives a coolant rise of 2.88 K under a 120 W heat load.</p><h3>Design implications</h3><p>Higher flow lowers the calculated bulk coolant rise while increasing channel friction loss. Entrance effects may matter because the estimated development length is a substantial fraction of the channel length.</p><p class=\"mini\">This is an AI assisted conceptual study. Manifolds, contact resistance, heat spreading and wall temperature are outside this calculation. The source below reproduces the hydraulic and energy balance results.</p><a class=\"action-link\" href=\"code/cooling_network.py\" download>Download Python source</a>"}, {"id": "nanofluid", "name": "Nanofluid convection with damped heating", "category": "Published research", "action": "Read study", "type": "Chinese Journal of Physics · 2019", "alt": "Conceptual diagram of convection beside a heated plate", "brief": "A published mathematical study of free convection beside a vertical plate with a damped thermal flux.", "intro": "This work studies free convection of a nanofluid near an infinite vertical plate under a damped thermal flux boundary condition.", "body": "<h3>Mathematical research</h3><p>The study connects the thermal boundary condition with the fluid response. It forms part of my research in fluid mechanics and transport phenomena.</p><h3>Published work</h3><p>Un Nisa, Hajizadeh and Nazar, Chinese Journal of Physics, 59, 175–188 (2019).</p><a class=\"action-link\" href=\"https://doi.org/10.1016/j.cjph.2019.02.029\" target=\"_blank\" rel=\"noopener noreferrer\">Read the journal article</a><p class=\"mini\">The illustration shows the problem geometry. It does not show a solved temperature or velocity field.</p>"}]);
-projects.sort((a,b)=>["reactor","cells","fsi","decomposition","plate","energy","bracket","skid","nanofluid"].indexOf(a.id)-["reactor","cells","fsi","decomposition","plate","energy","bracket","skid","nanofluid"].indexOf(b.id));
-projects.filter(p=>['fsi','decomposition','energy','nanofluid'].includes(p.id)).forEach(p=>{
-  p.caption = ['energy'].includes(p.id) ? 'Calculated bulk coolant temperature rise. Model assumptions are given below.' : 'Diagram of the problem or method. No solver field is shown.';
-});
 function makeCard(project) {
   const item=document.createElement('article');
   item.className='project';
   item.innerHTML=`
-    <div class="art"><img width="1080" height="648" loading="${projects.indexOf(project)>2?'lazy':'eager'}" src="assets/${project.id}.svg" alt="${project.alt}"></div>
+    <div class="art"><img width="1080" height="648" loading="${projects.indexOf(project)>2?'lazy':'eager'}" src="assets/${project.art}" alt="${project.alt}"></div>
     <div class="card-main"><p class="tag">${project.category}</p><p class="project-context">${project.type}</p><h3>${project.name}</h3><p>${project.brief}</p>
     <button type="button" class="project-link" aria-label="${project.action}, ${project.name}" aria-haspopup="dialog">${project.action}<svg aria-hidden="true"><use href="#more"/></svg></button></div>`;
   item.querySelector('button').addEventListener('click',()=>{
@@ -117,13 +140,13 @@ showAll.addEventListener('click',()=>{
   $('#project-title').textContent=expand?'All nine studies':'Research & engineering studies';
   showAll.querySelector('span').textContent=expand?'Show fewer':'View all 9 projects';
   showAll.querySelector('use').setAttribute('href',expand?'#less':'#more');
-  if (expand) more.scrollIntoView({block:'nearest'});
+  if (expand) more.scrollIntoView({block:'start'});
 });
 function openProject(p) {
   dialog.dataset.study=p.id;
   $('#detail-tag').textContent=p.type;
   $('.detail-body').innerHTML=`<h2 id="detail-title">${p.name}</h2><p>${p.intro}</p>
-  ${p.caption?`<figure><img src="assets/${p.id}.svg" alt="${p.alt}" width="1080" height="648" style="height:auto"><figcaption>${p.caption}</figcaption></figure>`:''}${p.body}`;
+  ${p.caption?`<figure><a target="_blank" rel="noopener" href="assets/${p.art}" aria-label="Open larger figure. ${p.alt}"><img src="assets/${p.art}" alt="${p.alt}" width="1080" height="648" style="height:auto"></a><figcaption>${p.caption}</figcaption></figure>`:''}${p.body}`;
   if (p.id==='plate') setupLab();
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;

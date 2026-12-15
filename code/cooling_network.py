@@ -6,6 +6,8 @@ import csv
 import numpy as np
 
 def conductance(width, height, length, viscosity=0.00089):
+    if min(width,height,length,viscosity)<=0:
+        raise ValueError("All dimensions and viscosity must be positive.")
     n = np.arange(1, 400, 2, dtype=float)
     correction = 1 - 192*height/(np.pi**5*width)*np.sum(
         np.tanh(n*np.pi*width/(2*height))/n**5)
@@ -22,6 +24,8 @@ def height_study(reduction_um):
     return flow, pressure
 
 def energy_study(flow_l_min):
+    if not np.isfinite(flow_l_min) or flow_l_min<=0:
+        raise ValueError("Use a positive water flow rate.")
     flow = flow_l_min/60000
     pressure = flow/(6*conductance(.004, .003, .18))
     bulk_rise = 120/(997*4180*flow)

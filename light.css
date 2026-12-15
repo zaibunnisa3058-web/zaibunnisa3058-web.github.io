@@ -1,0 +1,100 @@
+:root{color-scheme:light;--base:#fff;--panel:#f4f7f9;--card:#fff;--line:#d8e1e7;--stroke:#b5c4cf;--text:#193348;--soft:#425b6b;--muted:#5c7180;--accent:#116d73;--black:#fff;--wrap:min(87vw,79rem)}
+body{background:white;color:var(--text)}
+header{background:#fffffff5;border-color:var(--line);box-shadow:0 2px 14px #17334806}
+.brand{color:#173348}
+.brand img,footer img{filter:brightness(.56) saturate(1.8)}
+nav a{color:#526573}
+nav a[aria-current],nav a:hover{color:#116d73}
+.hero{background:#fff;border-bottom:0}
+.hero-inner{padding-block:4.1rem;grid-template-columns:1.2fr 1fr;gap:8%;min-height:0;align-items:center}
+h1{color:#183449;font-size:clamp(3.2rem,5vw,5.1rem)}
+.degree{color:#607582}
+.professional{color:#a05232;letter-spacing:.08em}
+.role{color:#254958;font-size:clamp(1.7rem,2.5vw,2.6rem);line-height:1.25;font-weight:400;letter-spacing:-.045em}
+.bio{margin-top:1.6rem;margin-bottom:1rem;font-size:1.12rem;line-height:1.85}
+.hero-detail{color:var(--soft);font-size:1.03rem;line-height:1.8;margin-bottom:1.9rem;max-width:37rem}
+.location{color:#5c7180}
+.primary{background:#146d73;color:white;border-color:#146d73}
+.primary:hover{background:#0b565c;box-shadow:0 4px 16px #146d731a}
+.outline{background:white;color:#264b60;border-color:#b7c8d2}
+.outline:hover,.round:hover{background:#eef7f7;border-color:#146d73;color:#146d73}
+.contact-btn{background:white;color:#16686f;border-color:#83abae}
+.profile-panel{border:1px solid var(--line);border-radius:0;background:#f5f8fa;padding:1.7rem 1.9rem;box-shadow:14px 14px 0 #e9eff3}
+.profile-panel h2{font-size:1.7rem;line-height:1.35;font-weight:400;color:#193348;margin:1rem 0 1.2rem;letter-spacing:-.04em}
+.hero-figure{margin:1rem -1rem 1.5rem}
+.hero-figure img{width:100%;height:auto}
+.hero-figure figcaption{padding-inline:1rem;font-size:.88rem;line-height:1.65;color:#536b7b}
+.profile-item{padding:.85rem 0}
+.profile-item strong{font-size:1rem}
+.profile-item p{font-size:.88rem}
+.profile-item span{font-size:.76rem}
+.profile-panel>.action-link{margin-top:.7rem}
+.band{padding-block:5.1rem}
+h2{font-size:clamp(2rem,3.1vw,3.2rem);letter-spacing:-.045em;line-height:1.16}
+.practice{background:#f2f6f8}
+.practice h2{margin-top:1rem}
+.practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:2.6rem}
+.practice-grid article{border-top:2px solid #156e74;padding-top:1.2rem}
+.practice-grid h3{font-size:1.4rem;margin-bottom:1rem}
+.practice-grid p{line-height:1.85;color:var(--soft);margin-top:.85rem;font-size:1.02rem}
+.projects{background:white}
+.section-title .tag{margin-bottom:.65rem}
+.section-intro{font-size:1.075rem;line-height:1.8;color:var(--soft);max-width:52rem;margin:-.2rem 0 2rem}
+.project{border-radius:.25rem;background:white;border-color:#d4dfe5;box-shadow:0 4px 18px #18344904}
+.project:hover,.project:focus-within{background:white;border-color:#42878c;box-shadow:0 7px 25px #1834490d}
+.project:hover .project-link,.action-link:hover,.links a:hover{color:#954628}
+.art{background:#f5f8fa;border-bottom:1px solid #d8e1e7}
+.card-main h3{font-size:1.44rem}
+.card-main p:not(.tag){color:var(--soft)}
+.card-main .project-context{color:#5c7180;font-size:.82rem}
+.org{color:#274b5f}
+.timeline li:before{background:#fff;box-shadow:0 0 0 5px #fff}
+.timeline li{border-color:#bdcfd9}
+.methods strong{color:#193348}
+.methods p{line-height:1.8}
+.teaching{background:#f4f7f9}
+.teaching .split{gap:9%}
+.teaching .summary>p{margin-top:1.4rem}
+.teaching-detail h3{font-size:1.3rem;margin-top:1.8rem;margin-bottom:.7rem}
+.teaching-detail h3:first-child{margin-top:0}
+.teaching-detail p{color:var(--soft);line-height:1.85}
+.papers{background:white}
+.paper-list a:hover h3{color:#116d73}
+.code{background:#f4f7f9}
+.code-files>a{color:#116d73}
+.code-files>a:hover{color:#954628}
+.contact{background:white}
+.email-row a:hover{color:#116d73}
+footer{background:#f5f8fa}
+footer a:hover{color:#193348}
+.round{background:white;color:#31566b;border-color:#b5c7d1}
+dialog,.dialog-bar{background:#fff;color:#193348;border-color:#c2d0d8}
+dialog::backdrop{background:#17334866;backdrop-filter:blur(5px)}
+.detail-body strong{color:#163c50}
+.detail-body figure img{background:#f5f8fa;border:1px solid var(--line)}
+.lab{background:#f4f8fa}
+.bar{background:#dbe6eb}
+.bar i{background:#137d82}
+.bar-row.four{color:#954628}
+.four .bar i{background:#b65b36}
+.lab-results strong{color:#173d50}
+.detail-body .temperature .bar-row:first-child .bar i{background:#a05a35!important}
+.skip{background:#146d73;color:#fff}
+@media(min-width:761px) and (max-width:1100px){nav{gap:1rem}nav a{font-size:.85rem}.brand img{display:none}.hero-inner{gap:5%}.profile-panel{padding:1.3rem}.profile-panel h2{font-size:1.4rem}.practice-grid{gap:1.8rem}.contact-btn{font-size:.84rem;padding:.6rem .8rem}}
+@media(max-width:760px){nav{background:white;border-color:var(--line);box-shadow:0 9px 12px #19334814}nav a{border-color:var(--line)}.hero-inner{display:block;padding-block:2.8rem}.bio{font-size:1.08rem}.hero-detail{font-size:1rem}.profile-panel{margin-top:2.8rem;padding:1.4rem;box-shadow:8px 8px 0 #e9eff3}.profile-panel h2{font-size:1.6rem}.hero-figure{max-width:36rem}.band{padding-block:3.6rem}.practice-grid{grid-template-columns:1fr;gap:2rem}.practice-grid p{font-size:1.03rem}.section-title{align-items:flex-start}.section-title .action-link{white-space:normal;text-align:right;max-width:7.8rem}.section-intro{font-size:1rem}.teaching .split{gap:2rem}.card-main h3{font-size:1.5rem}h1{font-size:clamp(2.8rem,11vw,4.6rem)}.role{font-size:clamp(1.6rem,6.4vw,2.3rem)}}
+@media(min-width:1101px){nav{gap:1.3rem}nav a{flex-shrink:0}}
+
+.course-list{padding-left:1.25rem;margin:1rem 0 1.7rem;columns:2;column-gap:1.5rem;color:var(--soft)}
+.course-list li{padding:0 0 .6rem .2rem;break-inside:avoid;line-height:1.6}
+@media(max-width:500px){.course-list{columns:1}}
+
+.appointment-list{margin-top:1rem}
+.appointment-list p{color:var(--soft);line-height:1.7;margin-bottom:1.1rem}
+.appointment-list strong{font-weight:400;color:var(--text)}
+.appointment-list span{font-size:.9rem;color:var(--muted)}
+@media(min-width:761px) and (max-width:1080px){.topbar{gap:.7rem}nav{gap:.7rem}nav a{font-size:.82rem}.brand{font-size:.88rem}.contact-btn{font-size:.8rem;padding:.6rem .65rem}}
+
+#github-profile[hidden],#github-code[hidden]{display:none}
+#github-code{margin-top:1.25rem;width:fit-content}
+.contact .links{flex-wrap:wrap;gap:1rem 1.4rem}
+@media(max-width:480px){.contact .links{gap:.85rem 1.1rem}.code-files>a{flex-wrap:wrap;row-gap:.25rem}}

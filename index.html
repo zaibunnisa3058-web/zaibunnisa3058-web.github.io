@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Zaib Un Nisa, PhD | Applied Mathematics, Research and Teaching</title>
+  <title>Zaib Un Nisa, PhD | Computational Science and Engineering</title>
   <meta name="description" content="Zaib Un Nisa is an applied mathematician in Edmonton with experience in Canadian computational research, university mathematics teaching, CFD and thermal modelling. Explore research, publications, courses and reproducible calculations.">
   <link rel="canonical" href="https://zaibunnisa3058-web.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -13,9 +13,10 @@
 
   <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="light.css">
 
-  <script src="model.js" defer></script>
+
   <script src="main.js" defer></script>
   <script src="publications.js" defer></script>
+  <meta property="og:image" content="https://zaibunnisa3058-web.github.io/code/wake/vorticity.webp">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,73 +36,22 @@
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4.5v15Q7 17 12 21q5-4 10-1.5v-15Q16 2 12 6v15"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
   <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
-</svg>
-<header id="header">
-  <div class="wrap topbar">
-    <a href="#overview" class="brand" aria-label="Zaib Un Nisa home"><img src="assets/mark.svg" width="48" height="36" alt="">Zaib Un Nisa</a>
-    <nav aria-label="Main" id="nav">
-      <a href="#overview" aria-current="location">Overview</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#publications">Publications</a>
-      <a href="#code">Code</a>
-    </nav>
-    <div class="top-actions">
-      <a href="#contact" class="btn outline contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
-      <button type="button" class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="hero" id="overview" aria-labelledby="name">
-
-    <div class="wrap hero-inner">
-      <div class="intro">
-        <p class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Edmonton, Alberta, Canada</p>
-        <p class="tag professional">Research · Teaching · Industry</p><h1 id="name">Zaib Un Nisa<span class="degree">PhD</span></h1>
-        <p class="role">Applied mathematics and<br>computational fluid dynamics</p>
-        <p class="bio">I study how fluids move and how heat travels through a system. In Canada, I’ve worked on a water treatment reactor with Lakehead University and BioLargo Canada and on the interaction between fluids and flexible structures at the University of Alberta.</p>
-        <p class="hero-detail">I’ve taught calculus, linear algebra, multivariable calculus and other university mathematics courses in Pakistan. My work connects mathematical methods with questions about fluid flow, heat transfer and numerical accuracy.</p><div class="actions">
-          <a class="btn primary" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>View projects</a>
-          <a class="btn outline" href="Zaib_Un_Nisa_CV.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download CV</a>
-        </div>
-      </div>
-      <aside class="profile-panel" aria-label="Research background">
-        <p class="tag">Interactive study</p>
-        <h2>What changes when one channel loses 0.10 mm of height?</h2>
-        <figure class="hero-figure"><img width="1395" height="775" src="assets/duct.png" alt="Calculated speed across channel 4 drops as its height changes from 1.00 to 0.90 mm."><figcaption>The total flow stays at 0.50 L/min. The shallower channel carries 20.7% less water. The other five take up the difference.</figcaption></figure>
-        <div class="profile-item"><span>2025 to 2026</span><strong>Lakehead University &amp; BioLargo Canada</strong><p>Reactor flow and design analysis</p></div>
-        <div class="profile-item"><span>2023 to 2025</span><strong>University of Alberta</strong><p>Fluid dynamics, flexible structures and flow data</p></div>
-        <a href="#study/plate" class="action-link">Explore this calculation</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="band practice" id="practice">
-    <div class="wrap">
-      <p class="tag">Applied mathematics</p>
-      <h2>Research, industry and teaching</h2>
-      <div class="practice-grid">
-        <article><h3>Research</h3><p>Some fluids change viscosity as they move. In my work on these fluids, I use differential equations to describe how velocity and temperature vary with time and position. Where an analytical solution exists, it gives me a way to check the numerical result.</p></article>
-        <article><h3>Industry</h3><p>In a water treatment reactor, two designs can handle the same flow rate while moving water through very different paths. I compared the pressure loss and the time water spent inside each design to help the team decide which changes to explore.</p></article>
-        <article><h3>Teaching</h3><p>Calculus, linear algebra and differential equations provide a foundation for scientific computing. A sketch, a dimensional check or substitution into the original equation can help students assess whether a solution makes sense.</p></article>
-      </div>
-    </div>
-  </section>
-  <section class="projects band" id="projects" aria-labelledby="project-title">
-    <div class="wrap">
-      <div class="section-title">
-        <div><p class="tag">Selected work</p><h2 id="project-title">Research &amp; engineering studies</h2></div>
-        <button class="action-link" type="button" id="show-all" aria-expanded="false" aria-controls="other-projects"><span>View all 9 projects</span><svg aria-hidden="true"><use href="#more"/></svg></button>
-      </div>
-      <p class="section-intro">The research projects describe work with university and industry collaborators. The numerical examples use stated dimensions and loads so you can reproduce the results.</p>
-      <div class="grid" id="main-projects"></div>
-      <div class="grid" id="other-projects" hidden></div>
-      <p class="note">Select a figure inside a study to see it at full size. The engineering calculations use assumed loads and idealized geometry.</p>
-    </div>
-  </section>
-  <section class="experience band" id="experience" aria-labelledby="exp-title">
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
+<header id="header"><div class="wrap topbar"><a class="brand" href="#overview"><img src="assets/mark.svg" width="45" height="34" alt="">Zaib Un Nisa</a><nav aria-label="Main navigation" id="nav"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#teaching">Teaching</a><a href="#publications">Publications</a><a href="#code">Code</a></nav>
+ <div class="top-actions"><a href="#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
+ <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="hero" id="overview"><div class="wrap hero-inner"><div class="intro">
+ <p class="location"><svg aria-hidden="true"><use href="#pin"/></svg> Edmonton, Alberta, Canada</p>
+ <h1>Zaib Un Nisa<span>, PhD</span></h1>
+ <p class="role">Computational Scientist &amp; Simulation Specialist</p>
+ <p class="bio">I use mathematics and simulation to study fluid flow, heat transfer and structural response. My work in Canada includes water treatment at Lakehead University with BioLargo and fluid structure interaction at the University of Alberta.</p>
+ <div class="actions"><a class="btn primary" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a><a class="btn outline" href="Zaib_Un_Nisa_CV.pdf" download><svg aria-hidden="true"><use href="#download"/></svg> Download CV</a></div>
+ </div><div class="flow-view" data-field="code/wake/">
+ <div class="vtop"><span class="figtag"><i></i> Cylinder wake <b>/</b> Re 100</span><div class="choice" role="group" aria-label="Plotted quantity"><button aria-pressed="true" data-fieldmode="vorticity">Vorticity</button><button aria-pressed="false" data-fieldmode="speed">Speed</button></div></div>
+ <img class="snapshot" width="1920" height="800" fetchpriority="high" src="code/wake/vorticity.webp" alt="Vorticity and streamlines around a cylinder in the channel at 12 seconds">
+ <div class="vtools"><button class="play" aria-pressed="false" aria-label="Play one repeating cycle"><svg aria-hidden="true"><use href="#play"/></svg><span>Play cycle</span></button>
+ <div class="legend" aria-live="polite"><span>−32</span><i></i><span>+32 s⁻¹</span></div><a href="projects/wake/" class="go">View study <svg aria-hidden="true"><use href="#jump"/></svg></a></div></div></div></section><section id="projects" class="band"><div class="wrap"><div class="section-title"><h2>Engineering projects</h2><a class="go" href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#jump"/></svg></a></div>
+ <div role="group" aria-label="Project filters" class="filters"><button data-category="all" aria-pressed="true">All projects <span>10</span></button><button data-category="cfd" aria-pressed="false">Fluid dynamics <span>5</span></button><button data-category="cooling" aria-pressed="false">Heat transfer <span>4</span></button><button data-category="structures" aria-pressed="false">Structures <span>3</span></button><button data-category="models" aria-pressed="false">Code & data <span>6</span></button><button data-category="research" aria-pressed="false">Research <span>5</span></button></div>
+ <span role="status" id="match-count" class="sr"></span><div class="gallery"><article id="card-plate" data-groups="cooling cfd models"><a class="card" href="projects/plate/"><div class="thumb plate"><img loading="eager" width="800" height="422" src="assets/cover_plate.svg" alt=""><small>Schematic</small></div><div class="card-body"><p class="tag">Liquid cooling</p><h3>Flow distribution in a cold plate</h3><p>A 0.10 mm reduction in one passage cuts its flow by 20.7% while the inlet meter still reads 0.50 L/min.</p></div><div class="card-foot"><span>Independent calculation · Python</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-reactor" data-groups="cfd research"><a class="card" href="projects/reactor/"><div class="thumb reactor"><img loading="eager" width="800" height="422" src="assets/cover_reactor.svg" alt=""><small>Schematic</small></div><div class="card-body"><p class="tag">Industrial CFD</p><h3>Water treatment reactor flow</h3><p>I used ANSYS Fluent to study how nozzle geometry and porous materials affect pressure loss and residence time.</p></div><div class="card-foot"><span>Lakehead University · BioLargo Canada</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-bracket" data-groups="structures models"><a class="card" href="projects/bracket/"><div class="thumb bracket"><img loading="eager" width="800" height="422" src="assets/cover_bracket.svg" alt=""><small>Schematic</small></div><div class="card-body"><p class="tag">Structural FEA</p><h3>Steel bracket under load</h3><p>A 400 N load bends the arm by 0.8553 mm on the finest mesh. Five meshes show why the first estimate was too low.</p></div><div class="card-foot"><span>Independent calculation · Python</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-wake" data-groups="cfd models"><a class="card" href="projects/wake/"><div class="thumb wake"><img loading="lazy" width="800" height="422" src="code/wake/speed.webp" alt=""><small>Speed field</small></div><div class="card-body"><p class="tag">Transient CFD</p><h3>Vortex shedding behind a cylinder</h3><p>Two probes measure 3.013 Hz. Compare the result with a published solution and replay the computed wake.</p></div><div class="card-foot"><span>Independent benchmark · C++ and Python</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-cells" data-groups="cooling research"><a class="card" href="projects/cells/"><div class="thumb cells"><img loading="lazy" width="800" height="422" src="assets/cover_cells.svg" alt=""><small>Schematic</small></div><div class="card-body"><p class="tag">Thermal analysis</p><h3>Temperature spread in a battery module</h3><p>In a four cell simulation, the temperature range along one sampling line fell from about 19 °C to 6.1 °C.</p></div><div class="card-foot"><span>Research manuscript · Simulation</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-fsi" data-groups="structures cfd research"><a class="card" href="projects/fsi/"><div class="thumb fsi"><img loading="lazy" width="800" height="422" src="assets/cover_fsi.svg" alt=""><small>Schematic</small></div><div class="card-body"><p class="tag">Fluid structure interaction</p><h3>A flexible plate in a moving fluid</h3><p>How does a flexible plate respond when the surrounding fluid gets thinner or thicker as the shear rate rises?</p></div><div class="card-foot"><span>Physics of Fluids · Research article</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-energy" data-groups="cooling models"><a class="card" href="projects/energy/"><div class="thumb energy"><img loading="lazy" width="800" height="422" src="assets/cp_geometry.png" alt=""><small>CAD view</small></div><div class="card-body"><p class="tag">Liquid cooling</p><h3>Heat balance in a 120 W cold plate</h3><p>Change heat input and water flow to see the tradeoff between temperature rise and friction loss.</p></div><div class="card-foot"><span>Independent calculation · Python</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-skid" data-groups="structures models"><a class="card" href="projects/skid/"><div class="thumb skid"><img loading="lazy" width="800" height="422" src="assets/sk_geometry.png" alt=""><small>CAD view</small></div><div class="card-body"><p class="tag">Structural analysis</p><h3>Bending of a pump skid rail</h3><p>A pair of 500 N forces acts on a single rail. Compare bending stress and deflection with the closed form solution.</p></div><div class="card-foot"><span>Independent calculation · Beam elements</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-decomposition" data-groups="research cfd models"><a class="card" href="projects/decomposition/"><div class="thumb decomposition"><img loading="lazy" width="800" height="422" src="code/wake/mode.webp" alt=""><small>Mode 1</small></div><div class="card-body"><p class="tag">Scientific computing</p><h3>Flow patterns in simulation data</h3><p>A separate example with 36 wake snapshots shows how much detail is lost when only two flow patterns are retained.</p></div><div class="card-foot"><span>University of Alberta · Public example</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article id="card-nanofluid" data-groups="cooling research"><a class="card" href="projects/nanofluid/"><div class="thumb nanofluid"><img loading="lazy" width="800" height="422" src="assets/cover_nanofluid.svg" alt=""><small>Schematic</small></div><div class="card-body"><p class="tag">Heat transfer</p><h3>Natural convection near a heated wall</h3><p>A study of changing heat flux leads to a worked example of how a boundary condition shapes a temperature profile.</p></div><div class="card-foot"><span>Chinese Journal of Physics · Research article</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article></div></div></section>  <section class="experience band" id="experience" aria-labelledby="exp-title">
     <div class="wrap split">
       <div class="summary">
         <p class="tag">Background</p><h2 id="exp-title">Research experience</h2>
@@ -147,7 +97,7 @@
 
   <section class="band teaching" id="teaching">
     <div class="wrap split">
-      <div class="summary"><p class="tag">University mathematics</p><h2>Teaching and supervision</h2><p>My teaching has included foundational and applied mathematics at university level, alongside graduate supervision in fluid transport and differential equations. The examples below show how mathematical ideas connect to a visual or algebraic check.</p></div>
+      <div class="summary"><p class="tag">University mathematics</p><h2>Teaching and supervision</h2><p>My teaching has included foundational and applied mathematics at university level, alongside graduate supervision in fluid transport and differential equations. Here are two questions I use to explain how a calculation can be checked.</p></div>
       <div class="teaching-detail">
         <h3>Courses I have taught</h3>
         <ul class="course-list">
@@ -308,10 +258,14 @@
   </section>
   <section class="band code" id="code"><div class="wrap split"><div class="summary"><p class="tag">Source files</p><h2>Code and calculations</h2>
         <p>The 80 mm channels show how a change in height affects flow. The 180 mm plate has wider passages and a 120 W heat load. For the bracket arm and pump skid rail, you can compare the computed deflections with beam formulas.</p>
-        <p class="method-note">The independent examples were prepared with AI assistance. The files include the assumptions, checks and results for each model.</p>
+        <p class="method-note">I used AI assistance to prepare the independent examples. The graphs use Python. The Tecplot downloads contain numerical data in ASCII format.</p>
         <a class="action-link" id="github-code" href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#link"/></svg>View code on GitHub</a>
       </div>
       <div class="code-files">
+ <a href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code/wake" target="_blank" rel="noopener">Cylinder solver and wake analysis <span>C++ · Python ↗</span></a>
+ <a href="code/wake/wake.zip" download>Cylinder velocity and vorticity <span>Tecplot ↓</span></a>
+ <a href="code/export_tecplot.py" download>Export four numerical fields <span>Python ↓</span></a>
+ <a href="code/maps.py" download>Operating maps and method plots <span>Python ↓</span></a>
         <a href="code/structural.py" download>Bracket and rail models <span>Python</span></a>
         <a href="code/duct_section.py" download>Velocity profiles <span>Python</span></a>
         <a href="code/figures.py" download>Drawings and plots <span>Python</span></a>
@@ -343,12 +297,4 @@
 <footer>
   <div class="wrap"><div><img src="assets/mark.svg" width="35" height="27" alt="">© 2026 Zaib Un Nisa</div><a href="#overview">Back to top</a></div>
 </footer>
-<dialog id="detail" aria-labelledby="detail-title">
-  <div class="dialog-bar">
-    <span class="tag" id="detail-tag"></span>
-    <button class="round" id="dismiss" type="button" aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-  </div>
-  <div class="detail-body"></div>
-</dialog>
-</body>
-</html>
+</body></html>

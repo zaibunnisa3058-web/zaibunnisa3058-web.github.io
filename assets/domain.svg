@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 425">
+<defs><marker id="A" orient="auto-start-reverse" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0 6 3 0 6Z" fill="#23455d"/></marker></defs>
+<path fill="#f5fafc" d="M0 0H1200V425H0Z"/><rect x="56" y="102" width="1100" height="205" fill="#d8f0f0" stroke="#0b5370" stroke-width="3"/>
+<path d="M56 207H1156" stroke="#58849c" stroke-width="1.5" stroke-dasharray="6 6"/>
+<circle cx="156" cy="207" r="25" fill="white" stroke="#23455d" stroke-width="3"/><path d="M148 207h16m-8-8v16" stroke="#23455d" stroke-width="2"/>
+<g fill="#b63c14" stroke="white" stroke-width="2"><circle cx="306" cy="207" r="9"/><circle cx="456" cy="207" r="9"/></g>
+<g stroke="#23455d" stroke-width="2" fill="none"><path d="M156 180V148L211 128"/><path d="M56 338v42m1100-42v42M56 359h1100" marker-end="url(#A)"/><path d="M56 359h1100M1080 103V305" marker-start="url(#A)" marker-end="url(#A)"/><path marker-end="url(#A)" d="M64 145h29"/><path marker-end="url(#A)" d="M64 207h50"/><path marker-end="url(#A)" d="M64 266h29"/></g>
+<g font-family="Arial,sans-serif" font-size="24" fill="#17384f"><text x="56" y="64">Inlet</text><text x="1079" y="64">Outlet</text><text x="220" y="135">Ø 0.10 m</text><text x="277" y="184">A</text><text x="446" y="184">B</text><text x="973" y="196">0.41 m</text><text x="559" y="397">2.20 m</text><text x="271" y="265">0.50 m</text><text x="421" y="265">0.80 m</text><text x="609" y="190">y = 0.20 m</text></g></svg>

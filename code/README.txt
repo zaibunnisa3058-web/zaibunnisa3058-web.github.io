@@ -70,3 +70,19 @@ These independent examples were prepared with AI assistance. They use
 idealized geometry, constant properties and assumed loading. They do not
 establish a component rating, a measured result or an industrial design.
 The other projects on the site describe separate research work.
+
+Numerical fields
+Run python export_tecplot.py to reproduce the four Tecplot ASCII archives.
+Extract each DAT file before opening. The channel file contains two zones.
+The arm file uses 40,960 triangles with displacements at the nodes. The
+rail file uses beam theory through the depth at the 65 beam nodes, with
+positive downward deflection and positive axial tension. The energy map
+uses flow and load as its axes for 7,381 operating points. It extends the
+120 W example at fixed fluid properties. None of those axes represent
+spatial coordinates on the plate. See wake/README.md for the separate
+cylinder study, its C++ solver, verification and the fifth archive.
+
+Run python maps.py to create the thermal operating map, rail stresses and
+three illustrative calculations. The latter use an ideal Darcy relation,
+a power law and a classical conduction limit. They contain no private
+results. The separate snapshot example is in wake/pod.py.

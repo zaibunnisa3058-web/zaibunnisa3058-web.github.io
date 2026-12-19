@@ -4,6 +4,13 @@
 
 My [research](https://zaibunnisa3058-web.github.io/#projects) covers water treatment, heat transfer and the interaction of fluids with flexible structures. The site also lists my university appointments, teaching and publications.
 
+## Industrial design studies
+
+* [Server cold plate](https://zaibunnisa3058-web.github.io/projects/rack/) covers groove dimensions, mounting hole position and how an uneven supply changes the flow through six channels. [Drawing set](code/rack/drawing.pdf) · [Project files](code/rack/package.zip)
+* [Pump wear ring](https://zaibunnisa3058-web.github.io/projects/ring/) compares three fits for a stationary leakage test. The model checks how much the bore closes when the ring is installed. [Drawing set](code/ring/drawing.pdf) · [Project files](code/ring/package.zip)
+
+The proposed tolerances and inspection examples are for design review. Both studies use assumed values. Neither part has been built or tested for this portfolio.
+
 ## Numerical examples
 
 The [examples](https://zaibunnisa3058-web.github.io/examples/) are teaching exercises prepared with AI assistance. The data come from calculations using public benchmarks or assumed dimensions. No industrial or university data files are included. The [instructions](code/README.txt) describe how to reproduce the Python results. The [cylinder study](code/wake/README.md) covers the C++ solver and the snapshot analysis.
@@ -23,4 +30,4 @@ GitHub Pages serves the static files in this repository. Open index.html in a br
 * [A cylinder wake](code/rom/README.md) compares forecasting, frequency decomposition and reconstruction from a few measurements.
 * [A liquid cold plate](code/cp01/README.md) compares two heater footprints and tests a reduced model at omitted flow rates.
 
-The playback labels distinguish simulation time, phase, sections and static load cases. The MP4 files are generated from the calculations by [films.py](code/films.py).
+The playback labels distinguish simulation time, phase, sections and static load cases. [films.py](code/films.py) renders the numerical examples. [industry_movies.py](code/industry_movies.py) combines the assembly views with the calculated results for both design studies.

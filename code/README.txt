@@ -105,3 +105,16 @@ The renderer needs FFmpeg with libx264 and DejaVu Sans. It writes the MP4
 files and WebP posters to ../media. Name a film to render it alone, for
 example python films.py rom or python films.py thermal. The WebP animations
 in wake/ use a separate rendering script.
+
+Industrial design studies
+
+Read rack/README.md for DC01, a server cold plate, and ring/README.md for
+WR01, a press fitted pump wear ring. Each folder has a package.zip with
+its own calculation, parametric CAD, STEP and DXF files, A3 drawing set,
+parts list, plots, data, assembly video and the scripts to rebuild them.
+
+In the extracted code/rack or code/ring directory, run design.py first,
+then geometry.py and plots.py. The CAD checks reopen the exported solids
+and verify their dimensions, volumes and fit. Follow the study README for
+dependencies, drawing generation and Blender commands. The tolerances
+are design proposals. No part was tested in a workshop for these studies.

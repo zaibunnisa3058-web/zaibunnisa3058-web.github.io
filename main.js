@@ -96,7 +96,7 @@ if($('.flow-view')){
 }
 // Retain links shared before each study had its own page.
 if($('#overview')){
-  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod', 'rom', 'spod', 'sensors', 'thermal', 'heatpod'];
+  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod', 'rom', 'spod', 'sensors', 'thermal', 'heatpod', 'rack', 'ring'];
   function restore(){
     if(!location.hash.startsWith('#study/'))return;
     const name=location.hash.slice(7);
@@ -190,4 +190,47 @@ if($('.film-tabs')){
       $('.queue').scrollTop=0;
     }
   });
+}
+
+// Every slider step corresponds to a stored solver case.
+const sweep=$('.sweep[data-job]');
+if(sweep){
+  const plate=sweep.dataset.job==='rack',test=$('#test'),cases=JSON.parse(sweep.dataset.values);
+  const display=()=>{
+    const [value,first,second,third]=cases[Number(test.value)];
+    const input=value.toFixed(plate?3:2)+(plate?' Pa':' µm');
+    $('#reading').textContent=input;
+    test.setAttribute('aria-valuetext',input);
+    $('#stat0').textContent=first.toFixed(2)+(plate?' mL/min':' MPa');
+    $('#stat1').textContent=second.toFixed(2)+(plate?'%':' µm');
+    $('#stat2').textContent=third.toFixed(plate?3:4)+(plate?' K':' L/min');
+    $('#stat1').classList.toggle('off',second<(plate?95:30));
+    $('#stat2').classList.toggle('off',!plate&&third>.35);
+  };
+  test.addEventListener('input',display);
+  $('#restore').addEventListener('click',()=>{test.value=test.defaultValue;display()});
+  display();sweep.hidden=false;
+}
+if($('#sample')){
+  const measurements=[[1.0,12.0,5.0,12.012,4.981,5.01],[2.0,64.0,5.0,63.976,5.03,5.04],[3.0,116.0,5.0,116.05,5.042,5.03],[4.0,168.0,5.0,167.933,5.02,5.07],[5.0,12.0,95.0,12.023,95.01,5.08],[6.0,64.0,95.0,64.06,94.94,5.05],[7.0,116.0,95.0,115.977,94.965,5.02],[8.0,168.0,95.0,168.051,95.056,5.06]];
+  const inspect=()=>{
+    const [i,x,y,actualX,actualY,size]=measurements[Number($('#sample').value)-1];
+    const dx=actualX-x,dy=actualY-y;
+    const error=2*Math.hypot(dx,dy);
+    const pass=error<=.16&&size>=5&&size<=5.10;
+    const dot=$('#offset-dot'),X=120+1000*dx,Y=100-1000*dy;
+    dot.setAttribute('cx',X);dot.setAttribute('cy',Y);
+    dot.setAttribute('fill',pass?'#006c63':'#bd4524');
+    $('#offset-line').setAttribute('d','M 120 100 L '+X+' '+Y);
+    $('#size').textContent=size.toFixed(2)+' mm';
+    $('#err').textContent=error.toFixed(4)+' mm';
+    $('#status').textContent=pass?'Pass':'Reject';
+    $('#status').classList.toggle('off',!pass);
+    $('#sample-info').textContent='H'+i+' offsets from the basic location are '+(1000*dx).toFixed(0).replace('-','−')+' µm in X and '+(1000*dy).toFixed(0).replace('-','−')+' µm in Y.';
+  };
+  $('#sample').addEventListener('change',inspect);
+  const text=document.createElement('p');
+  text.id='sample-info';
+  $('.inspect svg').before(text);
+  inspect();$('.inspect').hidden=false;
 }

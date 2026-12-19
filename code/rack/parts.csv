@@ -1,0 +1,3 @@
+item,part,count,stock,finished_envelope_mm,process
+1,DC01 base,1,aluminium plate,180 x 100 x 9,Mill grooves before bonding
+2,DC01 lid,1,aluminium sheet,180 x 100 x 3,"Bond, finish datums and through drill as a pair"

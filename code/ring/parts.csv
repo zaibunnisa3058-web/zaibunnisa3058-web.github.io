@@ -1,0 +1,4 @@
+item,part,count,material,free_diameters_mm,length_mm
+1,Stationary ring,1,Bronze model,50.0475 OD / 40.0075 ID,30
+2,Housing coupon,1,Steel model,80 OD / 50.0075 ID,30
+3,Rotor land,1,Steel model,39.835 OD,60

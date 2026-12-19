@@ -8,8 +8,9 @@ My [research](https://zaibunnisa3058-web.github.io/#projects) covers water treat
 
 * [Server cold plate](https://zaibunnisa3058-web.github.io/projects/rack/) covers groove dimensions, mounting hole position and how an uneven supply changes the flow through six channels. [Drawing set](code/rack/drawing.pdf) · [Project files](code/rack/package.zip)
 * [Pump wear ring](https://zaibunnisa3058-web.github.io/projects/ring/) compares three fits for a stationary leakage test. The model checks how much the bore closes when the ring is installed. [Drawing set](code/ring/drawing.pdf) · [Project files](code/ring/package.zip)
+* [Electronics cooling fixture](https://zaibunnisa3058-web.github.io/projects/interface/) connects stop height to pad compression and predicts the temperature under a 60 W heater. [Drawing set](code/interface/drawing.pdf) · [Project files](code/interface/package.zip)
 
-The proposed tolerances and inspection examples are for design review. Both studies use assumed values. Neither part has been built or tested for this portfolio.
+The proposed tolerances and inspection examples are for design review. All three studies use assumed values. No part has been built or tested for this portfolio.
 
 ## Numerical examples
 
@@ -30,4 +31,4 @@ GitHub Pages serves the static files in this repository. Open index.html in a br
 * [A cylinder wake](code/rom/README.md) compares forecasting, frequency decomposition and reconstruction from a few measurements.
 * [A liquid cold plate](code/cp01/README.md) compares two heater footprints and tests a reduced model at omitted flow rates.
 
-The playback labels distinguish simulation time, phase, sections and static load cases. [films.py](code/films.py) renders the numerical examples. [industry_movies.py](code/industry_movies.py) combines the assembly views with the calculated results for both design studies.
+The playback labels distinguish simulation time, phase, sections and static load cases. [films.py](code/films.py) renders the numerical examples. [industry_movies.py](code/industry_movies.py) combines the assembly views with the calculated results for the plate and ring. [movie.py](code/interface/movie.py) shows the electronics fixture.

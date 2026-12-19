@@ -95,3 +95,16 @@ nav{gap:clamp(16px,2vw,30px)}
 @media(max-width:1160px){.design-tile{grid-template-columns:1fr}.design-tile img{height:178px}.designs{gap:14px}}
 @media(max-width:680px){.designs{grid-template-columns:1fr}.design-tile{padding:18px;gap:9px}.design-tile img{height:155px}.reviewfiles{gap:8px}.reviewfiles a{font-size:14px;padding:8px 11px}.sweep{padding:16px}.sweep dl{grid-template-columns:1fr;gap:12px}.sweep dl>div{display:flex;align-items:center;gap:9px;justify-content:space-between;border-top:1px solid #d5e3e8;padding-top:8px}.sweep dd{margin:0;text-align:right}.sweep label{font-size:16px}}
 @media print{.sweep,.design-tile{break-inside:avoid}.sweep .go,.sweep input,.sweep .guide,.reviewfiles{display:none}}
+
+@media(min-width:851px){
+ .designs{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,26px)}
+ .design-tile{display:flex;flex-direction:column;align-items:stretch;padding:clamp(16px,1.55vw,25px);gap:12px}
+ .design-tile img{height:clamp(145px,13.4vw,205px);aspect-ratio:auto}
+ .design-tile>div{display:flex;flex-direction:column;flex:1}
+ .design-tile .go{margin-top:auto;padding-top:18px}
+ .design-tile h3{font-size:clamp(21px,1.77vw,27px)}
+}
+@media(min-width:681px) and (max-width:850px){
+ .designs{grid-template-columns:1fr}
+ .design-tile{grid-template-columns:minmax(0,0.68fr) minmax(0,1fr)}
+}

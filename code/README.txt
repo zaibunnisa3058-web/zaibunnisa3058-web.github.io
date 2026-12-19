@@ -118,3 +118,8 @@ then geometry.py and plots.py. The CAD checks reopen the exported solids
 and verify their dimensions, volumes and fit. Follow the study README for
 dependencies, drawing generation and Blender commands. The tolerances
 are design proposals. No part was tested in a workshop for these studies.
+
+For the electronics cooling fixture TI01, read interface/README.md.
+Run thermal.py for the 3D conduction model and the gap study. The separate
+geometry.py and drawing.py scripts produce manufacturing review files.
+The complete package is in interface/package.zip.

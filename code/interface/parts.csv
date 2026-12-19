@@ -1,0 +1,7 @@
+item,part,material,x_mm,y_mm,z_mm,length_mm,width_mm,installed_mm,free_mm
+1,Bed,Aluminium,0,0,0,124,64,6,6
+2,Left stop,Steel,12,0,6,14,64,6.8,6.8
+3,Right stop,Steel,98,0,6,14,64,6.8,6.8
+4,Heater proxy,Copper,42,12,6,40,40,6,6
+5,Thermal pad,Compliant material,43,13,12,38,38,0.8,1
+6,Cooling lid,Aluminium,12,0,12.8,100,64,6,6

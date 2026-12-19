@@ -96,7 +96,7 @@ if($('.flow-view')){
 }
 // Retain links shared before each study had its own page.
 if($('#overview')){
-  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod', 'rom', 'spod', 'sensors', 'thermal', 'heatpod', 'rack', 'ring'];
+  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod', 'rom', 'spod', 'sensors', 'thermal', 'heatpod', 'rack', 'ring', 'interface'];
   function restore(){
     if(!location.hash.startsWith('#study/'))return;
     const name=location.hash.slice(7);
@@ -233,4 +233,24 @@ if($('#sample')){
   text.id='sample-info';
   $('.inspect svg').before(text);
   inspect();$('.inspect').hidden=false;
+}
+
+const gapTool=$('#gap-tool');
+if (gapTool) {
+  const values=JSON.parse(gapTool.dataset.rows),control=$('#gap');
+  const changeGap=()=>{
+    const [g,lo,hi,hot]=values[Number(control.value)];
+    const tag=g.toFixed(3)+' mm';
+    control.setAttribute('aria-valuetext',tag);
+    $('#current-gap').textContent=tag;
+    $('#minimum').textContent=lo.toFixed(2)+'%';
+    $('#maximum').textContent=hi.toFixed(2)+'%';
+    $('#heater').textContent=hot.toFixed(2)+' °C';
+    $('#minimum').classList.toggle('off',lo<10);
+    $('#maximum').classList.toggle('off',hi>30);
+    $('#assessment').textContent=lo<10?'The thinnest pad compresses less than 10%.':hi>30?'The thickest pad compresses more than 30%.':'Both pad thickness limits meet the compression target.';
+  };
+  control.addEventListener('input',changeGap);
+  $('#reset-gap').addEventListener('click',()=>{control.value=control.defaultValue;changeGap()});
+  changeGap();gapTool.hidden=false;
 }

@@ -86,3 +86,22 @@ Run python maps.py to create the thermal operating map, rail stresses and
 three illustrative calculations. The latter use an ideal Darcy relation,
 a power law and a classical conduction limit. They contain no private
 results. The separate snapshot example is in wake/pod.py.
+
+New examples and playback
+
+Read rom/README.md and cp01/README.md for the wake and thermal models.
+For video rendering in a working copy, regenerate both sets of fields in
+their respective folders. From code, also prepare the original cycle:
+
+    mkdir -p wake/cycle
+    cd wake/cycle
+    g++ -O3 -march=native -fopenmp-simd -std=c++17 ../wake.cpp -o wake_solver
+    ./wake_solver 30 .04 12 frames
+    cd ../..
+    python -m pip install pillow
+    OPENBLAS_NUM_THREADS=1 python films.py
+
+The renderer needs FFmpeg with libx264 and DejaVu Sans. It writes the MP4
+files and WebP posters to ../media. Name a film to render it alone, for
+example python films.py rom or python films.py thermal. The WebP animations
+in wake/ use a separate rendering script.

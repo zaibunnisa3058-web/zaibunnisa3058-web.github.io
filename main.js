@@ -96,7 +96,7 @@ if($('.flow-view')){
 }
 // Retain links shared before each study had its own page.
 if($('#overview')){
-  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod'];
+  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod', 'rom', 'spod', 'sensors', 'thermal', 'heatpod'];
   function restore(){
     if(!location.hash.startsWith('#study/'))return;
     const name=location.hash.slice(7);
@@ -113,3 +113,81 @@ function mark(){
   links.forEach((a,i)=>{if(i===k)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
 }
 window.addEventListener('scroll',mark,{passive:true});mark();
+const chooser=$('#modes');
+if (chooser) {
+  const updateRank=()=>{
+    const data=chooser.selectedOptions[0].dataset;
+    for(const [id,key] of [['energyShare','energy'],['projection','proj'],['sensing','sense'],['future','future']]){
+      document.getElementById(id).textContent=data[key];
+    }
+  };
+  chooser.addEventListener('change',updateRank);
+  updateRank();
+}
+function startMovie(video){
+  video.controls=true;
+  const launch=video.nextElementSibling;
+  if(launch?.classList.contains('launch'))launch.hidden=true;
+  return video.play().catch(()=>{video.controls=true});
+}
+for(const video of document.querySelectorAll('.film video')){
+  const frame=document.createElement('div');
+  frame.className='frame-player';
+  video.before(frame);
+  frame.append(video);
+  const launch=document.createElement('button');
+  launch.className='launch';
+  launch.type='button';
+  launch.innerHTML='<svg aria-hidden="true"><use href="#play"/></svg>';
+  frame.append(launch);
+  const prepare=()=>{
+    launch.setAttribute('aria-label','Play video. '+video.getAttribute('aria-label'));
+    launch.hidden=false;
+    video.controls=false;
+  };
+  prepare();
+  launch.onclick=()=>{startMovie(video);video.focus({preventScroll:true})};
+  video.addEventListener('emptied',()=>{if(video.paused) prepare()});
+  video.addEventListener('play',()=>{launch.hidden=true;video.controls=true});
+  video.addEventListener('ended',()=>{video.load();prepare()});
+}
+const player=$('#screen');
+if($('.film-tabs')){
+  const filters=[...document.querySelectorAll('[data-filter]')];
+  const items=[...document.querySelectorAll('[data-category]')];
+  const selectFilm=(item,play)=>{
+    const {film,caption}=item.dataset;
+    const title=item.querySelector('strong').textContent;
+    const path='media/'+film;
+    for(const li of items)li.setAttribute('aria-pressed',String(li===item));
+    if(player.getAttribute('src')!==path+'.mp4'){
+      player.pause();
+      player.poster=path+'.webp';
+      player.src=path+'.mp4';
+      player.setAttribute('aria-label',title);
+      player.nextElementSibling.setAttribute('aria-label','Play video. '+title);
+      if(!play){player.controls=false;player.nextElementSibling.hidden=false}
+      $('#film-note').textContent=caption;
+      $('#film-report').href='projects/'+film+'/';
+      $('#film-report span').textContent='Study and calculations · '+title;
+      $('#film-file').href=path+'.mp4';
+    }
+    if(play) {
+      if(player.getBoundingClientRect().top<76 || player.getBoundingClientRect().bottom>innerHeight){
+        player.scrollIntoView({block:'center'});
+      }
+      startMovie(player);
+    }
+  };
+  if(player)for(const item of items)item.addEventListener('click',()=>selectFilm(item,true));
+  for(const button of filters)button.addEventListener('click',()=>{
+    const group=button.dataset.filter;
+    for(const el of filters)el.setAttribute('aria-pressed',String(el===button));
+    for(const item of items)item.hidden=group!=='All'&&!item.dataset.category.split(' ').includes(group);
+    if(player){
+      const selected=$('.pick[aria-pressed="true"]');
+      if(selected.hidden)selectFilm(items.find(i=>!i.hidden),false);
+      $('.queue').scrollTop=0;
+    }
+  });
+}

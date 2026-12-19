@@ -1,0 +1,60 @@
+[hidden]{display:none!important}
+nav{gap:clamp(16px,2vw,30px)}
+@media (min-width:901px) and (max-width:1040px){nav{gap:13px}nav a{font-size:13px}.topbar .btn{padding:10px 12px}.brand{font-size:17px}}
+.film{margin:0;min-width:0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #d4e1e6;border-radius:10px;background-color:#fbfcfd;scroll-margin-top:96px}
+.film figcaption,.ranklab>div{display:flex;gap:18px;justify-content:space-between;align-items:start}
+.film figcaption{margin:13px 0 14px;font-size:15px}
+.film figcaption span{max-width:70ch}
+.film figcaption a{display:inline-flex;align-items:center;gap:6px;color:var(--sea);font-weight:700;cursor:pointer!important}
+.film figcaption svg{width:17px;height:17px}
+#films{padding-block:clamp(46px,4.2vw,66px)}
+#films .section-title,.film-note{margin:0 0 12px}
+.film-note{font-size:17px;max-width:80ch}
+.film-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:6px 26px;margin:14px 0 26px}
+.film-tabs button{position:relative;line-height:1.45;padding:10px 0;font-size:15px;color:var(--body);font-weight:700}
+.film-tabs button:hover,.film-tabs button[aria-pressed=true]{color:var(--sea)}
+.film-tabs button[aria-pressed=true]:before{content:'';position:absolute;left:0;right:0;bottom:-1px;border-bottom:3px solid var(--sea)}
+.screen{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(315px,1fr);gap:3.4%}
+.queue{min-height:0;max-height:clamp(436px,39vw,544px);overflow-y:auto;padding-right:10px;scrollbar-color:#9fbac3 #f2f7f8;scrollbar-width:thin}
+.pick{display:grid;grid-template-columns:24% 1fr 18px;width:100%;padding:13px 10px;gap:14px;align-items:center;text-align:left;border-bottom:1px solid #dae6ec;min-height:83px}
+.pick:hover{background:#f4f9fb}
+.pick[aria-pressed=true]{background:#e8f5f5;box-shadow:inset 3px 0 0 var(--sea)}
+.pick:focus-visible{outline-offset:-2px}
+.pick .mini{background:white;overflow:hidden;border-radius:4px}
+.pick img{width:100%;aspect-ratio:1.68;object-fit:cover;display:block}
+.pick strong{display:block;line-height:1.23;font-size:16px;letter-spacing:-.012em}
+.pick small{display:block;margin-top:5px;font:12px/1.4 var(--mono);color:#456271}
+.pick svg,.duration svg{width:16px!important;height:16px!important;color:var(--sea)}
+.duration{margin-left:auto;margin-right:18px;display:inline-flex;align-items:center;gap:6px;color:var(--sea)}
+.report>.film:first-child{margin-top:0}
+.report .algebra{margin:22px 0;padding:14px 20px;color:#112f45;background:#f5f9fb;border-left:3px solid #128684;border-radius:0 6px 6px 0;overflow-x:auto;max-width:100%}
+.algebra>div{min-width:max-content;padding:6px 0;text-align:center}
+.algebra math{font-size:1.22em;line-height:1.35;font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math}
+.report .related{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid var(--line);font-weight:700;color:var(--sea)}
+.report .related svg{width:18px;flex-shrink:0}
+.ranklab{padding:22px 24px;background:#f1f8f9;border-radius:8px;margin:26px 0}
+.ranklab>div{align-items:center}
+.ranklab label{font-weight:700;font-size:19px}
+.ranklab select{background:white;border:1px solid #8badb7;color:var(--ink);padding:9px;border-radius:5px;font:inherit}
+.ranklab dl{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 0;gap:11px}
+.ranklab dt{font-size:14px;color:var(--muted)}
+.ranklab dd{margin:1px 0 0;font-weight:700;font-size:24px;color:var(--sea);font-variant-numeric:tabular-nums}
+.report .case-end{gap:20px}
+.report .case-end a:last-child{text-align:right}
+.report .case-end svg{flex-shrink:0}
+.examples-page .thumb.added img{aspect-ratio:16/9;object-fit:contain}
+@media(max-width:1000px){.ranklab dl{grid-template-columns:1fr 1fr}.pick{gap:10px}.pick strong{font-size:15px}}
+@media(max-width:860px){.screen{grid-template-columns:1fr;gap:22px}.queue{max-height:315px}.pick{grid-template-columns:96px 1fr 18px}.pick .mini{max-width:96px}.film-tabs{gap:4px 20px}}
+@media(max-width:640px){.film-tabs{gap:2px 17px;margin:11px 0 18px}.film-tabs button{font-size:14px;padding:8px 0}.film-note,.film figcaption{font-size:14px}.film figcaption{gap:10px}.ranklab{padding:15px}.ranklab label{font-size:16px;line-height:1.25}.ranklab select{font-size:14px}.ranklab dt{font-size:13px}.ranklab dd{font-size:21px}.pick{grid-template-columns:23% 1fr 15px;padding:12px 8px;min-height:72px}.pick strong{font-size:15px}.pick small{font-size:11px}.queue{padding-right:3px}.algebra math{font-size:1.02em}.report .algebra{padding:11px 10px}.report .case-end a{font-size:14px}.report .related{font-size:16px}.intro .actions .btn{padding-inline:14px}}
+@media print{#films,.film figcaption a,.film-tabs,.duration,.queue{display:none}.film video{max-height:78mm;object-fit:contain}.algebra,.ranklab,.data{break-inside:avoid}.report .algebra{overflow:visible}.algebra math{font-size:14pt}}
+.frame-player{position:relative}
+.frame-player .launch{position:absolute;inset:0;display:grid;place-items:center;border-radius:10px;width:100%;height:100%}
+.launch svg{width:62px!important;height:62px!important;border:2px solid white;border-radius:50%;background:#0b283ed9;box-shadow:0 2px 13px #102f4033;padding:13px 12px 13px 16px;color:white}
+.launch:hover svg,.launch:focus-visible svg{background:#006e70}
+.pick .mini{position:relative}
+.pick:not([data-film=wake],[data-film=pod],[data-film=bracket],[data-film=plate]) .mini img{transform:scale(1.78) translateX(15%)}
+.pick[data-film=heatpod] .mini img,.pick[data-film=thermal] .mini img{transform:scale(1.64) translateX(11%)}
+.film-tabs button{border-radius:0}
+@media(max-width:640px){.launch svg{width:47px!important;height:47px!important;padding:10px 8px 10px 11px}}
+@media print{.frame-player .launch{display:none}}

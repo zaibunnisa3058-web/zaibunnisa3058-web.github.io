@@ -15,3 +15,12 @@ The [CSV file](publications.csv) gives author lists, titles, journals, issue yea
 ## Website
 
 GitHub Pages serves the static files in this repository. Open index.html in a browser or use a local static server. No build step is required. DM Sans and DM Mono are distributed with their font licences in assets.
+
+## Engineering studies and videos
+
+[Browse the videos](https://zaibunnisa3058-web.github.io/#films) or inspect the studies and their calculations.
+
+* [A cylinder wake](code/rom/README.md) compares forecasting, frequency decomposition and reconstruction from a few measurements.
+* [A liquid cold plate](code/cp01/README.md) compares two heater footprints and tests a reduced model at omitted flow rates.
+
+The playback labels distinguish simulation time, phase, sections and static load cases. The MP4 files are generated from the calculations by [films.py](code/films.py).

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Temperature spread in a battery module | Zaib Un Nisa</title>
-  <meta name="description" content="In a four cell simulation, the temperature range along one sampling line fell from about 19 °C to 6.1 °C.">
+  <title>Heat distribution in a battery module | Zaib Un Nisa</title>
+  <meta name="description" content="We compared three aluminum inserts with the same cross sectional area to see how their shape affected temperature uniformity.">
   <link rel="canonical" href="https://zaibunnisa3058-web.github.io/projects/cells/">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
@@ -14,9 +14,12 @@
   <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../light.css">
 
 
-  <script src="../../model.js" defer></script><script src="../../main.js" defer></script>
+  <script src="../../model.js" defer></script>
+  <script src="../../main.js" defer></script>
   
-  <meta property="og:image" content="https://zaibunnisa3058-web.github.io/assets/cover_cells.svg">
+  <meta property="og:title" content="Heat distribution in a battery module | Zaib Un Nisa">
+  <meta property="og:description" content="We compared three aluminum inserts with the same cross sectional area to see how their shape affected temperature uniformity.">
+  <meta property="og:url" content="https://zaibunnisa3058-web.github.io/projects/cells/">
 </head>
 <body class="study-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,17 +40,18 @@
   <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
   <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
 <symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
-<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview"><img src="../../assets/mark.svg" width="45" height="34" alt="">Zaib Un Nisa</a><nav aria-label="Main navigation" id="nav"><a href="../../#projects">Projects</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a><a href="../../#code">Code</a></nav>
+<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview"><img src="../../assets/mark.svg" width="45" height="34" alt="">Zaib Un Nisa</a><nav aria-label="Main navigation" id="nav"><a href="../../#projects">Research</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a><a href="../../examples/">Examples</a></nav>
  <div class="top-actions"><a href="../../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
  <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="case-top"><div class="wrap">
- <a class="go back" href="../../#projects"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
- <p class="tag">Thermal analysis &nbsp; / &nbsp; Research manuscript · Simulation</p><h1>Temperature spread in a battery module</h1><div class="case-intro"><p>When comparing heat distributors, the first question is where to measure the temperature difference. In this study, we compared temperatures along a specific line on the top plane of a 2 × 2 array of cylindrical cells.</p>
- <div class="key"><strong>≈ 12.9 °C</strong><span>Reduction in the range along Line 7</span></div></div></div></section>
- <div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#s0">What changed</a><a href="#s1">How to interpret the result</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
- <article class="report"><p class="tag">Engineering question</p><p class="question">Did the distributor make the temperature more uniform along Line 7?</p><h2 id="s0">What changed</h2><p>The simulation without a distributor gave a range of about 19 °C along that line. With a diamond shaped aluminum distributor, the range was about 6.1 °C. The difference is approximately 12.9 °C, or 68% of the original range.</p><div class="work"><div>ΔT<sub>line</sub> = T<sub>max,line</sub> − T<sub>min,line</sub></div><div>Change in range ≈ 19 − 6.1 = 12.9 °C</div><div>Relative reduction ≈ (12.9 / 19) × 100 ≈ 68%</div></div><figure><a target="_blank" rel="noopener" href="../../assets/cells.svg"><img loading="lazy" src="../../assets/cells.svg" alt="Simulated temperature range along Line 7, with and without a diamond shaped aluminum distributor"></a><figcaption>The two bars show the highest temperature minus the lowest along Line 7. The values come from a simulation.</figcaption></figure><h2 id="s1">How to interpret the result</h2><p>A smaller range means that temperatures along the sampled line were more uniform. To determine the maximum temperature in the full module, we would need to examine the entire temperature field. This comparison comes from a research manuscript and does not establish a measured change in battery performance.</p><p>The two inputs are rounded. The percentage is approximate. A mesh uncertainty or an error bound cannot be recovered from these two values alone.</p>
- <div class="scope"><strong>Scope</strong><p>Manuscript values. The result applies to one line through the model. The underlying temperature field is not public. </p></div>
- <div class="case-end"><a href="../../#projects" class="go"><svg aria-hidden="true"><use href="#left"/></svg> Projects</a><a href="../fsi/" class="go">Next study <svg aria-hidden="true"><use href="#jump"/></svg></a></div></article>
- </div></main><footer>
+ <a class="go back" href="../../#projects"><svg aria-hidden="true"><use href="#left"/></svg> All research</a>
+ <p class="tag">Research manuscript</p><h1>Heat distribution in a battery module</h1><p class="source-line">Zaib Un Nisa, Artem Lavrentev &amp; Ali Tarokh</p>
+ <div class="case-intro"><p>Air conducts heat poorly. We studied whether placing an aluminum insert in the gap between four cylindrical cells would make the temperature more uniform across the top of the module.</p><div class="key"><strong>12.9 °C</strong><span>Approximate reduction in the temperature range along Line 7</span></div></div></div></section>
+ <div class="wrap study"><aside><div><p class="tag">On this page</p><a href="#s0">What we modelled</a><a href="#s1">Where the temperatures were sampled</a><a href="#s2">Calculating the change</a><a href="#s3">What would change in hardware</a><a href="#s4">Manuscript</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
+ <article class="report research-report"><section><h2 id="s0">What we modelled</h2><p>We solved the steady heat conduction equation in three dimensions using the finite volume method. We compared circular, square and diamond sections of equal area. The calculation treated the air in the gaps as stationary and assumed perfect thermal contact.</p><p>For the central group of four cells, we held the bottom surface at a fixed temperature, insulated the top surface and used periodic conditions on the sides. These choices let us compare how the insert distributed heat under the same conditions.</p></section><section><h2 id="s1">Where the temperatures were sampled</h2><p>Line 7 runs across the top plane of the 2 × 2 group. Without the distributor, the temperature profile dipped near the central gap. The dip became smaller with the diamond insert.</p><figure class="data-plot"><div class="bars-compare" role="img" aria-label="Simulated temperature range along Line 7 on the top plane. About 19 degrees Celsius without the distributor, 6.1 degrees Celsius with a diamond shaped aluminum distributor.">
+ <div class="bartext">Without a distributor <strong>19.0 °C</strong></div><div class="barline"><i style="width:95%"></i></div>
+ <div class="bartext">With a diamond insert <strong>6.1 °C</strong></div><div class="barline"><i style="width:30.5%"></i></div>
+ <div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20 °C</span></div></div><figcaption>Simulated maximum minus minimum along Line 7. The two values come from the discussion of Figure 10 in our manuscript.</figcaption></figure></section><section><h2 id="s2">Calculating the change</h2><div class="work"><div>Range along Line 7 = highest temperature − lowest temperature</div><div>Reduction ≈ 19.0 °C − 6.1 °C = 12.9 °C</div><div>Relative reduction ≈ 100 × 12.9 / 19.0 = 67.9%</div></div><p>The temperature range along the line narrowed by about 68%. This tells us how uniform the temperature became along that path. The hottest point elsewhere in the module could behave differently.</p></section><section><h2 id="s3">What would change in hardware</h2><p>A real contact surface adds thermal resistance. The model assumes perfect contact, so the results describe the simulated geometry and boundary conditions. The study does not establish a safe operating temperature for a battery.</p></section><section><h2 id="s4">Manuscript</h2><div class="citation"><p class="tag">Research manuscript</p><p class="paper-name">Thermal Performance Optimization in Conduction Dominated Cylindrical Cell Modules Using a Central Aluminum Heat Distributor and Porous Implementations</p><p>Zaib Un Nisa, Artem Lavrentev and Ali Tarokh</p><p>Figure 10 · Temperature profile on the top plane</p></div></section>
+ <div class="case-end"><a class="go" href="../../#projects"><svg aria-hidden="true"><use href="#left"/></svg> Research</a><a href="../fsi/" class="go">Next study <svg aria-hidden="true"><use href="#jump"/></svg></a></div></article></div></main><footer>
   <div class="wrap"><div><img src="../../assets/mark.svg" width="35" height="27" alt="">© 2026 Zaib Un Nisa</div><a href="../../#overview">Back to top</a></div>
 </footer>
 </body></html>

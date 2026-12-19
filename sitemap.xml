@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://zaibunnisa3058-web.github.io/</loc></url>
-<url><loc>https://zaibunnisa3058-web.github.io/projects/plate/</loc></url>
+<url><loc>https://zaibunnisa3058-web.github.io/examples/</loc></url>
 <url><loc>https://zaibunnisa3058-web.github.io/projects/reactor/</loc></url>
-<url><loc>https://zaibunnisa3058-web.github.io/projects/bracket/</loc></url>
-<url><loc>https://zaibunnisa3058-web.github.io/projects/wake/</loc></url>
 <url><loc>https://zaibunnisa3058-web.github.io/projects/cells/</loc></url>
 <url><loc>https://zaibunnisa3058-web.github.io/projects/fsi/</loc></url>
-<url><loc>https://zaibunnisa3058-web.github.io/projects/energy/</loc></url>
-<url><loc>https://zaibunnisa3058-web.github.io/projects/skid/</loc></url>
 <url><loc>https://zaibunnisa3058-web.github.io/projects/decomposition/</loc></url>
 <url><loc>https://zaibunnisa3058-web.github.io/projects/nanofluid/</loc></url>
+<url><loc>https://zaibunnisa3058-web.github.io/projects/wake/</loc></url>
+<url><loc>https://zaibunnisa3058-web.github.io/projects/plate/</loc></url>
+<url><loc>https://zaibunnisa3058-web.github.io/projects/energy/</loc></url>
+<url><loc>https://zaibunnisa3058-web.github.io/projects/bracket/</loc></url>
+<url><loc>https://zaibunnisa3058-web.github.io/projects/skid/</loc></url>
+<url><loc>https://zaibunnisa3058-web.github.io/projects/pod/</loc></url>
 </urlset>

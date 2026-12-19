@@ -94,26 +94,19 @@ if($('.flow-view')){
   choices.forEach(b=>b.onclick=()=>{active=b.dataset.fieldmode;display()});
   play.onclick=()=>{running=!running;display()};
 }
-if($('.gallery')){
-  const cards=[...document.querySelectorAll('[data-groups]')],buttons=[...document.querySelectorAll('[data-category]')];
-  function filter(id){
-    if(!buttons.some(b=>b.dataset.category===id)) id='all';
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(id===b.dataset.category)));
-    for(const c of cards)c.hidden=id!=='all'&&!c.dataset.groups.split(' ').includes(id);
-    $('#match-count').textContent=cards.filter(c=>!c.hidden).length+' projects shown';
-  }
-  for(const b of buttons)b.onclick=()=>{filter(b.dataset.category);history.replaceState({category:b.dataset.category},'')};
-  filter(history.state?.category||'all');
+// Retain links shared before each study had its own page.
+if($('#overview')){
+  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod'];
   function restore(){
-    if(location.hash.startsWith('#study/')){
-      const dest=cards.find(c=>c.id==='card-'+location.hash.slice(7));
-      if(dest)location.replace(dest.querySelector('a').href);
-    }
+    if(!location.hash.startsWith('#study/'))return;
+    const name=location.hash.slice(7);
+    if(legacy.includes(name))location.replace('projects/'+name+'/');
   }
-  window.addEventListener('hashchange',restore);restore();
+  window.addEventListener('hashchange',restore);
+  restore();
 }
 const links=[...document.querySelectorAll($('.report')?'.study aside a':'#nav a')];
-const sections=links.map(a=>$(a.hash));
+const sections=links.map(a=>document.getElementById(a.hash.slice(1)));
 function mark(){
   let k=-1;
   for(let i=0;i<links.length;i++)if(sections[i]?.getBoundingClientRect().top<innerHeight*.33)k=i;

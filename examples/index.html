@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Numerical examples | Zaib Un Nisa</title>
+  <meta name="description" content="Explore numerical examples in fluid mechanics, heat transfer, structural analysis and decomposition.">
+  <link rel="canonical" href="https://zaibunnisa3058-web.github.io/examples/">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../light.css">
+
+
+  <script src="../model.js" defer></script>
+  <script src="../main.js" defer></script>
+  
+  <meta property="og:title" content="Numerical examples | Zaib Un Nisa">
+  <meta property="og:description" content="Explore numerical examples in fluid mechanics, heat transfer, structural analysis and decomposition.">
+  <meta property="og:url" content="https://zaibunnisa3058-web.github.io/examples/">
+</head>
+<body class="examples-page">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2.5 6h19M2.5 12h19M2.5 18h19"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+  <symbol id="less" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4.5v15Q7 17 12 21q5-4 10-1.5v-15Q16 2 12 6v15"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
+<header id="header"><div class="wrap topbar"><a class="brand" href="../#overview"><img src="../assets/mark.svg" width="45" height="34" alt="">Zaib Un Nisa</a><nav aria-label="Main navigation" id="nav"><a href="../#projects">Research</a><a href="../#experience">Experience</a><a href="../#teaching">Teaching</a><a href="../#publications">Publications</a><a href="#calculations">Examples</a></nav>
+ <div class="top-actions"><a href="../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
+ <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="hero"><div class="wrap hero-inner"><div class="intro">
+ <a href="../#projects" class="go back"><svg aria-hidden="true"><use href="#left"/></svg> Research and industry</a><h1>Numerical examples</h1>
+ <p class="bio">These exercises use a published benchmark or assumed dimensions. Each includes the calculation, results and source code. They were prepared with AI assistance for teaching and practice.</p>
+ <div class="actions"><a class="btn primary" href="#calculations">Browse examples <svg aria-hidden="true"><use href="#down"/></svg></a><a class="go" href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#jump"/></svg></a></div></div><div class="flow-view" data-field="../code/wake/">
+ <div class="vtop"><span class="figtag"><i></i> Cylinder wake <b>/</b> Re 100</span><div class="choice" role="group" aria-label="Plotted quantity"><button aria-pressed="true" data-fieldmode="vorticity">Vorticity</button><button aria-pressed="false" data-fieldmode="speed">Speed</button></div></div>
+ <img class="snapshot" width="1920" height="800" fetchpriority="high" src="../code/wake/vorticity.webp" alt="Vorticity and streamlines around a cylinder in the channel at 12 seconds">
+ <div class="vtools"><button class="play" aria-pressed="false" aria-label="Play one repeating cycle"><svg aria-hidden="true"><use href="#play"/></svg><span>Play cycle</span></button>
+ <div class="legend" aria-live="polite"><span>−32</span><i></i><span>+32 s⁻¹</span></div><a href="../projects/wake/" class="go">Open case <svg aria-hidden="true"><use href="#jump"/></svg></a></div></div></div></section><section id="calculations" class="band"><div class="wrap"><div class="gallery"><article><a href="../projects/wake/" class="card"><div class="thumb wake"><img src="../code/wake/speed.webp" alt="" width="800" height="422" loading="lazy"></div>
+ <div class="card-body"><p class="tag">Transient flow</p><h3>Vortex shedding behind a cylinder</h3><p>Compare the shedding frequency with the DFG benchmark and replay the computed flow.</p></div><div class="card-foot"><span>Open example</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article><a href="../projects/plate/" class="card"><div class="thumb plate"><img src="../assets/duct.png" alt="" width="800" height="422" loading="lazy"></div>
+ <div class="card-body"><p class="tag">Channel flow</p><h3>Flow distribution in a cold plate</h3><p>Reduce one channel height by up to 0.10 mm and see where the flow goes.</p></div><div class="card-foot"><span>Open example</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article><a href="../projects/energy/" class="card"><div class="thumb energy"><img src="../code/maps/energy.png" alt="" width="800" height="422" loading="lazy"></div>
+ <div class="card-body"><p class="tag">Heat transfer</p><h3>Heat balance in a cold plate</h3><p>Adjust the water flow and heat input. Compare the rise in bulk temperature with the pressure loss.</p></div><div class="card-foot"><span>Open example</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article><a href="../projects/bracket/" class="card"><div class="thumb bracket"><img src="../assets/stress.png" alt="" width="800" height="422" loading="lazy"></div>
+ <div class="card-body"><p class="tag">Finite elements</p><h3>Steel bracket under load</h3><p>Follow the tip deflection through five meshes and compare it with the beam equation.</p></div><div class="card-foot"><span>Open example</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article><a href="../projects/skid/" class="card"><div class="thumb skid"><img src="../code/maps/rail.png" alt="" width="800" height="422" loading="lazy"></div>
+ <div class="card-body"><p class="tag">Beam theory</p><h3>Bending of a pump skid rail</h3><p>Calculate how a rail deflects under two loads and find the bending stress along its length.</p></div><div class="card-foot"><span>Open example</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article><article><a href="../projects/pod/" class="card"><div class="thumb pod"><img src="../code/wake/modes.png" alt="" width="800" height="422" loading="lazy"></div>
+ <div class="card-body"><p class="tag">Snapshot decomposition</p><h3>Reducing a flow dataset</h3><p>Reconstruct one simulated cycle using a few modes and measure the error in the remaining field.</p></div><div class="card-foot"><span>Open example</span><svg aria-hidden="true"><use href="#jump"/></svg></div></a></article></div></div></section>
+<section class="band resources-band"><div class="wrap split"><div class="summary"><h2>Source files</h2><p>Python produced the figures. The Tecplot downloads contain ASCII data. Each example describes its assumptions and the checks used to compare results.</p></div><div class="code-files">
+ <a href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code/wake" target="_blank" rel="noopener">Cylinder solver and wake analysis <span>C++ · Python ↗</span></a>
+ <a href="../code/wake/wake.zip" download>Cylinder velocity and vorticity <span>Tecplot ↓</span></a>
+ <a href="../code/export_tecplot.py" download>Export four numerical fields <span>Python ↓</span></a>
+ <a href="../code/maps.py" download>Operating maps and method plots <span>Python ↓</span></a>
+        <a href="../code/structural.py" download>Bracket and rail models <span>Python</span></a>
+        <a href="../code/duct_section.py" download>Velocity profiles <span>Python</span></a>
+        <a href="../code/figures.py" download>Drawings and plots <span>Python</span></a>
+        <a href="../code/cooling_network.py" download>Cooling model <span>Python</span></a>
+        <a href="../code/cooling_results.csv" download>101 channel heights <span>CSV</span></a>
+        <a href="../code/README.txt" target="_blank" rel="noopener noreferrer">Methods and checks <span>Read ↗</span></a>
+      </div>
+    </div></section></main><footer>
+  <div class="wrap"><div><img src="../assets/mark.svg" width="35" height="27" alt="">© 2026 Zaib Un Nisa</div><a href="../#overview">Back to top</a></div>
+</footer>
+</body></html>

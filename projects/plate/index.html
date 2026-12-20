@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Flow distribution in a cold plate | Numerical examples</title>
+  <title>Flow distribution in a cold plate | Zaib Numerics</title>
   <meta name="description" content="Reduce one channel height by up to 0.10 mm and see where the flow goes.">
   <link rel="canonical" href="https://zaibunnisa3058-web.github.io/projects/plate/">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
@@ -17,10 +17,20 @@
   <script src="../../model.js" defer></script>
   <script src="../../main.js" defer></script>
   
-  <meta property="og:title" content="Flow distribution in a cold plate | Numerical examples">
+  <meta property="og:title" content="Flow distribution in a cold plate | Zaib Numerics">
   <meta property="og:description" content="Reduce one channel height by up to 0.10 mm and see where the flow goes.">
   <meta property="og:url" content="https://zaibunnisa3058-web.github.io/projects/plate/">
 <link rel="stylesheet" href="../../engineering.css">
+  <meta name="author" content="Zaib Un Nisa">
+  <meta property="og:site_name" content="Zaib Numerics">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://zaibunnisa3058-web.github.io/assets/sharing/plate.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zaib Numerics. Flow distribution in a cold plate. Schematic of six coolant passages.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="study-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,13 +51,13 @@
   <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
   <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
 <symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
-<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview"><img src="../../assets/mark.svg" width="45" height="34" alt="">Zaib Un Nisa</a><nav aria-label="Main navigation" id="nav"><a href="../../#films">Videos</a><a href="../../#projects">Research</a><a href="../../examples/">Projects</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a></nav>
+<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview" aria-label="Zaib Numerics home"><img src="../../assets/mark.svg" width="45" height="34" alt=""><span>Zaib <b>Numerics</b></span></a><nav aria-label="Main navigation" id="nav"><a href="../../#films">Videos</a><a href="../../#projects">Research</a><a href="../../examples/">Projects</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a></nav>
  <div class="top-actions"><a href="../../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
  <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="case-top"><div class="wrap">
  <a class="go back" href="../../examples/"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
- <p class="tag">Liquid cooling &nbsp; / &nbsp; Worked example · Python</p><h1>Flow distribution in a cold plate</h1><div class="case-intro"><p>A flow meter at the inlet reads 0.50 L/min in both cases. Inside the plate, the distribution changes. Lowering the height of a single channel by 0.10 mm cuts its flow by 20.7%.</p>
+ <p class="tag">Liquid cooling &nbsp; / &nbsp; Worked example · Python</p><h1>Flow distribution in a cold plate</h1><div class="case-intro"><p>A flow meter at the inlet reads 0.50 L/min in both cases. A 0.10 mm reduction in one channel’s height cuts the flow through that channel by 20.7%.</p>
  <div class="key"><strong>20.7%</strong><span>Flow loss in channel 4</span></div></div></div></section>
- <div class="wrap example-notice">This numerical example was prepared with AI assistance for teaching and practice. It uses no client or university project data.</div><div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">Watch the calculation</a><a href="#s0">Geometry and assumptions</a><a href="#s1">Where does the missing flow go?</a><a href="#s2">How the pressure is calculated</a><a href="#s3">Grid refinement</a><a href="#files">Files and sources</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
+ <div class="wrap example-notice"><strong>Flow balance</strong> <span>The inlet flow stays fixed. As channel 4 gets shallower, the other five channels carry the difference.</span></div><div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">Watch the calculation</a><a href="#s0">Geometry and assumptions</a><a href="#s1">Where does the missing flow go?</a><a href="#s2">How the pressure is calculated</a><a href="#s3">Grid refinement</a><a href="#files">Files and sources</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
  <article class="report"><p class="tag">Engineering question</p><p class="question">How much does one shallow passage change the flow split?</p><figure class="film" id="video"><video  controls playsinline preload="none" width="1152" height="648" poster="../../media/plate.webp" src="../../media/plate.mp4" aria-label="A shallow coolant channel"><a href="../../media/plate.mp4">Open video</a></video><figcaption><span>Each frame reduces channel 4 by another micrometre at fixed total flow. Colour shows axial speed across the changing section.</span><a href="../../media/plate.mp4" download>MP4 <svg aria-hidden="true"><use href="#download"/></svg></a></figcaption></figure><h2 id="s0">Geometry and assumptions</h2><p>Six parallel channels are each 80 mm long, 2 mm wide and initially 1 mm high. Only channel 4 changes. The model assumes steady, fully developed laminar flow of water at 25 °C with a dynamic viscosity of 0.00089 Pa·s. All channels share a pressure drop. The calculation excludes entrance and manifold losses.</p><figure><a target="_blank" rel="noopener" href="../../assets/section.svg" aria-label="Open larger figure. Plan and cross section of the six parallel channels"><img src="../../assets/section.svg" alt="Plan and cross section of the six parallel channels" loading="lazy"></a><figcaption>Dimensions in millimetres. The slider changes only the height of channel 4.</figcaption></figure><section class="lab" aria-label="Interactive flow calculation">
         <div class="lab-head"><label for="reduction">Height reduction</label><output for="reduction" id="cut"></output></div>
         <input type="range" id="reduction" min="0" max="100" step="1" value="100" aria-describedby="height-note">

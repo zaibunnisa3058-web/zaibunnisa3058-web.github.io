@@ -1,4 +1,4 @@
-# Zaib Un Nisa, PhD
+# Zaib Numerics | Zaib Un Nisa, PhD
 
 [Portfolio](https://zaibunnisa3058-web.github.io/) · [Journal articles](https://zaibunnisa3058-web.github.io/#publications) · [Google Scholar](https://scholar.google.com/citations?user=zR9hX70AAAAJ&hl=en)
 
@@ -14,7 +14,7 @@ The proposed tolerances and inspection examples are for design review. All three
 
 ## Numerical examples
 
-The [examples](https://zaibunnisa3058-web.github.io/examples/) are teaching exercises prepared with AI assistance. The data come from calculations using public benchmarks or assumed dimensions. No industrial or university data files are included. The [instructions](code/README.txt) describe how to reproduce the Python results. The [cylinder study](code/wake/README.md) covers the C++ solver and the snapshot analysis.
+The [examples](https://zaibunnisa3058-web.github.io/examples/) use public benchmarks and assumed dimensions. Each report describes the model, the checks and the limits of the result. No industrial or university data files are included. The [instructions](code/README.txt) describe how to reproduce the Python results. The [cylinder study](code/wake/README.md) covers the C++ solver and the snapshot analysis.
 
 ## Publications
 

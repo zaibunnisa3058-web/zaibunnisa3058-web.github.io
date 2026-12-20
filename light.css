@@ -178,7 +178,7 @@ body,.report{font-size:11pt}
 .report p{margin-block:7pt}
 .work{font-size:12pt}
 .report>*{box-shadow:none}
-.study-page #main:before{content:"Zaib Un Nisa, PhD     /     Computational Science and Engineering";display:block;margin-bottom:12pt;color:#006e70}
+.study-page #main:before{content:"Zaib Numerics     /     Zaib Un Nisa, PhD";display:block;margin-bottom:12pt;color:#006e70}
 }
 /* Research record */
 .intro-links{margin-top:23px;gap:21px}
@@ -251,3 +251,8 @@ body,.report{font-size:11pt}
 @media(max-width:740px){.record{grid-template-columns:1fr 31px;gap:10px 8px;padding:25px 0}.provenance{grid-column:1;grid-row:1}.record .provenance p:last-child{max-width:none;font-size:14px}.record .arrow{grid-column:2;grid-row:1;width:31px;height:31px}.arrow svg{width:16px!important}.record>div:nth-child(2){grid-column:1/-1}.record .tag{font-size:11px}#projects .section-title>a{font-size:14px}.records{margin-top:20px}.record h3{font-size:23px}.outcomes div{display:block}.outcomes dt{margin-bottom:5px}}
 @media(max-width:640px){.hero-inner{padding:31px 0;gap:27px}.spot{padding:19px}.spot h2{font-size:23px;margin-top:13px}.spot>p{font-size:14px;line-height:1.45}.plothead{gap:8px}.plothead>span{font-size:12px}.spot .tag{font-size:10px}.bartext{font-size:14px}.bartext strong{font-size:16px}.barline{height:17px}.spot figcaption{margin-top:12px;padding-top:12px;flex-wrap:wrap}.spot figcaption span{font-size:12px}.spot figcaption a{font-size:13px}.intro-links{gap:17px;margin-top:19px}.intro-links a{font-size:13px}.source-line{font-size:16px}.data-plot{padding:1px 14px 16px}.records{margin-top:17px}.citation{padding:12px 15px}.report .citation .paper-name{font-size:18px}}
 @media print{.example-notice,.data-plot,.citation,.outcomes,.barline,.report figure{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.source-line{font-size:12pt}.case-intro{break-inside:avoid}.report .citation .paper-name{font-size:14pt}}
+
+.example-notice{display:flex;align-items:baseline;gap:18px;border-left:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line);padding:0 0 22px;margin-top:24px;font-size:16px}
+.example-notice strong{font-size:15px;line-height:1.5;color:var(--sea);flex-shrink:0}
+.example-notice + .study{padding-top:32px}
+@media(max-width:760px){.example-notice{display:block;padding-bottom:18px;margin-top:20px;font-size:15px}.example-notice strong{display:block;margin-bottom:5px}.example-notice + .study{padding-top:20px}}

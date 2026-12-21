@@ -1,0 +1,21 @@
+Reproducibility note for the mesh choice
+
+Model used for design: GPT 6.3 Astra. No second AI model was tested.
+The message was isolated from the article, measurements, example results and working files.
+The design calculation was an AI contribution. OpenFOAM produced all CFD fields.
+The comparison uses a fixed spacing rule as the control.
+No inference costs, latency ranking or model performance estimates are claimed.
+
+Mesh design brief (technical excerpt)
+
+You are the mesh designer. Provide one recommendation using only this brief. Do not use tools, web, files, other agents or any outside data. Impulsively started cylinder in laminar Newtonian fluid, Re 40 based on diameter D, nondimensional speed 1, D=1. We want time dependent centreline velocities x/D=0.5 to 5 and separation bubble length for t*=1 to 12. Upper half only, y from 0 to 1/0.14, inlet x=−10, outlet x=22. Fixed cylinder, symmetry centreline, upper wall and inlet move at free stream. OpenFOAM icoFoam, 2D blockMesh single cell thick. Choose EXACTLY 9216 cells in this half plane. Mesh topology is fixed: inner annular transition from radius 0.5 to the top/right/left edges of the box x=[−1,1], y=[0,1]. Common count R in ray direction, L around left 45 degrees, T around top 90, L around right 45. Linear extrusion on outside box to inlet with A cells and outlet with B cells; above y=1 use C cells across all three outer columns. Total R*(2*L+T)+(A+B)*L+C*(A+T+B)=9216. Tangential spacing uniform on box edges. Give positive integer values R,L,T,A,B,C and blockMesh simpleGrading ratios (last cell / first cell) in these directions: radially outward, upstream from box towards inlet, from box towards outlet, from box upwards to outer plane. All ratios >=1. Prioritize near wall resolution and early wake without severe spacing jumps. Include a short justification. Deliver one primary exact budget answer, no experiment values, no cost estimates, no alternatives.
+
+Design returned and used
+
+R 32, L 16, T 32, A 50, B 110, C 24
+Ratios 9, 8, 10, 10 in the order above.
+Cells = 32 × 64 + 160 × 16 + 24 × 192 = 9216.
+Preference for a small first radial cell with a gradual transition to the wake blocks.
+The upstream block in cases.py runs in the opposite direction, hence the reciprocal 1/8.
+The control holds the counts fixed and uses ratios 4, 4, 4, 4.
+The Re 41 check reuses the same meshes without retuning.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>How fast does a cylinder wake grow? | Zaib Numerics</title>
-  <meta name="description" content="Two OpenFOAM meshes predict nearly the same wake. Compare them with nine measurements from a cylinder tow test and inspect the error as the wake grows.">
+  <meta name="description" content="Two meshes agreed closely on wake length. Both predicted continued growth after the tank measurements levelled off.">
   <link rel="canonical" href="https://zaibunnisa3058-web.github.io/projects/start/">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
@@ -19,7 +19,7 @@
   <script src="../../main.js" defer></script>
   
   <meta property="og:title" content="How fast does a cylinder wake grow? | Zaib Numerics">
-  <meta property="og:description" content="Two OpenFOAM meshes predict nearly the same wake. Compare them with nine measurements from a cylinder tow test and inspect the error as the wake grows.">
+  <meta property="og:description" content="Two meshes agreed closely on wake length. Both predicted continued growth after the tank measurements levelled off.">
   <meta property="og:url" content="https://zaibunnisa3058-web.github.io/projects/start/">
 <link rel="stylesheet" href="../../engineering.css">
   <meta name="author" content="Zaib Un Nisa">
@@ -32,6 +32,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Zaib Numerics. How fast does a cylinder wake grow? Axial velocity and streamlines in the computed wake.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../reading.css">
+  <script src="../../reading.js" defer></script>
 </head>
 <body class="study-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,13 +60,12 @@
  <a class="go back" href="../../examples/"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
  <p class="tag">OpenFOAM &nbsp; / &nbsp; Experimental comparison</p>
 <h1>How fast does a cylinder wake grow?</h1>
-<div class="case-intro"><p>After the cylinder travelled 12 diameters, the wake in the tank was 1.96 diameters long. OpenFOAM predicted 2.11. The two meshes gave almost the same answer, yet both put the end of the wake too far downstream.</p>
-<div class="key"><strong>7.6% longer</strong><span>Final wake on the Astra mesh compared with the experiment</span></div></div></div></section>
-<div class="wrap example-notice"><strong>Flow experiment</strong><span>Madeleine Coutanceau and Roger Bouard towed a circular cylinder through still fluid. This study compares their published measurements with a new simulation.</span></div>
-<div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">The experiment</a><a href="#observations">Nine measurements</a><a href="#model">Flow model</a><a href="#meshes">Two meshes</a><a href="#checks">Numerical checks</a><a href="#probe">Velocity at Re = 40</a><a href="#files">Data and source files</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
+<div class="case-intro"><p>After the cylinder travelled 12 diameters, the wake in the tank measured 1.96 diameters. Two OpenFOAM calculations put it at 2.110 and 2.116. Both missed the point where the measured wake stopped growing.</p><div class="key"><strong>7.6% longer</strong><span>Final wake on the Astra mesh compared with the tank measurement</span></div></div></div></section>
+
+<div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">The experiment</a><a href="#finding">Choosing a mesh</a><a href="#observations">Nine measurements</a><a href="#model">Flow model</a><a href="#meshes">Two meshes</a><a href="#checks">Numerical checks</a><a href="#probe">Velocity at Re = 40</a><a href="#files">Data and source files</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
 <article class="report">
-<figure class="film" id="video"><video controls playsinline preload="none" width="1280" height="720" poster="../../media/start.webp" src="../../media/start.mp4" aria-label="Wake growth and nine published observations"><a href="../../media/start.mp4">Open video</a></video>
-<figcaption><span>The dark line runs from the back of the cylinder to the end of reverse flow. Colours show axial velocity. Each pause marks a reading in the experiment.</span><a href="../../media/start.mp4" download>MP4 <svg aria-hidden="true"><use href="#download"/></svg></a></figcaption></figure>
+<figure class="film" id="video"><video id="study-film" controls playsinline preload="none" width="1280" height="720" poster="../../media/start.webp" src="../../media/start.mp4" aria-label="Wake growth and nine published observations"><a href="../../media/start.mp4">Open video</a></video>
+<div class="frame-notes"><div class="frame-nav" hidden><div class="frame-top"><b>Pause at a frame</b><button type="button" class="play-on" hidden><svg aria-hidden="true"><use href="#play"/></svg> Play from here</button></div><div class="stops" role="group" aria-label="Pause the video at a selected frame"><button type="button" class="stop" aria-pressed="false" data-time="1.425000000" data-frame="28" data-fps="20" aria-controls="study-film frame-summary" aria-label="Pause at 0:01.43, Travel 1 D"><span><i aria-hidden="true"></i>0:01.43</span><strong>Travel 1 D</strong></button><button type="button" class="stop" aria-pressed="false" data-time="11.425000000" data-frame="228" data-fps="20" aria-controls="study-film frame-summary" aria-label="Pause at 0:11.43, Travel 6 D"><span><i aria-hidden="true"></i>0:11.43</span><strong>Travel 6 D</strong></button><button type="button" class="stop" aria-pressed="false" data-time="20.425000000" data-frame="408" data-fps="20" aria-controls="study-film frame-summary" aria-label="Pause at 0:20.43, Travel 12 D"><span><i aria-hidden="true"></i>0:20.43</span><strong>Travel 12 D</strong></button></div></div><dl class="frame-transcript"><dt>Travel 1 D · 0:01.43</dt><dd>The first measured wake is 0.36 diameters long. Both calculations give 0.331. The simulation starts slightly short.</dd><dt>Travel 6 D · 0:11.43</dt><dd>The difference has changed sign. The tank gives 1.79 diameters and the Astra mesh gives 1.816.</dd><dt>Travel 12 D · 0:20.43</dt><dd>The last two measurements sit at 1.96 diameters. The calculated wake keeps growing. The two meshes now exceed the measurement by about 0.15 diameters each.</dd></dl></div><figcaption><span id="frame-summary" aria-live="polite" aria-atomic="true">The gold points are tank measurements. The dark line measures the simulated region of reverse flow from the back of the cylinder. D is the cylinder diameter.</span><a href="../../media/start.mp4" download>MP4 <svg aria-hidden="true"><use href="#download"/></svg></a></figcaption></figure><section class="reading"><h2 id="finding">Would I choose a mesh on this result?</h2><p>Madeleine Coutanceau and Roger Bouard towed a cylinder through still fluid. Their published measurements give nine chances to check the growing wake at a Reynolds number of 41. The last two show the same length, even as the cylinder travels two more diameters.</p><p>At the final reading, changing the spacing of the original 9,216 cells moved the predicted end of the wake by about 0.006 diameters. Increasing the cell count to 20,736 at the smaller time step moved it by 0.0279 diameters. That makes further refinement a better next check than ranking the two original meshes.</p></section>
 <h2 id="observations">When do the predictions drift?</h2>
 <p>At six diameters of travel, the simulated wake is just 0.026 diameters longer than the measured wake. From there the experimental length levels off. Both calculations keep growing.</p>
 <div class="zncompare" data-samples='[[1.0,0.36,0.331443955,0.330611887],[2.0,0.74,0.76205047,0.760623493],[3.0,1.11,1.119036573,1.118261148],[4.0,1.41,1.407993934,1.408618589],[5.0,1.62,1.63862935,1.640392468],[6.0,1.79,1.816202064,1.819240557],[8.0,1.94,2.023772098,2.029073278],[10.0,1.96,2.09032179,2.096314677],[12.0,1.96,2.109916349,2.115702952]]'>

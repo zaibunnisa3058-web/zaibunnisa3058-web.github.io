@@ -96,7 +96,7 @@ if($('.flow-view')){
 }
 // Retain links shared before each study had its own page.
 if($('#overview')){
-  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod', 'rom', 'spod', 'sensors', 'thermal', 'heatpod', 'rack', 'ring', 'interface'];
+  const legacy=['reactor', 'cells', 'fsi', 'decomposition', 'nanofluid', 'start', 'wake', 'plate', 'energy', 'bracket', 'skid', 'pod', 'rom', 'spod', 'sensors', 'thermal', 'heatpod', 'rack', 'ring', 'interface'];
   function restore(){
     if(!location.hash.startsWith('#study/'))return;
     const name=location.hash.slice(7);

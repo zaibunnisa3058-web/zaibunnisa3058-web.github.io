@@ -12,6 +12,10 @@ My [research](https://zaibunnisa3058-web.github.io/#projects) covers water treat
 
 The proposed tolerances and inspection examples are for design review. All three studies use assumed values. No part has been built or tested for this portfolio.
 
+## OpenFOAM and experimental data
+
+[Growth of a cylinder wake](https://zaibunnisa3058-web.github.io/projects/start/) compares two meshes with nine published lengths and explains the effect of changing the time step and Reynolds number. [OpenFOAM package](code/start/study.zip) · [Results](code/start/lengths.csv) · [Video](media/start.mp4)
+
 ## Numerical examples
 
 The [examples](https://zaibunnisa3058-web.github.io/examples/) use public benchmarks and assumed dimensions. Each report describes the model, the checks and the limits of the result. No industrial or university data files are included. The [instructions](code/README.txt) describe how to reproduce the Python results. The [cylinder study](code/wake/README.md) covers the C++ solver and the snapshot analysis.

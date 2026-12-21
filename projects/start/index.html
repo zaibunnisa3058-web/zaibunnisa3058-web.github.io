@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>How fast does a cylinder wake grow? | Zaib Numerics</title>
+  <meta name="description" content="Two OpenFOAM meshes predict nearly the same wake. Compare them with nine measurements from a cylinder tow test and inspect the error as the wake grows.">
+  <link rel="canonical" href="https://zaibunnisa3058-web.github.io/projects/start/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../../assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../light.css">
+
+
+  <link rel="stylesheet" href="comparison.css">
+  <script src="comparison.js" defer></script>
+  <script src="../../main.js" defer></script>
+  
+  <meta property="og:title" content="How fast does a cylinder wake grow? | Zaib Numerics">
+  <meta property="og:description" content="Two OpenFOAM meshes predict nearly the same wake. Compare them with nine measurements from a cylinder tow test and inspect the error as the wake grows.">
+  <meta property="og:url" content="https://zaibunnisa3058-web.github.io/projects/start/">
+<link rel="stylesheet" href="../../engineering.css">
+  <meta name="author" content="Zaib Un Nisa">
+  <meta property="og:site_name" content="Zaib Numerics">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://zaibunnisa3058-web.github.io/assets/sharing/start.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zaib Numerics. How fast does a cylinder wake grow? Axial velocity and streamlines in the computed wake.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="study-page">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2.5 6h19M2.5 12h19M2.5 18h19"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+  <symbol id="less" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4.5v15Q7 17 12 21q5-4 10-1.5v-15Q16 2 12 6v15"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
+<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview" aria-label="Zaib Numerics home"><img src="../../assets/mark.svg" width="45" height="34" alt=""><span>Zaib <b>Numerics</b></span></a><nav aria-label="Main navigation" id="nav"><a href="../../#films">Videos</a><a href="../../#projects">Research</a><a href="../../examples/">Projects</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a></nav>
+ <div class="top-actions"><a href="../../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
+ <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="case-top"><div class="wrap">
+ <a class="go back" href="../../examples/"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
+ <p class="tag">OpenFOAM &nbsp; / &nbsp; Experimental comparison</p>
+<h1>How fast does a cylinder wake grow?</h1>
+<div class="case-intro"><p>After the cylinder travelled 12 diameters, the wake in the tank was 1.96 diameters long. OpenFOAM predicted 2.11. The two meshes gave almost the same answer, yet both put the end of the wake too far downstream.</p>
+<div class="key"><strong>7.6% longer</strong><span>Final wake on the Astra mesh compared with the experiment</span></div></div></div></section>
+<div class="wrap example-notice"><strong>Flow experiment</strong><span>Madeleine Coutanceau and Roger Bouard towed a circular cylinder through still fluid. This study compares their published measurements with a new simulation.</span></div>
+<div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">The experiment</a><a href="#observations">Nine measurements</a><a href="#model">Flow model</a><a href="#meshes">Two meshes</a><a href="#checks">Numerical checks</a><a href="#probe">Velocity at Re = 40</a><a href="#files">Data and source files</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
+<article class="report">
+<figure class="film" id="video"><video controls playsinline preload="none" width="1280" height="720" poster="../../media/start.webp" src="../../media/start.mp4" aria-label="Wake growth and nine published observations"><a href="../../media/start.mp4">Open video</a></video>
+<figcaption><span>The dark line runs from the back of the cylinder to the end of reverse flow. Colours show axial velocity. Each pause marks a reading in the experiment.</span><a href="../../media/start.mp4" download>MP4 <svg aria-hidden="true"><use href="#download"/></svg></a></figcaption></figure>
+<h2 id="observations">When do the predictions drift?</h2>
+<p>At six diameters of travel, the simulated wake is just 0.026 diameters longer than the measured wake. From there the experimental length levels off. Both calculations keep growing.</p>
+<div class="zncompare" data-samples='[[1.0,0.36,0.331443955,0.330611887],[2.0,0.74,0.76205047,0.760623493],[3.0,1.11,1.119036573,1.118261148],[4.0,1.41,1.407993934,1.408618589],[5.0,1.62,1.63862935,1.640392468],[6.0,1.79,1.816202064,1.819240557],[8.0,1.94,2.023772098,2.029073278],[10.0,1.96,2.09032179,2.096314677],[12.0,1.96,2.109916349,2.115702952]]'>
+ <div class="znhead"><strong>Wake length in diameters</strong><label for="observation">Travel <output id="travel">12 D</output></label></div>
+ <svg id="history" role="img" aria-label="Simulated and measured lengths at nine times. Values follow in the table."></svg>
+ <div class="zncontrols"><button id="prevtime" type="button" aria-label="Previous reading">←</button><input id="observation" min="0" max="8" step="1" value="8" type="range"><button id="nexttime" type="button" aria-label="Next reading">→</button></div>
+ <div class="znread" aria-live="polite"><div>Experiment<b id="labL">1.96 D</b></div><div>Astra<b id="meshL">2.110 D</b></div><div>Control<b id="otherL">2.116 D</b></div></div>
+ <p id="gapnote">The Astra mesh predicts a wake 0.150 D longer than measured.</p>
+</div>
+<p>The chart shows the Astra result and the experiment. At this scale the two numerical curves would sit almost on top of each other. The table gives both results. All distances are divided by the cylinder diameter, D.</p>
+<div class="data"><table aria-label="Wake lengths in diameters, Re 41"><thead><tr><th>Travel</th><th>Tank</th><th>Astra</th><th>Control</th></tr></thead><tbody><tr><td>1</td><td>0.36</td><td>0.331</td><td>0.331</td></tr><tr><td>2</td><td>0.74</td><td>0.762</td><td>0.761</td></tr><tr><td>3</td><td>1.11</td><td>1.119</td><td>1.118</td></tr><tr><td>4</td><td>1.41</td><td>1.408</td><td>1.409</td></tr><tr><td>5</td><td>1.62</td><td>1.639</td><td>1.640</td></tr><tr><td>6</td><td>1.79</td><td>1.816</td><td>1.819</td></tr><tr><td>8</td><td>1.94</td><td>2.024</td><td>2.029</td></tr><tr><td>10</td><td>1.96</td><td>2.090</td><td>2.096</td></tr><tr><td>12</td><td>1.96</td><td>2.110</td><td>2.116</td></tr></tbody></table></div>
+<p>Over the nine observations, the root mean square difference between the two calculations is <strong>0.00355 D</strong>. Their errors against the experiment are <strong>0.0737 D</strong> for Astra and <strong>0.0770 D</strong> for the control. The small difference in scores gives little reason to prefer either mesh.</p>
+<h2 id="model">How the tank was modelled</h2>
+<p>In the cylinder’s frame, the fluid approaches from the left at speed U. The two regions of reverse flow behind the cylinder remain attached. The simulation uses one half of the flow and mirrors it about the centreline. It cannot capture asymmetric shedding.</p>
+<p>The tank was round. Here, parallel walls are 14.286 D apart, giving the same 7% diameter ratio. The inlet sits 10 D upstream of the centre and the outlet 22 D downstream. Replacing the tank with a channel changes the boundaries. A separate calculation would be needed to isolate that effect.</p>
+<div class="algebra" aria-label="Reynolds number and distance travelled"><div><math><mi>Re</mi><mo>=</mo><mfrac><mrow><mi>U</mi><mi>D</mi></mrow><mi>ν</mi></mfrac><mo>,</mo><mspace width="1em"/><msup><mi>t</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mi>U</mi><mi>t</mi></mrow><mi>D</mi></mfrac></math></div></div>
+<p>The reference scales are D = 1 m and U = 1 m/s. Kinematic viscosity is 1/41 m²/s for the length comparison. These convenient model scales preserve the Reynolds number. They do not specify the original apparatus.</p>
+<p>The incompressible equations below use velocity divided by U, distance divided by D and pressure divided by ρU². The star on time measures how many diameters the cylinder has travelled.</p>
+<div class="algebra"><div><math><mo>∇</mo><mo>⋅</mo><mi mathvariant="bold">u</mi><mo>=</mo><mn>0</mn></math></div>
+<div><math><mfrac><mrow><mo>∂</mo><mi mathvariant="bold">u</mi></mrow><mrow><mo>∂</mo><msup><mi>t</mi><mo>∗</mo></msup></mrow></mfrac><mo>+</mo><mo>(</mo><mi mathvariant="bold">u</mi><mo>⋅</mo><mo>∇</mo><mo>)</mo><mi mathvariant="bold">u</mi><mo>=</mo><mo>−</mo><mo>∇</mo><mi>p</mi><mo>+</mo><mfrac><mn>1</mn><mi>Re</mi></mfrac><msup><mo>∇</mo><mn>2</mn></msup><mi mathvariant="bold">u</mi></math></div></div>
+<p>The cylinder is stationary with no slip. The inlet and the outer wall move at U in the positive x direction. At the outlet, pressure is fixed at zero and the normal velocity gradient is zero. A potential flow calculation initializes the field at the impulsive start.</p>
+<h2 id="meshes">What did Astra choose?</h2>
+<p>GPT 6.3 Astra received the domain, the block layout and a budget of 9,216 cells in the upper half. It chose the cell counts and spacing without seeing the measurements. The control uses the same counts with a uniform grading ratio of four in each expanding direction. OpenFOAM solved both cases.</p>
+<figure><a href="../../code/start/mesh.png"><img width="1870" height="583" style="height:auto" loading="lazy" src="../../code/start/mesh.png" alt="Computed mesh coordinates around the cylinder for the two spacing choices"></a><figcaption>Close view of the two meshes. The lower half is reflected for display. Each ratio compares the last cell width with the first along a block direction.</figcaption></figure>
+<div class="data"><table><thead><tr><th>Direction</th><th>Cells</th><th>Astra</th><th>Control</th></tr></thead><tbody>
+<tr><td>Out from cylinder</td><td>32</td><td>9</td><td>4</td></tr>
+<tr><td>To inlet</td><td>50</td><td>8</td><td>4</td></tr>
+<tr><td>To outlet</td><td>110</td><td>10</td><td>4</td></tr>
+<tr><td>To outer wall</td><td>24</td><td>10</td><td>4</td></tr>
+</tbody></table></div>
+<p>The half circumference has 64 segments. On the downstream axis, the first cell spans 0.00424 D on Astra’s mesh and 0.00718 D on the control. The control uses wider cells near the body and narrower cells farther away.</p>
+<h2 id="checks">How sensitive is the result?</h2>
+<p>OpenFOAM v1912 used <code>icoFoam</code> with two PISO pressure corrections, one additional correction for mesh nonorthogonality, central interpolation and backward time integration. The baseline time step was 0.005 in dimensionless time.</p>
+<p>At each recorded time, the calculation follows the centreline from the rear surface until the axial velocity changes from negative to positive. Velocity at each face on the symmetry plane comes from its neighbouring cell. A straight line between the two bracketing values gives the crossing. Because x starts at the cylinder centre, half a diameter must be subtracted.</p>
+<div class="algebra"><div><math><mfrac><mi>L</mi><mi>D</mi></mfrac><mo>=</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mfrac><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>(</mo><msub><mi>X</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>X</mi><mi>i</mi></msub><mo>)</mo></mrow><mrow><msub><mi>u</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>u</mi><mi>i</mi></msub></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math></div></div>
+<p>Here X = x/D. For each observation, the signed error e is the calculated length minus the measured length, both divided by D. Squaring the nine errors before averaging gives more weight to the largest misses.</p>
+<div class="algebra"><div><math><mi mathvariant="normal">RMS</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mn>9</mn></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><msubsup><mi>e</mi><mi>j</mi><mn>2</mn></msubsup></mrow></msqrt></math></div></div>
+<p>Halving the time step changed the predicted lengths by at most 0.00090 D across the two original meshes at Re = 41. The change was smaller than the study’s 0.005 D check. The paper reports lengths to 0.01 D.</p>
+<p>On the first run with 20,736 cells, the local velocity began to oscillate. The maximum Courant number reached 2.92. That run is excluded. At the smaller time step, the maximum change between 9,216 and 20,736 cells was 0.0279 D at t* = 12. Both mesh sizes used the Astra grading ratios.</p>
+<p>At the final reading, refinement increased the predicted length from 2.109 D to 2.137 D. That moved the result farther from the experiment. The effect of refinement was nearly five times the gap between the original spacing choices. Two resolutions are insufficient to establish a convergence rate.</p>
+<p>All ten accepted runs passed the mesh check. The peak Courant number stayed below 0.408. The largest inlet to outlet flux imbalance was below 2 × 10⁻¹² of the inlet flow at the saved times.</p>
+<h2 id="probe">A separate velocity check at Re = 40</h2>
+<p>Figure 4 of the paper uses Re = 40. For that condition, consider a point 2.55 D downstream of the cylinder centre after 2.7 D of travel. The values below are fractions of the approach speed.</p>
+<div class="data"><table><thead><tr><th>Time step</th><th>Astra</th><th>Control</th></tr></thead><tbody><tr><td>0.005</td><td>64.16%</td><td>64.08%</td></tr><tr><td>0.0025</td><td>64.22%</td><td>64.15%</td></tr></tbody></table></div>
+<figure><a href="../../code/start/profile.png"><img style="height:auto" loading="lazy" width="1600" height="880" src="../../code/start/profile.png" alt="Calculated velocity on both meshes at Re 40 and the small difference between them, with the probe marked at 2.55 diameters"></a><figcaption>The two profiles nearly coincide. The lower plot shows the signed difference as a percentage of the approach speed. The vertical line marks the probe.</figcaption></figure>
+<p>Across <a href="../../code/start/early.csv" download>89 equally spaced stations</a> from 0.60 D to 5.00 D, the two baseline profiles differ by 0.086% of U in the root mean square sense. This compares two simulations. The original velocity readings were unavailable for an independent error calculation.</p>
+<p>Changing Re from 40 to 41 increased the final length from 2.054 D to 2.110 D on the Astra mesh. That change is nearly ten times the difference between the two meshes at Re = 41. Matching the test condition matters more here than choosing between the two spacing patterns.</p>
+<h2 id="files">Data and source files</h2>
+<div class="project-files"><a href="../../code/start/study.zip" download>OpenFOAM study (ZIP)</a><a href="../../code/start/lengths.csv" download>All nine readings (CSV)</a><a href="../../code/start/wake.zip" download>Tecplot field (ZIP)</a><a href="https://github.com/zaibunnisa3058-web/11-cylinder-wake/tree/main/impulsive-start" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+<p><strong>Experiment.</strong> M. Coutanceau and R. Bouard, <a href="https://doi.org/10.1017/S0022112077000147">Journal of Fluid Mechanics, 79, 257–272 (1977)</a>, Part 2. Table 2 provides the lengths. Figure 8 identifies the 7% blockage series as Re = 41. Figure 4 gives velocity profiles at Re = 40.</p>
+<p><strong>Data check.</strong> A. Pérez Ortiz, <a href="https://era.ed.ac.uk/server/api/core/bitstreams/db4041f0-420f-4a1c-a37d-0de13192483a/content#page=91">Tidal Resource Modelling for Sites in the Vicinity of an Island near a Landmass</a>, Engineering Doctorate, University of Edinburgh (2015), Table 4.8. The nine lengths agree with this transcription, which groups the case under nominal Re = 40.</p> <div class="case-end"><a class="go" href="../../examples/"><svg aria-hidden="true"><use href="#left"/></svg> Projects</a><a href="../wake/" class="go">Vortex shedding at Re = 100 <svg aria-hidden="true"><use href="#jump"/></svg></a></div></article></div></main><footer>
+  <div class="wrap"><div><img src="../../assets/mark.svg" width="35" height="27" alt="">© 2026 Zaib Un Nisa</div><a href="../../#overview">Back to top</a></div>
+</footer>
+</body></html>

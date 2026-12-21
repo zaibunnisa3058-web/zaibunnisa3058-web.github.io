@@ -2,7 +2,7 @@
 
 [Study and video](https://zaibunnisa3058-web.github.io/projects/ring/) · [A3 drawings](drawing.pdf) · [Free components](free.step) · [Installed model](fitted.step)
 
-An independent sizing exercise for a stationary water test, prepared with AI assistance. All targets and material properties are assumptions. A real pump requires review by its designer, including the operating speed, wear, alignment, corrosion, pressure and material limits.
+How much room can a pump wear ring leave around the rotor before too much water leaks through? This sizing study models a stationary water test using assumed targets and material properties. Applying the result to a running pump requires a review of speed, wear, alignment, corrosion, pressure and material limits.
 
 ## Design decision
 

@@ -2,7 +2,7 @@
 
 [Study and video](https://zaibunnisa3058-web.github.io/projects/interface/) · [Two A3 sheets](drawing.pdf) · [Installed assembly](assembly.step) · [Plan profiles](profiles.dxf)
 
-This independent exercise was prepared with AI assistance. The targets, properties and fits are assumptions for design review. The geometry represents a test fixture. No customer drawings, test data or product ratings are used.
+This design study checks whether a proposed test fixture can keep the thermal pad within its compression limits and the heater below 55 °C. The targets, material properties and fits are assumptions. The study uses no customer drawings, test data or product ratings.
 
 ## The decision
 

@@ -4,7 +4,7 @@
 
 A circular cylinder starts moving through still fluid. By the time it travels six diameters, the measured reverse flow region extends 1.79 diameters behind the body. The two OpenFOAM calculations predict 1.816 and 1.819. At twelve diameters the same predictions have grown to 2.110 and 2.116, while the measured length has levelled off at 1.96.
 
-This independent numerical exercise uses published measurements. It is separate from the [Re = 100 vortex shedding project](https://zaibunnisa3058-web.github.io/projects/wake/). OpenFOAM computed the fields. Coutanceau and Bouard measured the wake lengths. The initial grading proposal, implementation and technical checks used AI assistance. Both meshes use the same block counts and geometry. Their difference tests sensitivity to cell distribution.
+The wake lengths measured by Coutanceau and Bouard provide the experimental reference for this study. OpenFOAM supplies the two predictions. Both meshes use the same geometry and cell counts, so the comparison isolates the effect of cell spacing. The [vortex shedding study at Re = 100](https://zaibunnisa3058-web.github.io/projects/wake/) uses a separate flow case.
 
 ## Why the two Reynolds numbers matter
 

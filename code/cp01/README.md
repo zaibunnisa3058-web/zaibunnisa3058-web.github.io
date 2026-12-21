@@ -2,7 +2,7 @@
 
 [Calculation](https://zaibunnisa3058-web.github.io/projects/thermal/) · [Reduced model](https://zaibunnisa3058-web.github.io/projects/heatpod/)
 
-This teaching example uses assumed dimensions and properties. The simple heat balance and the spatial model both have 120 W input and 0.60 L/min total water flow at the reference condition. The example was developed with AI assistance. No client or university data were used.
+The heat balance and spatial model use the same reference conditions of 120 W and 0.60 L/min of water. Comparing them shows what the bulk outlet temperature can tell us about local heating. This teaching example uses assumed dimensions and properties. It contains no client or university data.
 
 ## Reproduction
 

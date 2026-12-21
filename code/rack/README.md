@@ -2,7 +2,7 @@
 
 [Study and video](https://zaibunnisa3058-web.github.io/projects/rack/) · [A3 drawings](drawing.pdf) · [STEP assembly](assembly.step) · [DXF profiles](profiles.dxf)
 
-This is a proposed design study using assumed targets and simulated measurements. It was prepared with AI assistance. Nothing here is a client drawing, a shop release, or a tested product.
+This design study asks how tightly the six channels of a server cold plate need to be machined. The targets are assumed and the inspection readings are simulated. The drawings are for design review. No prototype was built or tested for this example.
 
 ## Design decision
 

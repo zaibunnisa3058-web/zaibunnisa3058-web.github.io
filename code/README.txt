@@ -66,10 +66,10 @@ elements then reproduce the analytical midspan result of 0.17397 mm.
 The single rail model omits frame weight, connections and vibration.
 
 Scope
-These independent examples were prepared with AI assistance. They use
-idealized geometry, constant properties and assumed loading. They do not
-establish a component rating, a measured result or an industrial design.
-The other projects on the site describe separate research work.
+These numerical examples use idealized geometry, constant properties
+and assumed loads. The results apply to the stated model conditions.
+They do not establish a component rating or provide physical test data.
+The research section of the portfolio describes separate work.
 
 Numerical fields
 Run python export_tecplot.py to reproduce the four Tecplot ASCII archives.

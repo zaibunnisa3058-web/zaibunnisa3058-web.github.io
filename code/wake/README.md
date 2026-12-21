@@ -4,7 +4,7 @@
 
 ![Computed vorticity at 12 seconds](vorticity.webp)
 
-How often does the flow switch sides behind the cylinder? A velocity probe at x = 0.50 m gives **3.01324 Hz**. A second probe at x = 0.80 m gives 3.01327 Hz. Both sit at y = 0.20 m. This independent numerical study was prepared with AI assistance. It contains no client or laboratory data.
+How often does the flow switch sides behind the cylinder? The simulated velocity at x = 0.50 m gives a shedding frequency of **3.01324 Hz**. A second probe at x = 0.80 m gives 3.01327 Hz. Both probes sit at y = 0.20 m. These readings come from the numerical model. The study uses no client or laboratory data.
 
 ## Reproduce the calculation
 

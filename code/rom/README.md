@@ -2,7 +2,7 @@
 
 [Forecast](https://zaibunnisa3058-web.github.io/projects/rom/) · [Spectral modes](https://zaibunnisa3058-web.github.io/projects/spod/) · [Sensors](https://zaibunnisa3058-web.github.io/projects/sensors/)
 
-The question is whether a small set of coefficients can describe the velocity downstream of a cylinder at Re = 100. All three calculations use the same simulated flow. The examples were developed with AI assistance and contain no university data.
+How well can a small set of coefficients describe the velocity downstream of a cylinder at Re = 100? The forecast, spectral analysis and sensor study use the same simulated flow. The example uses no university research data.
 
 ## Check the saved model
 

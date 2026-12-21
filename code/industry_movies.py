@@ -62,4 +62,8 @@ if __name__=='__main__':
     from itertools import chain
     for job,detail in [('rack',rackdata),('ring',ringdata)]:
         if len(sys.argv)>1 and job not in sys.argv[1:]:continue
-        F.video(job,15,chain(assembly(job),detail()),83,crf=22)
+        frames=chain(assembly(job),detail())
+        if job=='rack':
+            from rack.window_plot import movie
+            frames=chain(frames,movie())
+        F.video(job,15,frames,83,crf=22)

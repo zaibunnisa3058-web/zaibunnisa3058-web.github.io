@@ -4,7 +4,7 @@
 
 My [research](https://zaibunnisa3058-web.github.io/#projects) covers water treatment, heat transfer and the interaction of fluids with flexible structures. The site also lists my university appointments, teaching and publications.
 
-Open a [video study](https://zaibunnisa3058-web.github.io/examples/) and choose any of the three marked frames to see what changed. The notes give the values at that point. The [video gallery](https://zaibunnisa3058-web.github.io/#films) groups the calculations by topic.
+Browse the [engineering projects](https://zaibunnisa3058-web.github.io/#industry) by subject. Each report includes the calculation, a short demonstration and three frames to inspect alongside the results. The [sensitivity calculations](code/checks/README.md) and [research examples](code/research/README.md) include their input sources and limits.
 
 ## Industrial design
 
@@ -22,7 +22,7 @@ All 16 revised fits met the compression limits. A change in thermal contact push
 ## Flow and structural mechanics
 
 **[Wake growth in a tow test](https://zaibunnisa3058-web.github.io/projects/start/)**  
-Two meshes agreed closely on wake length. Both predicted continued growth after the tank measurements levelled off. [OpenFOAM package](code/start/study.zip) · [Results](code/start/lengths.csv) · [Video](media/start.mp4)
+Two meshes agreed closely on wake length. Both predicted continued growth after the tank measurements levelled off. [OpenFOAM package](code/start/study.zip) · [Results](code/start/lengths.csv)
 
 **[Vortex shedding behind a cylinder](https://zaibunnisa3058-web.github.io/projects/wake/)**  
 Two probes 30 cm apart give the same shedding frequency to three decimal places. Their peaks arrive at different times. [Frequency and grid checks](code/wake/summary.csv)

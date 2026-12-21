@@ -37,6 +37,6 @@ The Welch estimates use a periodic Hann window of 120 samples, a stride of 60, s
 * wake_modes.zip contains four Tecplot zones. X and Y are metres. V fields are fluctuations in m/s. Measured marks selected locations. SPOD fields are the real and imaginary transverse parts of unit norm complex modes. The same modes apply to every zone.
 * model.npz holds the basis W, reduced map G, last training fluctuation, training mean, POD basis r and selected indices piv. plots.npz is an intermediate file for graphics. Modal signs may reverse without changing the physics.
 
-Rank 8 gives a 4.72% forecast error. The 3.36% projection error uses complete test fields and the 5.08% sensing error uses exact simulated readings. All results are specific to this periodic operating condition. Reader scripts and graph data accompany the [video gallery](https://zaibunnisa3058-web.github.io/#films).
+Rank 8 gives a 4.72% forecast error. The 3.36% projection error uses complete test fields and the 5.08% sensing error uses exact simulated readings. All results are specific to this periodic operating condition. Reader scripts and graph data accompany the [forecast study](https://zaibunnisa3058-web.github.io/projects/rom/).
 
 Methods follow [Tu and colleagues](https://doi.org/10.3934/jcd.2014.1.391), [Towne, Schmidt and Colonius](https://doi.org/10.1017/jfm.2018.283) and [Manohar and colleagues](https://arxiv.org/abs/1701.07569).

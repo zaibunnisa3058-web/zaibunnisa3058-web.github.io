@@ -117,7 +117,7 @@ def profiles():
         v=arr[arr[:,0]==2.7]
         assert v[0,1]<stations.min() and v[-1,1]>stations.max()
         table.append(np.interp(stations,v[:,1],v[:,2]))
-    write('early.csv',['x_over_D','astra','control','astra_half','control_half'],np.column_stack([stations,*table]))
+    write('early.csv',['x_over_D','mesh_a','mesh_b','mesh_a_half','mesh_b_half'],np.column_stack([stations,*table]))
     print('RMS velocity difference over 89 stations at t*=2.7',np.sqrt(np.mean((table[0]-table[1])**2)))
     print('Max velocity change on halving dt, each grid',*[np.max(abs(a-b)) for a,b in zip(table[:2],table[2:])])
 

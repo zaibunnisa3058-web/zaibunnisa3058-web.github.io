@@ -33,7 +33,7 @@
       node('circle',{cx:x(t),cy:y(measured),r:i===chosen?5:4,fill:'#f2aa41',stroke:'#884811','stroke-width':1});
     }
     label(left,15,'●  Tank','start','#94500c');
-    label(left+78,15,'━  Astra','start',teal);
+    label(left+78,15,'━  Mesh A','start',teal);
     get('travel').textContent=time+' D';
     range.setAttribute('aria-valuetext',time+' diameters of travel');
     get('labL').textContent=reading.toFixed(2)+' D';
@@ -41,7 +41,7 @@
     get('otherL').textContent=other.toFixed(3)+' D';
     get('prevtime').disabled=chosen===0;
     get('nexttime').disabled=chosen===data.length-1;
-    get('gapnote').textContent='The Astra mesh predicts a wake '+Math.abs(pred-reading).toFixed(3)+' D '+(pred>reading?'longer':'shorter')+' than measured.';
+    get('gapnote').textContent='Mesh A predicts a wake '+Math.abs(pred-reading).toFixed(3)+' D '+(pred>reading?'longer':'shorter')+' than measured.';
   }
   range.addEventListener('input',plot);
   get('prevtime').addEventListener('click',()=>{range.stepDown();plot()});

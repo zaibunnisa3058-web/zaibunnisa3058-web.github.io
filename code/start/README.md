@@ -1,10 +1,10 @@
 # How fast does a cylinder wake grow?
 
-[Read the report](https://zaibunnisa3058-web.github.io/projects/start/) · [Watch the comparison](https://zaibunnisa3058-web.github.io/media/start.mp4) · [Download the cases and results](https://zaibunnisa3058-web.github.io/code/start/study.zip)
+[Read the report](https://zaibunnisa3058-web.github.io/projects/start/) · [Download the cases and results](https://zaibunnisa3058-web.github.io/code/start/study.zip)
 
 A circular cylinder starts moving through still fluid. By the time it travels six diameters, the measured reverse flow region extends 1.79 diameters behind the body. The two OpenFOAM calculations predict 1.816 and 1.819. At twelve diameters the same predictions have grown to 2.110 and 2.116, while the measured length has levelled off at 1.96.
 
-This independent numerical exercise uses published measurements. It is separate from the [Re = 100 vortex shedding project](https://zaibunnisa3058-web.github.io/projects/wake/). The mesh design was requested from GPT 6.3 Astra without the data or the example scores. The implementation, checks and technical material were prepared with AI assistance. The experiment belongs to Coutanceau and Bouard. No new laboratory tests, commercial designs or comparisons with other AI models are claimed.
+This independent numerical exercise uses published measurements. It is separate from the [Re = 100 vortex shedding project](https://zaibunnisa3058-web.github.io/projects/wake/). OpenFOAM computed the fields. Coutanceau and Bouard measured the wake lengths. The initial grading proposal, implementation and technical checks used AI assistance. Both meshes use the same block counts and geometry. Their difference tests sensitivity to cell distribution.
 
 ## Why the two Reynolds numbers matter
 
@@ -31,7 +31,7 @@ python3 visuals.py
 The first verification works on the included data without OpenFOAM. The other commands regenerate the cases, results, upper half field archive, figures and video. Solver and library versions can affect the final digits. The case templates in the website ZIP contain untouched input files. The runner generates identical inputs in runs/ and will refuse to overwrite an existing run. For a single case use the following commands in a fresh directory containing cases.py.
 
 ```sh
-python3 cases.py example --re 41 --dt 0.005 --mesh astra
+python3 cases.py example --re 41 --dt 0.005 --mesh graded
 ```
 
 To stop after writing the dictionaries, add the option `--write-only`. The solver sequence inside the resulting directory is as follows.
@@ -51,9 +51,9 @@ The velocity initialization approximates the instantaneous potential flow at sta
 
 ## Reading the runs
 
-* a40 and a41 use Astra's block grading. b40 and b41 keep all block counts and change the ratios to four. All four have 9,216 cells and step 0.005. The number denotes Re.
+* a40 and a41 use the stronger grading of mesh A. b40 and b41 keep all block counts and change the ratios to four. All four have 9,216 cells and step 0.005. The number denotes Re.
 * The suffix half halves the time step to 0.0025 on the original mesh. The suffix ref increases every block count in the plane by a factor of 1.5 for 20,736 cells, also with step 0.0025. Compare each ref result to half at the same Reynolds number.
-* mesh_brief.txt records the design constraints and returned parameters. The control was chosen to test mesh spacing. This is a single mesh design, with no claim about general model performance.
+* mesh_brief.txt records the design constraints and returned parameters. The second mesh tests cell spacing while retaining the original block counts.
 * A separate 20,736 cell run at Re = 41 with step 0.005 became unstable. Its peak Courant number was 2.9214 and the maximum x velocity at the last output exceeded 3.88 U. The smaller time step eliminated those large excursions. The rejected result is excluded from all scores and the video. To examine the diagnostic separately, run `python3 cases.py diagnostic --re 41 --scale 1.5 --dt .005 --interval .5`.
 
 ## Files and calculations

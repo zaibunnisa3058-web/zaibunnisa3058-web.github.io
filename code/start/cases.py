@@ -55,7 +55,7 @@ def generate(d,design,dt,re,end,factor,interval):
     for k in ('system','constant','0'):(d/k).mkdir(exist_ok=True,parents=True)
     def put(key,body,kind='dictionary'):
         (d/key).write_text(header(key.split('/')[-1],kind)+body.strip()+'\n')
-    grading=(9,8,10,10) if design=='astra' else (4,4,4,4)
+    grading=(9,8,10,10) if design=='graded' else (4,4,4,4)
     put('system/blockMeshDict',mesh(grading,factor))
     put('constant/transportProperties',f'nu [0 2 -1 0 0 0 0] {1/re:.16g};')
     assert abs(interval/dt-round(interval/dt))<1.e-7
@@ -133,7 +133,7 @@ def run(d):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('folder',type=Path)
-    p.add_argument('--mesh',choices=['astra','control'],default='astra')
+    p.add_argument('--mesh',choices=['graded','control'],default='graded')
     p.add_argument('--re',type=float,default=40.)
     p.add_argument('--dt',type=float,default=.005)
     p.add_argument('--end',type=float,default=12.)

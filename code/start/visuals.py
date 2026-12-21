@@ -48,7 +48,7 @@ def edges():
 
 def draw_mesh():
     fig,axes=plt.subplots(1,2,figsize=(11,3.43),dpi=170)
-    for ax,k,subtitle in zip(axes,['a41','b41'],['Astra grading','Control grading']):
+    for ax,k,subtitle in zip(axes,['a41','b41'],['Mesh A  /  stronger grading','Mesh B  /  4 to 1 grading']):
         nodes,quads,centres,x,idx=geometry(ROOT/k)
         verts=nodes[quads[:,[0,1,2,3,0]]]
         for sign in [-1,1]:
@@ -98,7 +98,7 @@ def render(short=False):
         fig=plt.figure(figsize=(12.8,7.2),dpi=100)
         def txt(x,y,s,sz=14,col=ink,weight='normal',**kw):fig.text(x,y,s,fontsize=sz,color=col,weight=weight,va='center',**kw)
         txt(.037,.936,'How the cylinder wake grows',24,ink,'bold')
-        txt(.039,.869,'OpenFOAM    /    Re = 41    /    7% blockage    /    Astra mesh',13,muted)
+        txt(.039,.869,'OpenFOAM    /    Re = 41    /    7% blockage    /    Mesh A',13,muted)
         txt(.959,.922,f't* = {t:.1f}',22,sea,'bold',ha='right')
         ax=fig.add_axes([.038,.325,.594,.491])
         streammap(ax,uv,traces)
@@ -124,14 +124,14 @@ def render(short=False):
         mask=LAB[:,0]<=t
         plot.scatter(*LAB[mask].T,s=53,fc='#e99517',ec='#7d480f',zorder=6,lw=.75)
         txt(.818,.251,'Travel in diameters,  t*',12,muted,ha='center')
-        for j,(s,c) in enumerate([('Astra mesh',sea),('Control mesh',blue),('Experiment',gold)]):
+        for j,(s,c) in enumerate([('Mesh A',sea),('Mesh B',blue),('Experiment',gold)]):
             x=.04+.217*j
             txt(x,.161,s,12,c,'bold')
             if j<2: val=f'{[L,other[i,1]][j]:.3f} D'
             else: val=f'{LAB[LAB[:,0]==t,1].item():.2f} D' if t in LAB[:,0] else 'No reading'
             txt(x,.104,val,18 if j<2 or t in LAB[:,0] else 13,ink,'bold' if j<2 or t in LAB[:,0] else 'normal')
         txt(.693,.157,'Gold dots    Published lengths',12,gold,'bold')
-        txt(.693,.106,'Teal line     Astra calculation',12,sea,'bold')
+        txt(.693,.106,'Teal line     Mesh A',12,sea,'bold')
         txt(.04,.031,'Coutanceau & Bouard (1977), Table 2     /     Instantaneous streamlines     /     Pauses at the nine readings',10.8,muted)
         fig.canvas.draw()
         rgb=np.asarray(fig.canvas.buffer_rgba())[:,:,:3].copy()

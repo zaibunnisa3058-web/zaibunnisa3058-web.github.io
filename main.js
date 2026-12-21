@@ -81,10 +81,12 @@ if($('.flow-view')){
     const v=active==='vorticity';
     screen.src=box.dataset.field+active+(running?'-cycle':'')+'.webp';
     screen.alt=(v?'Vorticity':'Speed')+' around a cylinder '+(running?'during one shedding cycle in slow motion':'with streamlines at 12 seconds');
-    play.setAttribute('aria-pressed',String(running));
-    play.setAttribute('aria-label',running?'Stop and show the final snapshot':'Play one repeating cycle');
-    play.querySelector('use').setAttribute('href',running?'#pause':'#play');
-    play.querySelector('span').textContent=running?'Stop cycle':'Play cycle';
+    if (play) {
+      play.setAttribute('aria-pressed',String(running));
+      play.setAttribute('aria-label',running?'Stop and show the final snapshot':'Play one repeating cycle');
+      play.querySelector('use').setAttribute('href',running?'#pause':'#play');
+      play.querySelector('span').textContent=running?'Stop cycle':'Play cycle';
+    }
     scale.classList.toggle('speed',!v);
     scale.firstElementChild.textContent=v?'−32':'0';
     scale.lastElementChild.textContent=v?'+32 s⁻¹':'2.24 m/s';
@@ -92,7 +94,7 @@ if($('.flow-view')){
     for(const b of choices)b.setAttribute('aria-pressed',String(active===b.dataset.fieldmode));
   }
   choices.forEach(b=>b.onclick=()=>{active=b.dataset.fieldmode;display()});
-  play.onclick=()=>{running=!running;display()};
+  if (play) play.onclick=()=>{running=!running;display()};
 }
 // Retain links shared before each study had its own page.
 if($('#overview')){
@@ -151,45 +153,16 @@ for(const video of document.querySelectorAll('.film video')){
   video.addEventListener('play',()=>{launch.hidden=true;video.controls=true});
   video.addEventListener('ended',()=>{video.load();prepare()});
 }
-const player=$('#screen');
-if($('.film-tabs')){
-  const filters=[...document.querySelectorAll('[data-filter]')];
-  const items=[...document.querySelectorAll('[data-category]')];
-  const selectFilm=(item,play)=>{
-    const {film,caption}=item.dataset;
-    const title=item.querySelector('strong').textContent;
-    const path='media/'+film;
-    for(const li of items)li.setAttribute('aria-pressed',String(li===item));
-    if(player.getAttribute('src')!==path+'.mp4'){
-      player.pause();
-      player.poster=path+'.webp';
-      player.src=path+'.mp4';
-      player.setAttribute('aria-label',title);
-      player.nextElementSibling.setAttribute('aria-label','Play video. '+title);
-      if(!play){player.controls=false;player.nextElementSibling.hidden=false}
-      $('#film-note').textContent=caption;
-      $('#film-report').href='projects/'+film+'/';
-      $('#film-report span').textContent='Study and calculations · '+title;
-      $('#film-file').href=path+'.mp4';
-    }
-    if(play) {
-      if(player.getBoundingClientRect().top<76 || player.getBoundingClientRect().bottom>innerHeight){
-        player.scrollIntoView({block:'center'});
-      }
-      startMovie(player);
-    }
-  };
-  if(player)for(const item of items)item.addEventListener('click',()=>selectFilm(item,true));
-  for(const button of filters)button.addEventListener('click',()=>{
-    const group=button.dataset.filter;
-    for(const el of filters)el.setAttribute('aria-pressed',String(el===button));
-    for(const item of items)item.hidden=group!=='All'&&!item.dataset.category.split(' ').includes(group);
-    if(player){
-      const selected=$('.pick[aria-pressed="true"]');
-      if(selected.hidden)selectFilm(items.find(i=>!i.hidden),false);
-      $('.queue').scrollTop=0;
-    }
-  });
+for (const tabs of document.querySelectorAll('.project-tabs')) {
+  const filters = [...tabs.querySelectorAll('[data-filter]')];
+  const items = [...tabs.parentElement.querySelectorAll('.gallery [data-category]')];
+  function show(button) {
+    const group = button.dataset.filter;
+    for (const el of filters) el.setAttribute('aria-pressed', String(el === button));
+    for (const item of items) item.hidden = group !== 'All' && !item.dataset.category.split(' ').includes(group);
+  }
+  for (const button of filters) button.addEventListener('click', () => show(button));
+  show(filters.find(el => el.getAttribute('aria-pressed') === 'true') || filters[0]);
 }
 
 // Every slider step corresponds to a stored solver case.

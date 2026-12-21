@@ -256,3 +256,16 @@ body,.report{font-size:11pt}
 .example-notice strong{font-size:15px;line-height:1.5;color:var(--sea);flex-shrink:0}
 .example-notice + .study{padding-top:32px}
 @media(max-width:760px){.example-notice{display:block;padding-bottom:18px;margin-top:20px;font-size:15px}.example-notice strong{display:block;margin-bottom:5px}.example-notice + .study{padding-top:20px}}
+
+@media print{
+  .gallery{display:block}
+  .gallery article{display:block;break-inside:avoid;margin-bottom:12pt}
+  .gallery .card{display:grid;grid-template-columns:27% 1fr;gap:0 14pt;padding:10pt;overflow:visible;break-inside:avoid}
+  .gallery .thumb{grid-row:1/3;align-self:center;border:0}
+  .gallery .thumb img{object-fit:contain}
+  .gallery .card-body{padding:0}
+  .gallery .card-body .tag,.gallery .card-foot{font-size:9pt}
+  .gallery .card-body h3{font-size:14pt;margin:3pt 0}
+  .gallery .card-body p:not(.tag){font-size:10pt;line-height:1.4}
+  .gallery .card-foot{margin:5pt 0 0;padding:4pt 0 0}
+}

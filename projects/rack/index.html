@@ -34,6 +34,11 @@
   <link rel="stylesheet" href="../../reading.css">
   <script src="../../reading.js" defer></script>
 <style>
+.dc-review{display:flex;gap:14px 36px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:23px;font-size:15px;line-height:1.5;color:var(--body)}
+.dc-review p{margin:0;max-width:100%;text-wrap:pretty}
+.dc-review time{font-weight:700}
+.dc-review a{color:var(--sea);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media print{.dc-review{display:none}}
 .print-links{display:none}
 .report .inspection :is(th,td){white-space:normal;text-align:left;vertical-align:top}
 .report .inspection th:first-child{min-width:8em}
@@ -90,7 +95,11 @@
  <div class="top-actions"><a href="../../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
  <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="case-top"><div class="wrap">
 <a class="go back" href="../../examples/"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
-<p class="tag">DC01 · Design study · Liquid cooling and dimensional inspection</p><h1>Machining a server cold plate</h1><div class="case-intro"><p>A 1 Pa difference in driving pressure cut the weakest channel’s flow from 95.40 to 93.91 mL/min. Could a small change to the pump setting bring it back above 95 without asking the shop to cut tighter grooves?</p><div class="key"><strong>0.27 Pa</strong><span>Pressure difference that uses up the margin at exactly 600 mL/min</span></div></div></div></section>
+<p class="tag">DC01 · Design study · Liquid cooling and dimensional inspection</p><h1>Machining a server cold plate</h1><div class="case-intro"><p>A 1 Pa difference in driving pressure cut the weakest channel’s flow from 95.40 to 93.91 mL/min. The 612 mL/min trial cleared both limits in the calculation. The plate still needs a bench test.</p><div class="key"><strong>0.27 Pa</strong><span>Pressure difference that uses up the margin at exactly 600 mL/min</span></div></div>
+<div class="dc-review" role="group" aria-label="Study progress">
+<p><time datetime="2026-12-21">21 Dec 2026</time> · <a href="#window">Flow calculation verified</a></p>
+<p><time datetime="2026-12-28">28 Dec 2026</time> · Planned review of the parametric CAD model and drawing tolerances</p>
+</div></div></section>
 
 <div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">Assembly and results</a><a href="#finding">Machining or supply?</a><a href="#s0">Cooling and mounting requirements</a><a href="#s1">How the tolerance changes the flow</a><a href="#s2">A small pressure imbalance</a><a href="#calculation">Machining limits</a><a href="#window">Choosing a flow setting</a><a href="#s3">Hole position and inspection</a><a href="#s4">Before machining a prototype</a><a href="#files">Data and code</a><button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
 <article class="report"><div class="reviewfiles"><a href="../../code/rack/drawing.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#book"/></svg> A3 drawing set</a>

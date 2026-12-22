@@ -39,7 +39,11 @@ This expression returns m³/(s·Pa) with SI inputs. The 801 index single series 
 
 ## Editable assembly and inspection
 
-Use the [FreeCAD assembly](inspection/DC01_B.FCStd) for revision B of the 180 × 100 mm plate. The [inspection study](https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/) uses the same mounting pattern. At an 80 µm fixture offset the simulated part retains 30.15 µm of radial clearance at H6, yet the hole exceeds its position tolerance by 9.71 µm. The [inspection folder](inspection/README.md) explains how to edit dimensions, check the native solids against the STEP file and repeat the clearance calculation. Both studies share this package.
+Use the [FreeCAD assembly](inspection/DC01_B.FCStd) for revision B of the 180 × 100 mm plate. The [inspection study](https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/) uses the same mounting pattern. At an 80 µm fixture offset the simulated part retains 30.15 µm of radial clearance at H6, yet the hole exceeds its position tolerance by 9.71 µm. The [inspection folder](inspection/README.md) explains how to edit dimensions, check the native solids against the STEP file and repeat the clearance calculation. The flow, machining and mounting studies share this package.
+
+## Where to inspect the grooves before joining
+
+The [drawing review](https://zaibunnisa3058-web.github.io/examples/cold-plate-depth/) connects a gauge reading to the finished opening. A proposed 3 µm reading error bound and a 7 µm change on joining leave 10 µm either side of nominal. These assumptions need a shop trial. See the [report](process/DepthReview.pdf), [process sheets](process/ProcessSheets.pdf), [editable undrilled base and cover](process/BeforeDrilling.FCStd) and [reproduction instructions](process/README.md). The two existing assembly sheets still govern final dimensions. The new model permits separate groove widths and depths.
 
 ## Open the engineering files
 

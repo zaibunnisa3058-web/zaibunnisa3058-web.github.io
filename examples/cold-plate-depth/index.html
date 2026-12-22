@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Can a 3.011 mm groove pass inspection? | Zaib Numerics</title>
+  <meta name="description" content="A groove can meet both flow targets and still miss the finished dimension. Check the cold plate drawings, editable CAD and the calculation behind the proposed reading limits.">
+  <link rel="canonical" href="https://zaibunnisa3058-web.github.io/examples/cold-plate-depth/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../../assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../light.css">
+
+
+  <script src="../../model.js" defer></script>
+  <script src="../../main.js" defer></script>
+  
+  <meta property="og:title" content="Can a 3.011 mm groove pass inspection? | Zaib Numerics">
+  <meta property="og:description" content="A groove can meet both flow targets and still miss the finished dimension. Check the cold plate drawings, editable CAD and the calculation behind the proposed reading limits.">
+  <meta property="og:url" content="https://zaibunnisa3058-web.github.io/examples/cold-plate-depth/">
+<link rel="stylesheet" href="../../engineering.css">
+  <meta name="author" content="Zaib Un Nisa">
+  <meta property="og:site_name" content="Zaib Numerics">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://zaibunnisa3058-web.github.io/code/rack/process/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zaib Numerics. Nominal section and reading limits for the six cold plate passages.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../reading.css">
+  <script src="../../reading.js" defer></script>
+<style>
+.check-plot{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:#f6fafb;margin:22px 0}
+.check-plot label,.check-plot strong{font-weight:700;color:var(--ink)}
+.check-plot input{width:100%;accent-color:var(--sea);margin:12px 0;display:block;min-height:28px}
+.check-plot .pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check-plot output{display:block;color:var(--sea);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.check-plot output.loss{color:#a5361e}
+.check-plot p{font-size:15px;line-height:1.45;margin:8px 0 0}
+.report figure img{height:auto}
+.report .steps li{margin-bottom:10px}
+.report .steps{padding-left:1.2em}
+.report .refs a{overflow-wrap:anywhere}
+.report .results-table{margin-block:14px}
+.report .results-table :is(td,th){padding:10px 12px}
+.only-print{display:none}
+@media (max-width:530px){
+  .check-plot{padding:16px;font-size:15px}
+  .check-plot .pairs{gap:8px}
+  .check-plot output{font-size:19px}
+  .report .results-table :is(td,th){padding:8px}
+}
+#depth-tool .pairs output{font-size:18px;overflow-wrap:normal}
+.formula, .report .calculation{overflow-wrap:anywhere}
+.report figure img{max-width:100%}
+@media (max-width:440px){#depth-tool .pairs{grid-template-columns:1fr}}
+@media print{
+  @page{margin:15mm 15mm 16mm}
+  .check-plot,.case-end{display:none}
+  .only-print{display:block}
+  .report p,.report li,.report figcaption,.report .calculation,.report .measure{font-size:10.5pt;line-height:1.43}
+  .report .results-table :is(th,td){white-space:normal;padding:4pt 6pt;font-size:9.5pt}
+  .report .results-table,.report .scope,.report .calculation,.report li{break-inside:avoid}
+  .report .film video{display:none!important}.report .film img.only-print{display:block;width:100%;height:64mm;object-fit:contain}
+  .report .film .frame-transcript{font-size:9pt;line-height:1.3}
+  .report h2{font-size:16pt;line-height:1.14;margin:12pt 0 7pt}
+  .report .film{margin:8pt 0}
+  .report figure{margin:8pt 0}
+  .report figure img{max-height:63mm}
+  .report .steps li{margin-bottom:5pt}
+  .case-top h1{font-size:26pt}
+  .case-intro>p{font-size:12pt}
+  .case-top .key strong{font-size:17pt}
+  .case-top .key span{font-size:10pt}
+  .report #equations ~ p{margin-block:5pt}
+  .report #equations ~ .calculation{margin:6pt 0;padding:5pt 10pt}
+  .report #equations ~ .results-table{margin-block:6pt}
+  #drawing,#depth-flow,#equations,#sensitivity,#cad{break-before:page}
+}
+</style>
+</head>
+<body class="study-page">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2.5 6h19M2.5 12h19M2.5 18h19"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+  <symbol id="less" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4.5v15Q7 17 12 21q5-4 10-1.5v-15Q16 2 12 6v15"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
+<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview" aria-label="Zaib Numerics home"><img src="../../assets/mark.svg" width="45" height="34" alt=""><span>Zaib <b>Numerics</b></span></a><nav aria-label="Main navigation" id="nav"><a href="../../examples/">Projects</a><a href="../../#projects">Research</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a></nav>
+ <div class="top-actions"><a href="../../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
+ <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="case-top"><div class="wrap">
+<a class="go back" href="../../examples/"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
+<p class="tag">DC01 · Mechanical design · Process review</p><h1>Can a 3.011 mm groove pass inspection?</h1>
+<div class="case-intro"><p>A groove reading of 3.011 mm can meet both flow targets and still leave the finished passage too deep. In this example, measurement error and joining together use half the available depth tolerance.</p>
+<div class="key"><strong>2.990 to 3.010 mm</strong><span>Proposed reading range before joining the cover</span></div></div></div></section>
+<div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">Three reading limits</a><a href="#decision">The shop decision</a><a href="#drawing">Inspection stations</a><a href="#depth-flow">Flow and pressure</a><a href="#equations">Calculation</a><a href="#sensitivity">Pressure sensitivity</a><a href="#cad">CAD and trial plan</a><a href="#files">Downloads</a>
+<button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
+<article class="report"><div class="reviewfiles"><a href="../../code/rack/process/BeforeDrilling.FCStd" download>Editable CAD</a><a href="../../code/rack/process/ProcessSheets.pdf">Process drawings</a><a href="../../code/rack/process/DepthReview.pdf">Technical report</a><a href="../../code/rack/package.zip" download>Full project (ZIP)</a></div><figure class="film" id="video"><img class="only-print" src="../../code/rack/process/budget.png" width="2560" height="1440" alt="Nominal section and assumed error bounds"><video id="study-film" controls playsinline preload="none" width="1280" height="720" poster="../../code/rack/process/poster.webp" src="../../code/rack/process/depth.mp4" aria-label="How the allowed groove readings affect finished height, minimum passage flow and pressure loss"><a href="../../code/rack/process/depth.mp4">Open video</a></video>
+<div class="frame-notes"><div class="frame-nav" hidden><div class="frame-top"><b>Pause at a frame</b><button type="button" class="play-on" hidden><svg aria-hidden="true"><use href="#play"/></svg> Play from here</button></div>
+<div class="stops" role="group" aria-label="Pause the video at a selected frame"><button type="button" class="stop" aria-pressed="false" data-time="9.433333333" data-frame="141" data-fps="15" aria-controls="study-film frame-summary" aria-label="Pause at 0:09.43, ±10 µm"><span><i aria-hidden="true"></i>0:09.43</span><strong>±10 µm</strong></button><button type="button" class="stop" aria-pressed="false" data-time="12.566666667" data-frame="188" data-fps="15" aria-controls="study-film frame-summary" aria-label="Pause at 0:12.57, ±11 µm"><span><i aria-hidden="true"></i>0:12.57</span><strong>±11 µm</strong></button><button type="button" class="stop" aria-pressed="false" data-time="18.366666667" data-frame="275" data-fps="15" aria-controls="study-film frame-summary" aria-label="Pause at 0:18.37, ±20 µm"><span><i aria-hidden="true"></i>0:18.37</span><strong>±20 µm</strong></button></div></div><dl class="frame-transcript"><dt>±10 µm · 0:09.43</dt><dd>At ±10 µm the finished height stays between 2.980 and 3.020 mm. Only 0.202 Pa remains below the pressure limit. No depth allowance remains.</dd><dt>±11 µm · 0:12.57</dt><dd>The reading range grows by just 1 µm on either side. Flow and pressure are still within their limits, but the maximum height could reach 3.021 mm.</dd><dt>±20 µm · 0:18.37</dt><dd>Using the full drawing allowance before joining lets the weakest passage fall to 94.096 mL/min. A different combination can lose 60.248 Pa.</dd></dl></div>
+<figcaption><span id="frame-summary" aria-live="polite" aria-atomic="true">Watch the vertical line move past the shaded band. Each position represents a separate choice of tolerance. The horizontal axis shows micrometres either side of the nominal reading.</span><a href="../../code/rack/process/depth.mp4" download>MP4 <svg aria-hidden="true"><use href="#download"/></svg></a></figcaption></figure><section class="depth-reading"><h2 id="decision">Would a reading of 3.011 mm pass?</h2>
+<p>Hold the part for another check. A gauge reading of 3.011 mm could mean the groove is actually 3.014 mm deep. If fitting the cover opens the passage by another 0.007 mm, the finished height reaches 3.021 mm. That is 1 µm over the drawing limit, even though both hydraulic checks still pass.</p>
+<p>The 3 µm reading error and 7 µm joining change are proposed bounds for a trial. No shop measurements establish them yet. The result tells the shop what to measure before accepting a process.</p></section>
+
+<section class="review"><h2 id="drawing">Where to measure the base</h2>
+<p>The <a href="../../code/rack/drawing.pdf">assembly drawing</a> calls for six rectangular passages, each 4.00 ±0.03 mm wide and 3.00 ±0.02 mm high after joining. The <a href="../../code/rack/process/ProcessSheets.pdf">process sheets</a> show what is accessible while the base is still open. They leave the finished requirements unchanged.</p>
+<figure><a href="../../code/rack/process/ProcessSheets.pdf"><img loading="lazy" src="../../code/rack/process/stations.png" width="1600" height="880" alt="Top view of the open base with three measurement positions along each of the six grooves."></a><figcaption>The dots mark proposed readings at X = 12, 90 and 168 mm from the left end. Each Y coordinate starts at the lower long edge. These points are for inspection only. Drill the mounting holes after joining.</figcaption></figure>
+<h3>Allow for two changes to the reading</h3>
+<p>Measure from the adjacent lands down to the groove floor. Let R be the largest allowed departure of that reading from 3.000 mm. Let E bound the size of the measurement error and J bound how much joining can change the opening. Either change can increase or reduce the depth. Their effects can add.</p>
+<div class="calculation"><div>Largest departure after joining &nbsp; T = R + E + J</div><div>R ≤ 20 − 3 − 7 = <strong>10 µm</strong></div><div>Reading interval &nbsp; 3.000 ± 0.010 mm</div></div>
+<div class="data results-table" role="region" tabindex="0" aria-label="Proposed process limits"><table><thead><tr><th scope="col">Stage</th><th scope="col">Minimum (mm)</th><th scope="col">Maximum (mm)</th></tr></thead><tbody>
+<tr><th scope="row">Reading before joining</th><td>2.990</td><td>3.010</td></tr>
+<tr><th scope="row">True depth allowing for gauge error</th><td>2.987</td><td>3.013</td></tr>
+<tr><th scope="row">Opening after joining</th><td>2.980</td><td>3.020</td></tr>
+</tbody></table></div>
+<p>At the proposed boundary there is no spare depth allowance. If joining can change the gap by 12 µm, the same gauge leaves only 5 µm either side of nominal. The calculation assumes the bounds apply throughout each passage. Three spot readings cannot establish that on their own.</p></section>
+
+<section class="review"><h2 id="depth-flow">How the shop limit affects the water flow</h2>
+<p>Use the <a href="../../projects/rack/">same water circuit</a> for every case. The command stays at 612 mL/min with a delivery error of up to 3 mL/min. Water viscosity stays within 2% of 0.890 mPa·s. The spread in driving pressure between passages is at most 1 Pa. Every passage needs at least 95 mL/min and no straight passage may lose more than 60 Pa.</p>
+<figure><a href="../../code/rack/process/limits.png"><img loading="lazy" src="../../code/rack/process/limits.png" width="2560" height="1440" alt="The finished dimension can exceed its tolerance at a reading allowance of 11 micrometres, before either flow or pressure fails."></a><figcaption>Follow the vertical line just outside the shaded area. The drawing allowance has run out. The minimum flow is still above the red line and the maximum pressure loss is still below its red line. These two limits occur on different plates.</figcaption></figure>
+<div class="check-plot" id="depth-tool" data-series='[[0,2.99,3.01,96.53437331010943,59.35378397914162,1,1,1],[1,2.989,3.011,96.41126179711773,59.39797356096257,1,1,1],[2,2.988,3.012,96.28827705205882,59.44221691855788,1,1,1],[3,2.987,3.013,96.16541898113525,59.48651413781014,1,1,1],[4,2.986,3.014,96.0426874905349,59.53086530476933,1,1,1],[5,2.985,3.015,95.92008248643107,59.57527050565351,1,1,1],[6,2.984,3.016,95.79760387498338,59.61972982684892,1,1,1],[7,2.983,3.017,95.67525156233707,59.66424335491065,1,1,1],[8,2.982,3.018,95.55302545462446,59.708811176562754,1,1,1],[9,2.981,3.019,95.43092545796449,59.753433378698844,1,1,1],[10,2.98,3.02,95.3089514784633,59.79811004838242,1,1,1],[11,2.979,3.021,95.18710342221468,59.84284127284716,0,1,1],[12,2.978,3.022,95.06538119530009,59.8876271394975,0,1,1],[13,2.977,3.023,94.94378470378936,59.93246773590885,0,0,1],[14,2.976,3.024,94.82231385374064,59.977363149828115,0,0,1],[15,2.975,3.025,94.70096855120102,60.022313469173916,0,0,0],[16,2.974,3.026,94.57974870220662,60.067318782037304,0,0,0],[17,2.973,3.027,94.45865421278296,60.112379176681834,0,0,0],[18,2.972,3.028,94.33768498894554,60.15749474154404,0,0,0],[19,2.971,3.029,94.21684093669957,60.20266556523402,0,0,0],[20,2.97,3.03,94.09612196204107,60.24789173653558,0,0,0],[21,2.969,3.031,93.97552797095629,60.29317334440689,0,0,0],[22,2.968,3.032,93.85505886942303,60.33851047798053,0,0,0],[23,2.967,3.033,93.73471456340987,60.38390322656438,0,0,0],[24,2.966,3.034,93.61449495887742,60.42935167964154,0,0,0],[25,2.965,3.035,93.49439996177793,60.4748559268711,0,0,0]]' hidden>
+<label for="depth-reading">Reading allowance from 3.000 mm &nbsp; <strong id="r-label">±11 µm</strong></label>
+<input type="range" id="depth-reading" min="0" max="25" value="11" step="1">
+<div class="pairs"><div>Minimum flow<output for="depth-reading" id="q-value"></output></div><div>Maximum loss<output for="depth-reading" id="p-value"></output></div></div>
+<p id="range" aria-live="polite"></p><p id="depth-status"></p></div>
+<div class="data results-table" role="region" aria-label="Limits at 1 Pa spread" tabindex="0"><table><thead><tr><th scope="col">Reading ± (µm)</th><th scope="col">Height ± (µm)</th><th scope="col">Min flow (mL/min)</th><th scope="col">Max loss (Pa)</th><th scope="col">At risk</th></tr></thead><tbody><tr><th scope="row">10</th><td>20</td><td>95.309</td><td>59.798</td><td>None</td></tr><tr><th scope="row">11</th><td>21</td><td>95.187</td><td>59.843</td><td>Height</td></tr><tr><th scope="row">13</th><td>23</td><td>94.944</td><td>59.932</td><td>Height, flow</td></tr><tr><th scope="row">15</th><td>25</td><td>94.701</td><td>60.022</td><td>All three</td></tr><tr><th scope="row">20</th><td>30</td><td>94.096</td><td>60.248</td><td>All three</td></tr></tbody></table></div>
+<p>Using the full ±20 µm drawing tolerance on the gauge would allow a finished departure of ±30 µm. A narrow, shallow passage could receive just 94.096 mL/min. With all six passages small, the highest loss could be 60.248 Pa. Both results miss the targets.</p>
+<p class="measure">The table varies the allowed distance from nominal on either side. It bounds a group of possible plates. It does not predict the flow through a particular part from one reading.</p></section>
+
+<section class="review"><h2 id="equations">How the two limits were calculated</h2>
+<p>The model uses steady, fully developed laminar flow of a Newtonian liquid. Each passage is straight and uniform, with no slip at all four walls. All six share the same viscosity and length. The width and height can differ from one passage to another. For width w, height h, length L and dynamic viscosity μ, the conductance is</p>
+<div class="calculation formula"><div>C = w h³ F / (12 μ L)</div><div>F = 1 − [192 h / (π⁵ w)] Σ tanh(nπw / 2h) / n⁵</div><div>n = 1, 3, 5, …, 801 &nbsp; and &nbsp; h ≤ w</div></div>
+<p>Lengths in metres and μ in Pa·s give C in m³/(s·Pa). Multiplying by 60 million converts it to mL/(min·Pa). If p is the largest passage loss and dᵢ is the deficit at passage i, conservation of flow gives</p>
+<div class="calculation"><div>qᵢ = Cᵢ (p − dᵢ)</div><div>p = (Q + Σ Cᵢ dᵢ) / Σ Cᵢ</div></div>
+<h3>Lowest flow in one passage</h3>
+<p>At T = 20 µm, take one 3.97 × 2.98 mm passage and five 4.03 × 3.02 mm passages. Use 179.90 mm length and 0.8722 mPa·s viscosity. Lower resistance makes the imposed pressure mismatch more important. The small passage receives 1 Pa less than the other five. Its conductance a is 1.811289 and each larger passage has b = 1.916064 mL/(min·Pa).</p>
+<div class="calculation"><div>q = a (Q − 5 b D) / (a + 5 b)</div><div>Q = 612 − 3 = 609 mL/min &nbsp; · &nbsp; D = 1 Pa</div><div>q ≈ 1.811289 × (609 − 5 × 1.916064 × 1)</div><div>÷ (1.811289 + 5 × 1.916064) = <strong>95.309 mL/min</strong></div></div>
+<h3>Highest loss across one passage</h3>
+<p>Use six small passages, 180.10 mm length and 0.9078 mPa·s viscosity. One passage gets the highest pressure and the other five get 1 Pa less. The conductance c of each passage is 1.738326 mL/(min·Pa).</p>
+<div class="calculation"><div>p = Q / (6 c) + 5 D / 6</div><div>p ≈ 615 / (6 × 1.738326) + 5 × 1 / 6 = <strong>59.798 Pa</strong></div></div>
+<p class="measure">The code uses full precision. The substitutions show rounded conductances. External headers, entrance effects, roughness, local blockage and joining distortion along a passage require further analysis.</p></section>
+
+<section class="review"><h2 id="sensitivity">Which tolerance matters most?</h2>
+<p>At 1 Pa of pressure spread, the flow limit is reached at a finished height allowance of 22.54 µm. The pressure limit is reached at 24.50 µm. The drawing allows only 20 µm, so it controls first. Changing the pressure spread reverses that decision.</p>
+<div class="data results-table" role="region" aria-label="Effect of supply pressure differences" tabindex="0"><table><thead><tr><th scope="col">Spread (Pa)</th><th scope="col">Height ± at flow limit (µm)</th><th scope="col">Height ± at loss limit (µm)</th><th scope="col">Reading ± allowed (µm)</th></tr></thead><tbody><tr><th scope="row">0.0</th><td>35.05</td><td>42.84</td><td>10.00</td></tr><tr><th scope="row">0.5</th><td>28.79</td><td>33.72</td><td>10.00</td></tr><tr><th scope="row">1.0</th><td>22.54</td><td>24.50</td><td>10.00</td></tr><tr><th scope="row">1.2</th><td>20.04</td><td>20.79</td><td>10.00</td></tr><tr><th scope="row">1.5</th><td>16.28</td><td>15.18</td><td>5.18</td></tr><tr><th scope="row">2.0</th><td>10.03</td><td>5.75</td><td>None</td></tr></tbody></table></div>
+<p>At 1.5 Pa the pressure limit controls. The reading allowance falls to about 5.18 µm each side. A gauge reporting whole micrometres would require a limit no wider than ±5 µm under the assumed bounds. At 2 Pa, even a nominal reading cannot guarantee the targets. Measure the pressure spread before asking a shop to tighten its machining process.</p>
+<h3>An independent check on the calculation</h3>
+<p>A second expression for the duct conductance expands the solution in sines across both dimensions. The sum below uses odd m and n from 1 to 511. The two expressions solve the same physical model.</p>
+<div class="calculation formula"><div>C = [64 w h / (μ L π⁶)] × Σ Σ</div><div>1 / {m² n² [(m / w)² + (n / h)²]}</div></div>
+<p>For each of seven depth allowances, the check tested 4⁶ combinations of passage size, 63 pressure patterns and both ends of the length, viscosity and delivery intervals. At least one passage must have zero pressure deficit. That gives 2,064,384 cases per allowance. The lowest flow and highest loss were found directly in these cases.</p>
+<p>The largest differences from the first calculation were below 0.000000012 mL/min and 0.00000038 Pa. The maximum imbalance between delivered flow and the sum of all six flows was below 4 × 10⁻¹³ mL/min. These are numerical checks. They say nothing about gauge accuracy or how a real joint will behave.</p>
+<p class="measure">The <a href="../../code/rack/process/crosscheck.csv">comparison data</a> show all seven checks. The <a href="../../code/rack/series.csv">series convergence table</a> covers the original drawing limits. These are steady analytical series, with no spatial mesh or time step. The reading limits use the smaller of the dimensional and hydraulic bounds, less E and J.</p></section>
+
+<section class="review"><h2 id="cad">From the open base to the drilled assembly</h2>
+<p>Open the <a href="../../code/rack/process/BeforeDrilling.FCStd">undrilled FreeCAD model</a>. Under <strong>Dimensions</strong>, change Depth1 to 2.987 mm and Depth2 to 3.013 mm. The two floors move independently. Set Lift to 12 mm to see them. Return Lift to zero and restore nominal dimensions before comparing with the reference file.</p>
+<p>The nominal model contains a 180 × 100 × 9 mm base and a 3 mm cover. The two solids match the reopened <a href="../../code/rack/process/BeforeDrilling.step">STEP file</a>. Subtracting the eight nominal 5 mm holes reproduces the published <a href="../../code/rack/assembly.step">drilled geometry</a> within 0.00001 mm³ of volume difference per solid. The model assumes no bond thickness. Manufacturing stock and joining details remain open.</p>
+<p>With the base at 8.96 mm and the true groove depth at 3.013 mm, the remaining floor before joining is <strong>5.947 mm</strong>. The closest two grooves leave 28.95 − 15.05 − 4.03 = <strong>9.87 mm</strong> between them. The 7 µm joining allowance describes a change in the opening. It need not mean material was removed from the floor.</p>
+<h3>Checks for the first trial</h3>
+<ol class="steps"><li>Use one aluminium base and one cover. The proposed machining trial uses 6061 in the T6 temper. Confirm the actual stock, coolant compatibility, joining temperature and final temper with the supplier.</li>
+<li>Establish gauge error with a reference artefact and repeated setups at 20 °C. Mill the open grooves, inspect the 18 marked stations and scan between them. Check wall shape and burrs.</li>
+<li>Join a trial piece and compare the same sections by qualified inspection or sectioning. Check whether the change stays within 7 µm. Recheck the contact face A, long edge B and end C. Check A for 0.05 mm flatness and the upper face for 0.05 mm parallelism to A.</li>
+<li>Drill through both parts together. Follow the <a href="../cold-plate-inspection/">mounting inspection</a> for position and clearance. Measure each passage flow, the pressure at both ends and water temperature. If measurement error could reverse a decision, hold the result for review.</li></ol>
+<div class="scope"><strong>What is ready</strong><p>The geometry and calculations are checked for this independent example. The proposed reading range still needs physical evidence. Joining, leakage, pressure rating and production approval are outside this review.</p></div>
+<h3>Sources and reproduction</h3>
+<p class="refs">The inputs come from the <a href="../../code/rack/drawing.pdf">DC01 B drawings</a>, <a href="../../code/rack/parts.csv">parts list</a> and <a href="../../projects/rack/">flow analysis</a>. See <a href="https://arxiv.org/pdf/physics/0412015#page=2">Mortensen, Okkels and Bruus, equations 10 and 11</a> for rectangular duct flow and <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing">ASME Y14.5</a> for drawing conventions. The trial bounds and acceptance rule are assumptions for this study. The <a href="../../code/rack/process/README.md">run instructions</a> explain how to repeat the checks.</p>
+<p class="only-print"><a href="https://zaibunnisa3058-web.github.io/examples/cold-plate-depth/">Interactive study</a> · <a href="../../code/rack/package.zip">CAD, source, raw data and video</a></p></section>
+<h2 id="files">Drawings, data and code</h2><div class="project-files"><a href="../../code/rack/process/DepthReview.pdf" download>Depth report ↓</a><a href="../../code/rack/package.zip" download>Complete project ↓</a><a href="../../code/rack/process/ProcessSheets.pdf" download>Process sheets ↓</a><a href="../../code/rack/drawing.pdf" download>Assembly drawings ↓</a><a href="../../code/rack/process/BeforeDrilling.FCStd" download>Editable FreeCAD ↓</a><a href="../../code/rack/process/BeforeDrilling.step" download>Undrilled STEP ↓</a><a href="../../code/rack/process/Undrilled.dxf" download>Undrilled DXF ↓</a><a href="../../code/rack/assembly.step" download>Drilled STEP ↓</a><a href="../../code/rack/parts.csv" download>Parts list ↓</a><a href="../../code/rack/process/station_plan.csv" download>Inspection stations ↓</a><a href="../../code/rack/process/readings.csv" download>Flow results ↓</a><a href="../../code/rack/process/allowance.csv" download>Reading limits ↓</a><a href="../../code/rack/process/thresholds.csv" download>Pressure sensitivity ↓</a><a href="../../code/rack/process/crosscheck.csv" download>Numerical checks ↓</a><a href="../../code/rack/process/solids.csv" download>Geometry checks ↓</a><a href="../../code/rack/process/depth_check.py" download>Calculation ↓</a><a href="../../code/rack/process/blanks.py" download>FreeCAD source ↓</a><a href="../../code/rack/process/sheets.py" download>Drawing source ↓</a><a href="../../code/rack/process/plot.py" download>Figure and video code ↓</a><a href="../../code/rack/process/limits.png" download>Flow chart ↓</a><a href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code/rack/process">Reproduce on GitHub ↗</a></div>
+<div class="case-end"><a class="go" href="../#mechanical">Mechanical design</a><a class="go" href="../cold-plate-inspection/">Mounting inspection</a></div></article></div></main>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),box=el('depth-tool'),input=el('depth-reading');
+const rows=JSON.parse(box.dataset.series);
+function display(){
+ const [r,lo,hi,q,p,dimok,qok,pok]=rows[Number(input.value)];
+ el('r-label').textContent='±'+r+' µm';
+ input.setAttribute('aria-valuetext','plus or minus '+r+' micrometres');
+ el('range').textContent='Finished height from '+lo.toFixed(3)+' to '+hi.toFixed(3)+' mm.';
+ for (const [key,v,unit,ok] of [['q-value',q,' mL/min',qok],['p-value',p,' Pa',pok]]){
+ const out=el(key);out.textContent=v.toFixed(3)+unit;out.classList.toggle('loss',!ok);
+ }
+ el('depth-status').textContent=dimok?'All three limits hold under the stated assumptions.':qok?'The depth limit can be missed even though both hydraulic checks pass.':pok?'The height and minimum flow limits can be missed. Pressure loss stays within its limit.':'All three limits can be missed. The flow and pressure extremes occur on different plates.';
+}
+input.addEventListener('input',display);display();box.hidden=false;
+})();
+</script>
+<footer>
+  <div class="wrap"><div><img src="../../assets/mark.svg" width="35" height="27" alt="">© 2026 Zaib Un Nisa</div><a href="../../#overview">Back to top</a></div>
+</footer>
+</body></html>

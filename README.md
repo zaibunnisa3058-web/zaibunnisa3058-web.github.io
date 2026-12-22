@@ -10,6 +10,9 @@ Browse the [engineering projects](https://zaibunnisa3058-web.github.io/#industry
 
 These calculations use proposed dimensions and tolerances. They describe design choices before a prototype is built.
 
+**[Cold plate drawing review](https://zaibunnisa3058-web.github.io/examples/cold-plate-depth/)**  
+A reading of 3.011 mm can pass both hydraulic checks yet leave the finished water passage too deep. The [process sheets](code/rack/process/ProcessSheets.pdf) locate the proposed inspection points. The [worked example](code/rack/process/README.md) checks the trial allowances against the assembly drawing.
+
 **[Cold plate inspection](https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/)**  
 In the simulated pattern, H6 can clear its stud and exceed the position tolerance by 9.71 µm. [Editable assembly](code/rack/inspection/DC01_B.FCStd) · [Inspection check](code/rack/inspection/README.md) · [Mechanical design sequence](https://zaibunnisa3058-web.github.io/examples/#mechanical)
 

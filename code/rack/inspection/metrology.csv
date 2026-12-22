@@ -1,0 +1,12 @@
+radial_bound_um,pass,reject,recheck,H1,H2,H3,H4,H5,H6,H7,H8
+0,7,1,0,Pass,Pass,Pass,Pass,Pass,Reject,Pass,Pass
+1,7,1,0,Pass,Pass,Pass,Pass,Pass,Reject,Pass,Pass
+2,7,1,0,Pass,Pass,Pass,Pass,Pass,Reject,Pass,Pass
+3,7,1,0,Pass,Pass,Pass,Pass,Pass,Reject,Pass,Pass
+4,7,1,0,Pass,Pass,Pass,Pass,Pass,Reject,Pass,Pass
+5,6,0,2,Pass,Pass,Pass,Pass,Pass,Recheck,Pass,Recheck
+6,6,0,2,Pass,Pass,Pass,Pass,Pass,Recheck,Pass,Recheck
+7,6,0,2,Pass,Pass,Pass,Pass,Pass,Recheck,Pass,Recheck
+8,6,0,2,Pass,Pass,Pass,Pass,Pass,Recheck,Pass,Recheck
+9,6,0,2,Pass,Pass,Pass,Pass,Pass,Recheck,Pass,Recheck
+10,6,0,2,Pass,Pass,Pass,Pass,Pass,Recheck,Pass,Recheck

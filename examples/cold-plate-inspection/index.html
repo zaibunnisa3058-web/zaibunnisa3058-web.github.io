@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Does the plate fit and pass inspection? | Zaib Numerics</title>
+  <meta name="description" content="All eight studs fit the simulated cold plate at an 80 µm fixture offset. One hole still misses its position tolerance by 9.71 µm.">
+  <link rel="canonical" href="https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../../assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../light.css">
+
+
+  <script src="../../model.js" defer></script>
+  <script src="../../main.js" defer></script>
+  
+  <meta property="og:title" content="Does the plate fit and pass inspection? | Zaib Numerics">
+  <meta property="og:description" content="All eight studs fit the simulated cold plate at an 80 µm fixture offset. One hole still misses its position tolerance by 9.71 µm.">
+  <meta property="og:url" content="https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/">
+<link rel="stylesheet" href="../../engineering.css">
+  <meta name="author" content="Zaib Un Nisa">
+  <meta property="og:site_name" content="Zaib Numerics">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://zaibunnisa3058-web.github.io/code/rack/inspection/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zaib Numerics. Hole H6 on the DC01 mounting drawing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../reading.css">
+  <script src="../../reading.js" defer></script>
+<style>
+.check-plot{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:#f6fafb;margin:22px 0}
+.check-plot label,.check-plot strong{font-weight:700;color:var(--ink)}
+.check-plot input{width:100%;accent-color:var(--sea);margin:12px 0;display:block;min-height:28px}
+.check-plot .pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check-plot output{display:block;color:var(--sea);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.check-plot output.loss{color:#a5361e}
+.check-plot p{font-size:15px;line-height:1.45;margin:8px 0 0}
+.report figure img{height:auto}
+.report .steps li{margin-bottom:10px}
+.report .steps{padding-left:1.2em}
+.report .refs a{overflow-wrap:anywhere}
+.report .results-table{margin-block:14px}
+.report .results-table :is(td,th){padding:10px 12px}
+.only-print{display:none}
+@media (max-width:530px){
+  .check-plot{padding:16px;font-size:15px}
+  .check-plot .pairs{gap:8px}
+  .check-plot output{font-size:19px}
+  .report .results-table :is(td,th){padding:8px}
+}
+@media print{
+  @page{margin:15mm 15mm 16mm}
+  .check-plot,.case-end{display:none}
+  .only-print{display:block}
+  .report p,.report li,.report figcaption,.report .calculation,.report .measure{font-size:10.5pt;line-height:1.43}
+  .report .results-table :is(th,td){white-space:normal;padding:4pt 6pt;font-size:9.5pt}
+  .report .results-table,.report .scope,.report .calculation,.report li{break-inside:avoid}
+  .report .film video{max-height:65mm}
+  .report .film .frame-transcript{font-size:9pt;line-height:1.3}
+  .report h2{font-size:16pt;line-height:1.14;margin:12pt 0 7pt}
+  .report .film{margin:8pt 0}
+  .report figure{margin:8pt 0}
+  .report figure img{max-height:63mm}
+  .report .steps li{margin-bottom:5pt}
+  .case-top h1{font-size:26pt}
+  .case-intro>p{font-size:12pt}
+  .case-top .key strong{font-size:17pt}
+  .case-top .key span{font-size:10pt}
+  .report #alignment ~ p{margin-block:5pt}
+  .report #alignment ~ .calculation{margin:6pt 0;padding:5pt 10pt}
+  .report #alignment ~ .results-table{margin-block:6pt}
+  #drawing,#alignment,#uncertainty,#cad{break-before:page}
+}
+</style>
+</head>
+<body class="study-page">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2.5 6h19M2.5 12h19M2.5 18h19"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+  <symbol id="less" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4.5v15Q7 17 12 21q5-4 10-1.5v-15Q16 2 12 6v15"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
+<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview" aria-label="Zaib Numerics home"><img src="../../assets/mark.svg" width="45" height="34" alt=""><span>Zaib <b>Numerics</b></span></a><nav aria-label="Main navigation" id="nav"><a href="../../examples/">Projects</a><a href="../../#projects">Research</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a></nav>
+ <div class="top-actions"><a href="../../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
+ <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="case-top"><div class="wrap">
+<a class="go back" href="../../examples/"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
+<p class="tag">DC01 · Mechanical design · Revision B</p><h1>Does the plate fit and pass inspection?</h1>
+<div class="case-intro"><p>In the simulated inspection, the plate slips over all eight studs with 0.08 mm of fixture offset. Hole H6 still sits too far from its specified position. A trial fit alone would miss the defect.</p>
+<div class="key"><strong>9.71 µm</strong><span>How far H6 exceeds the diametral position tolerance</span></div></div></div></section>
+<div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">Hole position and fit</a><a href="#finding">The inspection decision</a><a href="#drawing">Reading the drawing</a><a href="#alignment">Fixture alignment</a><a href="#uncertainty">Measurement error</a><a href="#cad">Checking the CAD model</a><a href="#test">First article checks</a><a href="#files">Files and references</a>
+<button id="print">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
+<article class="report"><div class="reviewfiles"><a href="../../code/rack/inspection/DC01_B.FCStd" download>Editable CAD</a><a href="../../code/rack/drawing.pdf">A3 drawings</a><a href="../../code/rack/inspection/inspection.pdf">Inspection report</a><a href="../../code/rack/package.zip" download>Full project (ZIP)</a></div><figure class="film" id="video"><video id="study-film" controls playsinline preload="none" width="1280" height="720" poster="../../code/rack/inspection/poster.webp" src="../../code/rack/inspection/fit.mp4" aria-label="Location of H6 and the radial clearance as fixture alignment changes"><a href="../../code/rack/inspection/fit.mp4">Open video</a></video>
+<div class="frame-notes"><div class="frame-nav" hidden><div class="frame-top"><b>Pause at a frame</b><button type="button" class="play-on" hidden><svg aria-hidden="true"><use href="#play"/></svg> Play from here</button></div>
+<div class="stops" role="group" aria-label="Pause the video at a selected frame"><button type="button" class="stop" aria-pressed="false" data-time="2.033333333" data-frame="30" data-fps="15" aria-controls="study-film frame-summary" aria-label="Pause at 0:02.03, Hole H6"><span><i aria-hidden="true"></i>0:02.03</span><strong>Hole H6</strong></button><button type="button" class="stop" aria-pressed="false" data-time="11.233333333" data-frame="168" data-fps="15" aria-controls="study-film frame-summary" aria-label="Pause at 0:11.23, 80 µm offset"><span><i aria-hidden="true"></i>0:11.23</span><strong>80 µm offset</strong></button><button type="button" class="stop" aria-pressed="false" data-time="15.033333333" data-frame="225" data-fps="15" aria-controls="study-film frame-summary" aria-label="Pause at 0:15.03, 100 µm offset"><span><i aria-hidden="true"></i>0:15.03</span><strong>100 µm offset</strong></button></div></div><dl class="frame-transcript"><dt>Hole H6 · 0:02.03</dt><dd>The circle has an 80 µm radius. The red dot is 84.85 µm from its centre. Doubling that distance gives the 169.71 µm position error.</dd><dt>80 µm offset · 0:11.23</dt><dd>The simulated plate still has 30.15 µm of radial clearance at H6. A plate at the drawing limits could have just 10 µm left.</dd><dt>100 µm offset · 0:15.03</dt><dd>The blue point is still above zero. The green point is 10 µm below it. A plate within tolerance can now interfere with a stud even though the simulated plate fits.</dd></dl></div>
+<figcaption><span id="frame-summary" aria-live="polite" aria-atomic="true">Watch where the green line crosses zero. Each point is a separate fixture alignment case. The horizontal axis measures displacement in micrometres.</span><a href="../../code/rack/inspection/fit.mp4" download>MP4 <svg aria-hidden="true"><use href="#download"/></svg></a></figcaption></figure><section class="reading"><h2 id="finding">Would a fit check catch the problem?</h2>
+<p>The answer depends on what the inspector measures. H6 is 5.05 mm in diameter, comfortably within the drawing range. That extra space lets a stud pass even when the hole centre lies outside its permitted circle. The position requirement stays the same for every allowed diameter.</p>
+<p>This example uses the <a href="../../projects/rack/">six passage server cold plate</a>. The hole readings are constructed for the exercise. The editable CAD file represents the nominal plate. No parts were machined or tested.</p></section>
+<section class="review"><h2 id="drawing">Read the position limit from the drawing</h2>
+<p>Seat the 180 × 100 × 12 mm plate on datum A, the lower contact face. Locate the long side against B, then the end against C. On <a href="../../code/rack/drawing.pdf">sheet 1</a>, H6 is the second hole from the left in the upper row. Its basic coordinates are 64 mm from C and 95 mm from B.</p>
+<p>The eight holes must be 5.00 to 5.10 mm in diameter. Each axis must fit a cylindrical position zone of diameter 0.16 mm relative to A, B and C. The position tolerance applies regardless of feature size. For an ideal straight axis normal to A, the position error E is twice the radial displacement.</p>
+<div class="calculation"><div>E = 2 √(ΔX² + ΔY²)</div><div>H6 = 2 √(60² + (−60)²) = 169.71 µm</div><div>Excess over the limit = 169.71 − 160 = <strong>9.71 µm</strong></div></div>
+<div class="data results-table" role="region" aria-label="Simulated hole inspection" tabindex="0"><table><thead><tr><th scope="col">Hole</th><th scope="col">Bore (mm)</th><th scope="col">ΔX (µm)</th><th scope="col">ΔY (µm)</th><th scope="col">Error Ø (µm)</th><th scope="col">Position</th></tr></thead><tbody><tr><th scope="row">H1</th><td>5.01</td><td>12</td><td>−19</td><td>44.94</td><td>Pass</td></tr><tr><th scope="row">H2</th><td>5.04</td><td>−24</td><td>30</td><td>76.84</td><td>Pass</td></tr><tr><th scope="row">H3</th><td>5.03</td><td>50</td><td>42</td><td>130.60</td><td>Pass</td></tr><tr><th scope="row">H4</th><td>5.07</td><td>−67</td><td>20</td><td>139.84</td><td>Pass</td></tr><tr><th scope="row">H5</th><td>5.08</td><td>23</td><td>10</td><td>50.16</td><td>Pass</td></tr><tr><th scope="row">H6</th><td>5.05</td><td>60</td><td>−60</td><td>169.71</td><td>Reject</td></tr><tr><th scope="row">H7</th><td>5.02</td><td>−23</td><td>−35</td><td>83.76</td><td>Pass</td></tr><tr><th scope="row">H8</th><td>5.06</td><td>51</td><td>56</td><td>151.49</td><td>Pass</td></tr></tbody></table></div>
+<p class="measure">The offsets use the basic coordinates as the origin for each hole. This table treats the simulated values as exact. The measurement error check relaxes that assumption. Tilt and form error would require measurements at several depths.</p>
+<p>H8 deserves a second look too. Its apparent pass has a margin of only 8.51 µm on diameter, which is 4.26 µm at the centre.</p></section>
+<section class="review"><h2 id="alignment">What happens when the fixture shifts?</h2>
+<p>Keep the axes parallel. Assume an ideal stud up to 4.52 mm in diameter with a position zone of diameter 0.14 mm. Let d bound the additional translation between the two datum frames. It applies to the whole pattern. The fixture cannot rotate or float to find a better fit.</p>
+<p>At the drawing limits, the smallest radial gap occurs when the hole and stud move in opposite directions. With bore diameter D, stud diameter S and diametral position tolerances Tₕ and Tₛ, the lower bound on radial clearance is</p>
+<div class="calculation"><div>g = (D − S − Tₕ − Tₛ) / 2 − d</div><div>Drawing limits in µm &nbsp; (5000 − 4520 − 160 − 140) / 2 − d = <strong>90 − d</strong></div><div>H6 in µm &nbsp; (5050 − 4520 − 169.706 − 140) / 2 − d ≈ <strong>110.15 − d</strong></div></div>
+<p>At 80 µm of offset, only 10 µm of radial clearance is assured under these assumptions. H6 has 30.15 µm left. Its larger bore hides the position error during assembly.</p>
+<figure><a href="../../code/rack/inspection/clearance.png"><img loading="lazy" src="../../code/rack/inspection/clearance.png" width="2560" height="1440" alt="The radial clearance reaches zero at 90 micrometres for the drawing limits and about 110.15 micrometres for the simulated plate."></a><figcaption>The green line crosses zero first. A value below zero means that interference is possible at an adverse alignment. Contact at zero gives no running clearance.</figcaption></figure>
+<div class="check-plot" id="alignment-tool" data-series='[[0.0,90.0,110.147186258],[1.0,89.0,109.147186258],[2.0,88.0,108.147186258],[3.0,87.0,107.147186258],[4.0,86.0,106.147186258],[5.0,85.0,105.147186258],[6.0,84.0,104.147186258],[7.0,83.0,103.147186258],[8.0,82.0,102.147186258],[9.0,81.0,101.147186258],[10.0,80.0,100.147186258],[11.0,79.0,99.147186258],[12.0,78.0,98.147186258],[13.0,77.0,97.147186258],[14.0,76.0,96.147186258],[15.0,75.0,95.147186258],[16.0,74.0,94.147186258],[17.0,73.0,93.147186258],[18.0,72.0,92.147186258],[19.0,71.0,91.147186258],[20.0,70.0,90.147186258],[21.0,69.0,89.147186258],[22.0,68.0,88.147186258],[23.0,67.0,87.147186258],[24.0,66.0,86.147186258],[25.0,65.0,85.147186258],[26.0,64.0,84.147186258],[27.0,63.0,83.147186258],[28.0,62.0,82.147186258],[29.0,61.0,81.147186258],[30.0,60.0,80.147186258],[31.0,59.0,79.147186258],[32.0,58.0,78.147186258],[33.0,57.0,77.147186258],[34.0,56.0,76.147186258],[35.0,55.0,75.147186258],[36.0,54.0,74.147186258],[37.0,53.0,73.147186258],[38.0,52.0,72.147186258],[39.0,51.0,71.147186258],[40.0,50.0,70.147186258],[41.0,49.0,69.147186258],[42.0,48.0,68.147186258],[43.0,47.0,67.147186258],[44.0,46.0,66.147186258],[45.0,45.0,65.147186258],[46.0,44.0,64.147186258],[47.0,43.0,63.147186258],[48.0,42.0,62.147186258],[49.0,41.0,61.147186258],[50.0,40.0,60.147186258],[51.0,39.0,59.147186258],[52.0,38.0,58.147186258],[53.0,37.0,57.147186258],[54.0,36.0,56.147186258],[55.0,35.0,55.147186258],[56.0,34.0,54.147186258],[57.0,33.0,53.147186258],[58.0,32.0,52.147186258],[59.0,31.0,51.147186258],[60.0,30.0,50.147186258],[61.0,29.0,49.147186258],[62.0,28.0,48.147186258],[63.0,27.0,47.147186258],[64.0,26.0,46.147186258],[65.0,25.0,45.147186258],[66.0,24.0,44.147186258],[67.0,23.0,43.147186258],[68.0,22.0,42.147186258],[69.0,21.0,41.147186258],[70.0,20.0,40.147186258],[71.0,19.0,39.147186258],[72.0,18.0,38.147186258],[73.0,17.0,37.147186258],[74.0,16.0,36.147186258],[75.0,15.0,35.147186258],[76.0,14.0,34.147186258],[77.0,13.0,33.147186258],[78.0,12.0,32.147186258],[79.0,11.0,31.147186258],[80.0,10.0,30.147186258],[81.0,9.0,29.147186258],[82.0,8.0,28.147186258],[83.0,7.0,27.147186258],[84.0,6.0,26.147186258],[85.0,5.0,25.147186258],[86.0,4.0,24.147186258],[87.0,3.0,23.147186258],[88.0,2.0,22.147186258],[89.0,1.0,21.147186258],[90.0,0.0,20.147186258],[91.0,-1.0,19.147186258],[92.0,-2.0,18.147186258],[93.0,-3.0,17.147186258],[94.0,-4.0,16.147186258],[95.0,-5.0,15.147186258],[96.0,-6.0,14.147186258],[97.0,-7.0,13.147186258],[98.0,-8.0,12.147186258],[99.0,-9.0,11.147186258],[100.0,-10.0,10.147186258],[101.0,-11.0,9.147186258],[102.0,-12.0,8.147186258],[103.0,-13.0,7.147186258],[104.0,-14.0,6.147186258],[105.0,-15.0,5.147186258],[106.0,-16.0,4.147186258],[107.0,-17.0,3.147186258],[108.0,-18.0,2.147186258],[109.0,-19.0,1.147186258],[110.0,-20.0,0.147186258],[111.0,-21.0,-0.852813742],[112.0,-22.0,-1.852813742],[113.0,-23.0,-2.852813742],[114.0,-24.0,-3.852813742],[115.0,-25.0,-4.852813742],[116.0,-26.0,-5.852813742],[117.0,-27.0,-6.852813742],[118.0,-28.0,-7.852813742],[119.0,-29.0,-8.852813742],[120.0,-30.0,-9.852813742]]' hidden>
+<label for="move">Fixture offset bound &nbsp; <strong id="offset-value">80 µm</strong></label>
+<input type="range" id="move" min="0" max="120" value="80" step="1">
+<div class="pairs"><div>Drawing limits<output for="move" id="drawing-gap"></output></div><div>Simulated plate<output for="move" id="example-gap"></output></div></div>
+<p id="fit-message" aria-live="polite"></p></div>
+<div class="data results-table" role="region" aria-label="Lowest radial clearance across eight studs" tabindex="0"><table><thead><tr><th scope="col">Offset (µm)</th><th scope="col">Drawing limits (µm)</th><th scope="col">Simulated plate (µm)</th></tr></thead><tbody><tr><th scope="row">0</th><td>90</td><td>110.15</td></tr><tr><th scope="row">80</th><td>10</td><td>30.15</td></tr><tr><th scope="row">90</th><td>0</td><td>20.15</td></tr><tr><th scope="row">100</th><td>−10</td><td>10.15</td></tr></tbody></table></div>
+<p class="measure">Each row gives the lowest possible clearance over eight pairs. The calculation checks the bound again with explicit centre coordinates and one common translation directed against H6. The individual minima for all eight pairs need not occur together.</p></section>
+<section class="review"><h2 id="uncertainty">Which holes need a second measurement?</h2>
+<p>Suppose the measured centre vector could be wrong by up to u in any direction. The corresponding error on the position diameter can be twice as large. This exercise assumes a known radial bound and exact bore sizes. It uses no statistical distribution or claimed instrument accuracy.</p>
+<div class="calculation"><div>Pass when E + 2u ≤ 160 µm.</div><div>Reject when E − 2u &gt; 160 µm.</div><div>Otherwise, hold the part for another measurement.</div></div>
+<div class="data results-table" role="region" aria-label="Hole position sensitivity to assumed measurement error" tabindex="0"><table><thead><tr><th scope="col">Centre error bound</th><th scope="col">Pass</th><th scope="col">Reject</th><th scope="col">Recheck</th><th scope="col">H6</th><th scope="col">H8</th></tr></thead><tbody><tr><th scope="row">0 µm</th><td>7</td><td>1</td><td>0</td><td>Reject</td><td>Pass</td></tr><tr><th scope="row">2 µm</th><td>7</td><td>1</td><td>0</td><td>Reject</td><td>Pass</td></tr><tr><th scope="row">5 µm</th><td>6</td><td>0</td><td>2</td><td>Recheck</td><td>Recheck</td></tr></tbody></table></div>
+<p>With u = 5 µm, H6 could be anywhere from 159.71 to 179.71 µm on diameter. H8 could be between 141.49 and 161.49 µm. Both intervals cross 160 µm. At u = 2 µm the decisions separate again. H6 fails and H8 passes.</p>
+<div class="scope"><strong>Inspection decision</strong><p>A trial fit screens for interference. Accepting the plate also requires correct hole sizes, position, surface form and orientation. Check the full axes in the datum frame before accepting a part. The uncertainty rule above is a proposed decision rule for this exercise.</p></div>
+<h2 id="test">What to check on a first article</h2>
+<ol class="steps"><li>Machine the six open grooves in the base. Record width, depth and centre location at the inlet, middle and outlet before fitting the cover. Keep the instrument readings and the datum setup together.</li>
+<li>After joining, recheck flatness of A and parallelism of the upper face to A, each within 0.05 mm. Finish the holes through the joined pair and measure the bore at several levels.</li>
+<li>Repeat the setup independently, paying particular attention to H6 and H8. Establish the actual measurement uncertainty and agree on the acceptance rule before judging a borderline result.</li>
+<li>Check the fixture registration and stud axes separately. A 90 µm shift consumes all the clearance in the limiting case. Inspect the actual gap before clamping.</li></ol></section>
+<section class="review"><h2 id="cad">Does the editable model match the drawings?</h2>
+<p>The <a href="../../code/rack/inspection/DC01_B.FCStd" download>native FreeCAD assembly</a> has a grooved base and a cover. Open <strong>Dimensions</strong> in the model tree. The variables drive the stock, slot cuts and bores through both parts. Set <strong>Lift</strong> to 15 mm for an exploded view and return it to zero for an assembled check.</p>
+<p>Both nominal solids were reopened and compared with the published <a href="../../code/rack/assembly.step">STEP assembly</a>. The sum of the two directional volume differences was below 0.00001 mm³ for each part. This checks the geometry against the exchange file. Manufacturing accuracy still needs a physical inspection.</p>
+<div class="data results-table" role="region" tabindex="0" aria-label="Nominal and limiting dimensions"><table><thead><tr><th scope="col">Feature</th><th scope="col">Nominal (mm)</th><th scope="col">Drawing range (mm)</th></tr></thead><tbody>
+<tr><th scope="row">Base thickness</th><td>9.00</td><td>8.96 to 9.04</td></tr>
+<tr><th scope="row">Cover thickness</th><td>3.00</td><td>2.97 to 3.03</td></tr>
+<tr><th scope="row">Passage width</th><td>4.00</td><td>3.97 to 4.03</td></tr>
+<tr><th scope="row">Passage depth</th><td>3.00</td><td>2.98 to 3.02</td></tr>
+<tr><th scope="row">First two centres from B</th><td>15 and 29</td><td>Each ±0.05</td></tr></tbody></table></div>
+<p>At the thinnest base and deepest groove, the floor is 8.96 − 3.02 = <strong>5.94 mm</strong>. Moving two neighbouring grooves towards each other leaves 28.95 − 15.05 − 4.03 = <strong>9.87 mm</strong> between them. Both limits were reproduced in the editable model.</p>
+<p>The parts list calls for one aluminium base and one cover. A candidate for machining trials is 6061 in the T6 temper. Selection still depends on water compatibility, joining temperature, final temper and distortion. The model assumes a zero thickness joint. It cannot establish leak tightness, strength or the suitability of a manufacturing process.</p>
+<h3>Sources and checks</h3>
+<p class="refs">The <a href="../../code/rack/drawing.pdf">revision B drawing</a> and <a href="../../code/rack/inspection.csv">simulated readings</a> supply the geometry and offsets. The position callout follows <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing">ASME Y14.5</a> conventions. See the <a href="https://www.gdandtbasics.com/true-position-calculator/">position calculation example</a> and <a href="https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf">Hydro’s alloy note</a> for background. The latter covers extrusions. Confirm plate and sheet properties with the stock supplier.</p></section>
+<p class="only-print"><a href="https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/">Interactive study</a> · <a href="../../code/rack/package.zip">Full project with video, source, data and CAD</a></p>
+<h2 id="files">Data and code</h2><div class="project-files"><a href="../../code/rack/inspection/inspection.pdf" download>Inspection report ↓</a><a href="../../code/rack/package.zip" download>Complete project ↓</a><a href="../../code/rack/inspection/DC01_B.FCStd" download>FreeCAD model ↓</a><a href="../../code/rack/assembly.step" download>STEP assembly ↓</a><a href="../../code/rack/profiles.dxf" download>DXF profiles ↓</a><a href="../../code/rack/drawing.pdf" download>Drawings ↓</a><a href="../../code/rack/parts.csv" download>Parts list ↓</a><a href="../../code/rack/inspection.csv" download>Simulated readings ↓</a><a href="../../code/rack/inspection/axes.csv" download>Hole results ↓</a><a href="../../code/rack/inspection/alignment.csv" download>Clearance sweep ↓</a><a href="../../code/rack/inspection/metrology.csv" download>Error bounds ↓</a><a href="../../code/rack/inspection/geometry_checks.csv" download>CAD checks ↓</a><a href="../../code/rack/inspection/native.py" download>CAD source ↓</a><a href="../../code/rack/inspection/fit.py" download>Calculation ↓</a><a href="../../code/rack/inspection/render.py" download>Figure and video code ↓</a><a href="../../code/rack/inspection/clearance.png" download>Clearance chart ↓</a><a href="https://github.com/zaibunnisa3058-web/zaibunnisa3058-web.github.io/tree/main/code/rack/inspection">Reproduce on GitHub ↗</a></div>
+<div class="case-end"><a class="go" href="../#mechanical">Mechanical design</a><a class="go" href="../../projects/rack/">Cold plate flow study</a></div>
+</article></div></main>
+<script>
+(()=>{
+ const block=document.getElementById('alignment-tool'),input=document.getElementById('move');
+ const rows=JSON.parse(block.dataset.series);
+ function draw(){
+  const [n,g,h]=rows[Number(input.value)];
+  document.getElementById('offset-value').textContent=n+' µm';
+  input.setAttribute('aria-valuetext',n+' µm');
+  for(const [id,v] of [['drawing-gap',g],['example-gap',h]]){
+   const out=document.getElementById(id);
+   out.textContent=v.toFixed(2).replace('-','−')+' µm';
+   out.classList.toggle('loss',v<0);
+  }
+  document.getElementById('fit-message').textContent=g>0?'Both cases have positive clearance. H6 still fails the position check.':g===0?'The limiting pair can touch. H6 still has clearance.':h>0?'Interference is possible for a conforming part. The simulated plate still fits.':'Interference is possible in both cases.';
+ }
+ input.addEventListener('input',draw);draw();block.hidden=false;
+})();
+</script>
+<footer>
+  <div class="wrap"><div><img src="../../assets/mark.svg" width="35" height="27" alt="">© 2026 Zaib Un Nisa</div><a href="../../#overview">Back to top</a></div>
+</footer>
+</body></html>

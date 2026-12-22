@@ -269,3 +269,37 @@ body,.report{font-size:11pt}
   .gallery .card-body p:not(.tag){font-size:10pt;line-height:1.4}
   .gallery .card-foot{margin:5pt 0 0;padding:4pt 0 0}
 }
+
+.design-update{display:flex;gap:12px 26px;justify-content:space-between;align-items:center;padding:15px 20px;background:#f1f8f8;border-left:3px solid var(--sea);margin:12px 0 22px}
+.design-update>div{display:flex;align-items:baseline;gap:5px 18px;flex-wrap:wrap}
+.design-update .tag{font-size:12px}
+.design-update a{color:var(--sea);font-size:15px;font-weight:700}
+.design-update>div a{color:var(--ink);font-size:17px}
+.design-update .go{white-space:nowrap}
+.design-update a:hover,.design-list p a{text-decoration:underline;text-underline-offset:3px}
+.design-update svg{width:16px;height:16px;vertical-align:middle;display:inline-block}
+.design-list{margin:24px 0 0;list-style:none;padding:0;counter-reset:step}
+.design-list li{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(215px,26%);gap:12px 24px;counter-increment:step;border-top:1px solid var(--line);padding:24px 0;break-inside:avoid}
+.design-list li:before{content:counter(step,decimal-leading-zero);color:var(--sea);font:15px/1.7 var(--mono)}
+.design-list h3{font-size:21px;letter-spacing:-.025em;line-height:1.3}
+.design-list p{font-size:16px;max-width:69ch;line-height:1.55;margin:6px 0 0}
+.design-list p a{color:var(--sea);font-weight:700}
+.design-list li>div:last-child{font-size:15px;color:var(--muted);line-height:1.5}
+.design-list strong{display:block;color:var(--ink)}
+.design-list li:first-child strong{color:var(--sea)}
+@media(max-width:815px){
+ .design-update{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+ .design-list li{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:17px 0}
+ .design-list li>div:last-child{grid-column:2}
+ .design-list strong{display:inline;margin-right:.6em}
+ .design-list h3{font-size:19px}
+ .design-list p{font-size:15px}
+}
+@media print{
+ .design-update{display:none}
+ .design-list li{padding:10pt 0;grid-template-columns:24px 1fr 27%;gap:10px}
+ .design-list h3{font-size:13pt}
+ .design-list p,.design-list li>div:last-child{font-size:10pt}
+ .design-list li>div:last-child{grid-column:3}
+ .design-list strong{display:block}
+}

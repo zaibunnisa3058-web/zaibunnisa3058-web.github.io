@@ -10,6 +10,9 @@ Browse the [engineering projects](https://zaibunnisa3058-web.github.io/#industry
 
 These calculations use proposed dimensions and tolerances. They describe design choices before a prototype is built.
 
+**[Cold plate inspection](https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/)**  
+In the simulated pattern, H6 can clear its stud and exceed the position tolerance by 9.71 µm. [Editable assembly](code/rack/inspection/DC01_B.FCStd) · [Inspection check](code/rack/inspection/README.md) · [Mechanical design sequence](https://zaibunnisa3058-web.github.io/examples/#mechanical)
+
 **[Server cold plate](https://zaibunnisa3058-web.github.io/projects/rack/)**  
 A 1 Pa difference left one passage short of water. Raising the flow helped, but the pressure margin fell to just 0.20 Pa in the trial calculation. [Drawing set](code/rack/drawing.pdf) · [Project files](code/rack/package.zip)
 

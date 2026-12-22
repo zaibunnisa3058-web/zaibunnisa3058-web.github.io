@@ -37,6 +37,10 @@ The [velocity solution of Mortensen, Okkels and Bruus](https://arxiv.org/pdf/phy
 
 This expression returns m³/(s·Pa) with SI inputs. The 801 index single series is a numerical reference. Convergence here concerns truncation of the series. There is no mesh or physical time step. The calculation does not validate real header behaviour.
 
+## Editable assembly and inspection
+
+Use the [FreeCAD assembly](inspection/DC01_B.FCStd) for revision B of the 180 × 100 mm plate. The [inspection study](https://zaibunnisa3058-web.github.io/examples/cold-plate-inspection/) uses the same mounting pattern. At an 80 µm fixture offset the simulated part retains 30.15 µm of radial clearance at H6, yet the hole exceeds its position tolerance by 9.71 µm. The [inspection folder](inspection/README.md) explains how to edit dimensions, check the native solids against the STEP file and repeat the clearance calculation. Both studies share this package.
+
 ## Open the engineering files
 
 The A3 sheets show position relative to A, B and C, flatness of the contact face and parallelism of the upper face. Use the explicit limits in the drawing. The STEP file contains two solids in face contact. The six water passages are voids. The geometry is nominal at 20 °C. No allowances for joining distortion, bond layer or cutters are included.

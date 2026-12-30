@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>How much radius can the coolant passage tolerate? | Zaib Numerics</title>
+  <meta name="description" content="A 0.40 mm lower corner radius leaves only 0.097 Pa of conservative pressure margin. Editable CAD, drawing and finite element check.">
+  <link rel="canonical" href="https://zaibunnisa3058-web.github.io/examples/cold-plate-radius/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../../assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+
+  <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../light.css">
+
+
+  <script src="../../model.js" defer></script>
+  <script src="../../main.js" defer></script>
+  
+  <meta property="og:title" content="How much radius can the coolant passage tolerate? | Zaib Numerics">
+  <meta property="og:description" content="A 0.40 mm lower corner radius leaves only 0.097 Pa of conservative pressure margin. Editable CAD, drawing and finite element check.">
+  <meta property="og:url" content="https://zaibunnisa3058-web.github.io/examples/cold-plate-radius/">
+<link rel="stylesheet" href="../../engineering.css">
+  <meta name="author" content="Zaib Un Nisa">
+  <meta property="og:site_name" content="Zaib Numerics">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://zaibunnisa3058-web.github.io/code/rack/radius/cad_view.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Zaib Numerics. Reopened STEP assembly with lifted lid and six grooves.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../reading.css">
+  <script src="../../reading.js" defer></script>
+<style>
+.report figure img{height:auto;max-width:100%}.radius-pauses{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.radius-pauses button{border:1px solid #b5cdcc;background:#fff;color:#075f60;padding:8px 12px;border-radius:6px;cursor:pointer;font:inherit}
+.radius-pauses button[aria-pressed="true"]{background:#e0efed;border-color:#087376;font-weight:700}
+.report .radius-note{background:#edf7f5;padding:15px;border-radius:9px;margin:16px 0;line-height:1.55}
+.report .radius-table th,.report .radius-table td{white-space:normal}.radius-downloads{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.radius-downloads a{border:1px solid #c1d4d1;padding:9px 12px;border-radius:6px;text-decoration:none;color:#075f60;font-weight:700}
+@media print{.radius-pauses,.radius-downloads,.study aside,.film video{display:none}.report .data table{min-width:0;width:100%}.report .radius-table td,.report .radius-table th{font-size:9pt;padding:5pt}.report figure{break-inside:avoid}.report h2{break-after:avoid}}
+</style></head><body class="study-page">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2.5 6h19M2.5 12h19M2.5 18h19"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+  <symbol id="less" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4.5v15Q7 17 12 21q5-4 10-1.5v-15Q16 2 12 6v15"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-1.5 8L10 19.5a4.6 4.6 0 0 1-6.5-6.5L7 9.5a4.6 4.6 0 0 1 6.5 0m-2 5a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5L12 7.5"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><path d="M4.15 2.5a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36M2.3 8.5H6v13H2.3zM9 8.5h3.6v1.8h.06c.7-1.22 2.11-2.16 4.02-2.16C21 8.14 22 10.78 22 14.26v7.24h-3.86v-6.36c0-2-.11-3.63-2.42-3.63-2.48 0-2.8 1.92-2.8 3.68v6.31H9Z"/></g></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
+<header id="header"><div class="wrap topbar"><a class="brand" href="../../#overview" aria-label="Zaib Numerics home"><img src="../../assets/mark.svg" width="45" height="34" alt=""><span>Zaib <b>Numerics</b></span></a><nav aria-label="Main navigation" id="nav"><a href="../../examples/">Projects</a><a href="../../#projects">Research</a><a href="../../#experience">Experience</a><a href="../../#teaching">Teaching</a><a href="../../#publications">Publications</a></nav>
+ <div class="top-actions"><a href="../../#contact" class="btn contact-btn"><svg aria-hidden="true"><use href="#mail"/></svg> Get in touch</a>
+ <button type="button" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true"><use href="#bars"/></svg></button></div></div></header><main id="main"><section class="case-top"><div class="wrap">
+<a class="go back" href="../"><svg aria-hidden="true"><use href="#left"/></svg> All projects</a>
+<p class="tag">DC01 · Mechanical design · 29 Dec 2026</p><h1>How much radius can the coolant passage tolerate?</h1>
+<div class="case-intro"><p>A 0.40 mm maximum corner radius leaves just 0.097 Pa below the straight passage pressure limit in the conservative calculation. The same circuit with sharp corners leaves 0.202 Pa. A physical trial is still needed.</p><div class="key"><strong>0.097 Pa</strong><span>Remaining pressure margin at R = 0.40 mm</span></div></div></div></section>
+<div class="wrap study"><aside><div><p class="tag">In this study</p><a href="#video">Three radius cases</a><a href="#cad">Editable geometry</a><a href="#limits">Hydraulic limits</a><a href="#calculation">Calculation</a><a href="#checks">Verification</a><a href="#trial">Inspection and next test</a><a href="#files">Files and sources</a><button id="print" type="button">Print or save as PDF <svg aria-hidden="true"><use href="#download"/></svg></button></div></aside>
+<article class="report">
+<div class="radius-downloads"><a href="../../code/rack/radius/RadiusReport.pdf">Technical report (PDF)</a><a href="../../code/rack/radius/RadiusReview.pdf">Drawing (PDF)</a><a href="../../code/rack/radius/DC01_Radius_Review.zip" download>Complete project (ZIP)</a></div>
+<figure class="film" id="video"><video id="radius-video" controls playsinline preload="metadata" width="1280" height="720" poster="../../code/rack/radius/radius.png" src="../../code/rack/radius/radius.mp4"><a href="../../code/rack/radius/radius.mp4">Open video</a></video>
+<div class="radius-pauses" role="group" aria-label="Pause at an illustrated radius"><button type="button" data-radius-time="2.5" aria-pressed="false">Sharp · 0:02.5</button><button type="button" data-radius-time="7.5" aria-pressed="false">R0.40 · 0:07.5</button><button type="button" data-radius-time="12.5" aria-pressed="false">R0.50 · 0:12.5</button></div>
+<figcaption><span id="radius-note" aria-live="polite">The three panels show separate steady scenarios. Playback does not represent physical flow time.</span> <a href="../../code/rack/radius/radius.mp4" download>MP4</a></figcaption></figure>
+<h2 id="cad">What changes in the machining drawing?</h2>
+<p>The original <a href="../../projects/rack/">DC01 B study</a> assumed square bottom corners. This model leaves material at the two lower corners of each passage. The cover stays flat. Keep the original 180 × 100 × 12 mm assembly, six grooves and eight through holes. The original mounting and groove depth controls remain in force.</p>
+<figure><img src="../../code/rack/radius/cad_view.jpg" alt="Two reopened STEP solids, six milled grooves and raised cover" width="820" height="710"><figcaption>Nominal geometry with R0.30 in all six grooves. The cover is displaced by 48 mm in this view only.</figcaption></figure>
+<p>Open <a href="../../code/rack/radius/DC01_R.FCStd">the native FreeCAD model</a> and expand Dimensions. Change Radius1 to 0.50 mm and Radius2 to 0.10 mm, then recompute. Each groove has independently editable width, depth, centre and radius. Restore the nominal settings for the STEP comparison. Both lower arcs on a given groove share its radius; the hydraulic assumptions allow different radii between grooves.</p>
+<p>The supplemental <a href="../../code/rack/radius/RadiusReview.pdf">A3 drawing</a> proposes 2X R0.40 MAX per groove, design nominal R0.30. It retains 4.00 ±0.03 mm width, 3.00 ±0.02 mm finished height, the eight hole pattern and the original datum controls. The <a href="../cold-plate-depth/">depth study</a> and <a href="../cold-plate-inspection/">mounting inspection</a> remain separate.</p>
+<h2 id="limits">Where does the pressure margin go?</h2>
+<p>Hold the total flow command at 612 mL/min, with ±3 mL/min delivery error, water viscosity 0.890 mPa·s ±2%, length 180 ±0.10 mm, and maximum pressure spread 1 Pa. The two screens are minimum flow 95 mL/min in every branch and maximum straight passage loss 60 Pa. A narrow, shallow channel with the largest radius competes against five wider, deeper sharp channels for flow. For the highest pressure case all six channels are small and have the largest radius.</p>
+<figure><img src="../../code/rack/radius/radius.png" alt="Rounded groove geometry and curves of minimum branch flow and maximum pressure loss versus corner radius" width="1560" height="910"><figcaption>At the proposed 0.40 mm radius limit, the conservative minimum flow is 95.167 mL/min and the maximum straight passage loss is 59.903 Pa. The nominal section on the left is illustrative; the limits use adverse dimensions.</figcaption></figure>
+<div class="data" role="region" tabindex="0" aria-label="Radius sensitivity results"><table class="radius-table"><thead><tr><th>Radius max (mm)</th><th>Minimum flow (mL/min)</th><th>Maximum loss (Pa)</th><th>Margin (Pa)</th></tr></thead><tbody><tr><td>0 (exact)</td><td>95.309</td><td>59.798</td><td>0.202</td></tr><tr><td>0.30</td><td>95.253</td><td>59.839</td><td>0.161</td></tr><tr><td>0.40</td><td>95.167</td><td>59.903</td><td>0.097</td></tr><tr><td>0.50</td><td>95.015</td><td>60.015</td><td>−0.015</td></tr><tr><td>0.60</td><td>94.779</td><td>60.190</td><td>−0.190</td></tr></tbody></table></div>
+<p class="radius-note">These are conservative numerical bounds, not measured outcomes. A negative margin means this screen cannot establish compliance. It does not prove a particular manufactured plate fails. At R0.40 the flow constraint limits the pressure spread to about 1.110 Pa under the same assumptions.</p>
+<h2 id="calculation">Model and substitution</h2>
+<p>The fluid area for uniform width w, height h and radius r is A = wh − 2(1 − π/4)r². The cross section is constant along the pipe. Solve −∇²v = 1 with zero boundary velocity. Coordinates are in mm, so I = ∫v dA is in mm⁴. With μ in Pa·s and L in m, C = 60 × 10⁶ × I × 10⁻¹²/(μL), in mL/(min·Pa).</p><p>A conforming linear triangular finite element solution on a chordal polygon inside the rounded passage gives a lower bound on conductance in exact arithmetic, by domain inclusion and the variational principle. Floating point results are numerical checks, not interval certified bounds. No physical time step applies.</p>
+<p>For the R0.40 adverse section, w = 3.97 mm, h = 2.98 mm and I = 4.728378 mm⁴. Short length and low viscosity give a = 1.808074 for the weakest branch and b = 1.916064 for its sharp competitors. Long length and high viscosity give c = 1.735240 for the pressure case. Let p be the highest passage loss and dᵢ the imposed deficit; qᵢ = Cᵢ(p − dᵢ), and conservation gives p = (Q + Σ Cᵢdᵢ)/Σ Cᵢ.</p>
+<div class="radius-note"><p><b>q ≥ a(609 − 5b)/(a + 5b) = 95.167 mL/min</b></p><p><b>p ≤ 615/(6c) + 5/6 = 59.903 Pa</b></p></div>
+<h2 id="checks">What was checked?</h2><p>The 153,600 triangle sharp section yielded I = 4.736582188 mm⁴ versus the rectangular series reference of 4.736786910 mm⁴, a 0.00432% difference. For R0.40, the 46,560 triangle mesh gives 4.727819943 mm⁴ and the 185,280 triangle mesh gives 4.728377942 mm⁴, a 0.0118% change. The discrete residual and energy checks passed. Direct summation of the six branch flows gives a maximum delivery imbalance of 1.14 × 10⁻¹³ mL/min over the evaluated cases.</p>
+<p>FreeCAD regenerated four cases including independent radii and the lifted view, and the nominal state was restored. The reopened STEP and native solids matched in the bidirectional volume comparison within 0.00001 mm³. The DXF was reopened and audited. These checks verify geometry and numerical consistency, not real coolant behaviour.</p>
+<h2 id="trial">Before accepting a machining process</h2><p>Use two proposed aluminium components. 6061 T6 is a candidate material, not a confirmed specification. Establish A (underside), B (long face) and C (end), then measure the width, depth and both bottom radii against a calibrated profile reference. Inspect at three stations and between them. The proposed R0.40 maximum with a demonstrated 0.02 mm measurement bound would require a reading no larger than 0.38 mm. Check the final shape after joining and inspect the eight mounting holes according to the original drawing.</p>
+<p>At 0.097 Pa, a water column of approximately 0.010 mm corresponds to the entire conservative pressure margin. Measure reference elevations, actual pressure spread, all six branch flows and water temperature before freezing tolerances. Header, entrance, roughness, seals, pressure rating, joining distortion and physical testing are outside this model. Independent execution and review by Zaib are pending.</p>
+<h2 id="files">Files and sources</h2><p>Download the <a href="../../code/rack/radius/DC01_Radius_Review.zip">complete reproducible package</a>. It includes a bill of materials, native CAD, DXF, STEP, source, verified data, report, drawing and MP4. Reproduction instructions are in <a href="../../code/rack/radius/README.md">README</a>.</p>
+<div class="radius-downloads"><a href="../../code/rack/radius/DC01_R.step">STEP</a><a href="../../code/rack/radius/DC01_R.FCStd">FreeCAD</a><a href="../../code/rack/radius/RadiusReview.dxf">DXF</a><a href="../../code/rack/radius/sweep.csv">Radius sensitivity CSV</a><a href="../../code/rack/radius/convergence.csv">Mesh check CSV</a><a href="../../code/rack/radius/pressure_spread.csv">Pressure spread CSV</a><a href="../../code/rack/radius/cad_checks.csv">CAD check CSV</a><a href="../../code/rack/radius/conservation.csv">Mass balance CSV</a></div>
+<p>References: <a href="../../projects/rack/">DC01 B parent study</a>, <a href="https://doi.org/10.1103/PhysRevE.71.057301">Mortensen, Okkels and Bruus (2005)</a> for steady duct flow; <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing">ASME Y14.5</a> for drawing context. This is an independent worked design exercise, not a client result or a release for production.</p>
+</article></div></main><script>
+const rv=document.getElementById('radius-video');const pa=document.querySelectorAll('[data-radius-time]');const rn=document.getElementById('radius-note');const notes=['Sharp case: 95.309 mL/min, 59.798 Pa. Exact rectangular reference.','R0.40: conservative minimum 95.167 mL/min, maximum 59.903 Pa.','R0.50: the conservative pressure screen does not clear 60 Pa.'];
+pa.forEach((b,i)=>b.addEventListener('click',()=>{const seek=()=>{rv.currentTime=Number(b.dataset.radiusTime);rv.pause();pa.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rn.textContent=notes[i]};if(rv.readyState)seek();else{rv.addEventListener('loadedmetadata',seek,{once:true});rv.load()}}));rv.addEventListener('play',()=>pa.forEach(x=>x.setAttribute('aria-pressed','false')));
+</script><footer>
+  <div class="wrap"><div><img src="../../assets/mark.svg" width="35" height="27" alt="">© 2026 Zaib Un Nisa</div><a href="../../#overview">Back to top</a></div>
+</footer>
+</body></html>
+
